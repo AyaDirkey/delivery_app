@@ -10,7 +10,7 @@ class CustomSliderOnBoarding extends GetView<OnBoardingControllerImp> {
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
+    return PageView.builder( 
       controller: controller.pageController,
       onPageChanged: (val){
         controller.onPageChanged(val) ; 
@@ -21,7 +21,7 @@ class CustomSliderOnBoarding extends GetView<OnBoardingControllerImp> {
                 Text(onBoardingList[i].title!,
                     style: const TextStyle(
                       color: AppColor.white,
-                        fontWeight: FontWeight.bold, fontSize: 20)),
+                        fontWeight: FontWeight.bold, fontSize: 27)),
                 const SizedBox(height: 80),
 
                 const SizedBox(height: 80),
@@ -35,7 +35,7 @@ class CustomSliderOnBoarding extends GetView<OnBoardingControllerImp> {
                           height: 2,
                           color: AppColor.gray,
                           fontWeight: FontWeight.bold,
-                          fontSize: 13),
+                          fontSize: 18),
                     )),
               ],
             ));
