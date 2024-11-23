@@ -2,7 +2,9 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\ShopController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -14,6 +16,44 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+//shops
+Route::prefix('shops')->controller(ShopController::class)->group(function () {
+    Route::get('/', 'index'); 
+    Route::get('{id}', 'show'); 
+    Route::post('/', 'store'); 
+    Route::put('{id}', 'update'); 
+    Route::delete('{id}', 'delete'); 
+    Route::post('search' , 'search');
 });
+
+//Categories
+Route::prefix('categories')->controller(CategoryController::class)->group(function () {
+    Route::get('/', 'index'); 
+    Route::get('{id}', 'show'); 
+    Route::post('/', 'store'); 
+    Route::put('{id}', 'update'); 
+    Route::delete('{id}', 'delete'); 
+});
+
+
+//products
+Route::prefix('products')->controller(ProductController::class)->group(function () {
+    Route::get('/', 'index'); 
+    Route::get('{id}', 'show'); 
+    Route::post('/', 'store'); 
+    Route::put('{id}', 'update'); 
+    Route::delete('{id}', 'delete'); 
+    Route::get('search/{name}' , 'search');
+});
+
+
+//orders
+Route::prefix('orders')->controller(OrderController::class)->group(function () {
+    Route::get('/', 'store'); 
+    Route::get('{id}/status', 'updateStatus'); 
+    Route::post('/{id}/payment-method', 'updatePaymentMethod'); 
+    Route::put('/user/{userId}', 'getUserOrders'); 
+});
+
+
+

@@ -4,8 +4,27 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Category;
+use App\Models\Shop;
 
 class Product extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'category_id',
+        'shop_id',
+        'name',
+        'quantity',
+        'price',
+        'image',
+    ];
+
+    public function category(){
+        return $this->belongsTo(Category::class , 'category_id');
+    }
+
+    public function shop(){
+        return $this->belongsTo(Shop::class , 'shop_id');
+    }
 }

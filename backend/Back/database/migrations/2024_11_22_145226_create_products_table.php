@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\Category;
-use App\Models\Shop;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,14 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('products',function(Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->double('price');
             $table->double('quantity');
-            $table->string('image');
-            $table->foreignIdFor(Category::class,'category_id')->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Shop::class,'shop_id')->constrained()->cascadeOnDelete();
+            $table->string('image')->nullable();
+            $table->foreignId('shop_id')->constrained('shops')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+
+            $table->timestamps();
         });
     }
 
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('products');
     }
 };
