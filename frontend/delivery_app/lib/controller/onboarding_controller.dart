@@ -11,7 +11,8 @@ abstract class OnBoardingController extends GetxController {
 class OnBoardingControllerImp extends OnBoardingController {
   late PageController pageController;
 
-  int currentPage = 0;
+  var currentPage = 0.obs;
+
 
   @override
   next() {
@@ -20,14 +21,14 @@ class OnBoardingControllerImp extends OnBoardingController {
     if (currentPage > onBoardingList.length - 1) {
       Get.offAllNamed(AppRoute.login);
     } else {
-      pageController.animateToPage(currentPage,
-          duration: const Duration(milliseconds: 900), curve: Curves.easeInOut);
+      pageController.animateToPage(currentPage.value,
+          duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
     }
   }
 
   @override
   onPageChanged(int index) {
-    currentPage = index;
+    currentPage.value = index;
     update();
   }
 

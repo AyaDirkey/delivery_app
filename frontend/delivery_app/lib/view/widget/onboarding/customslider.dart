@@ -10,34 +10,53 @@ class CustomSliderOnBoarding extends GetView<OnBoardingControllerImp> {
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder( 
+    return PageView.builder(
       controller: controller.pageController,
       onPageChanged: (val){
         controller.onPageChanged(val) ; 
       },
-        itemCount: onBoardingList.length,
-        itemBuilder: (context, i) => Column(
-              children: [
-                Text(onBoardingList[i].title!,
-                    style: const TextStyle(
-                      color: AppColor.white,
-                        fontWeight: FontWeight.bold, fontSize: 27)),
-                const SizedBox(height: 80),
-
-                const SizedBox(height: 80),
-                Container(
-                    width: double.infinity,
-                    alignment: Alignment.center,
-                    child: Text(
-                      onBoardingList[i].body!,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          height: 2,
-                          color: AppColor.gray,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18),
-                    )),
-              ],
-            ));
+      itemCount: onBoardingList.length,
+      itemBuilder: (context, i) => Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(onBoardingList[i].image!),
+            fit: BoxFit.cover
+          ),
+        ),
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+            begin: Alignment.center,
+            end: Alignment.bottomCenter,
+            colors: <Color>[
+              Colors.transparent,
+              Color(0xB5000000),
+              Colors.black,
+          ])
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text(onBoardingList[i].title!,
+                style: const TextStyle(
+                  color: AppColor.white,
+                    fontWeight: FontWeight.bold, fontSize: 27)),
+              Container(
+                padding: const EdgeInsets.all(10),
+                width: double.infinity,
+                alignment: Alignment.center,
+                child: Text(
+                  onBoardingList[i].body!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: AppColor.gray,
+                    fontSize: 18),
+              )),
+            ],
+          ),
+        ),)
+      ),
+    );
   }
 }
