@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
-
+use App\Permissions\Abilities;
+use Exception;
 class CategoryController extends Controller
 {
     public function index() {
@@ -22,6 +23,11 @@ class CategoryController extends Controller
     }
 
     public function store(Request $request)  {
+        if($request->user()->tokenCan(Abilities::User)){
+            return response()->json([
+                'message' => 'you are not authorized'
+            ]);
+        }
         try {
             $validated = $request->validate ([
                 'name' => 'required|unique:categories,name'
@@ -35,7 +41,12 @@ class CategoryController extends Controller
         }
     }
 
-    public function update($id , Request $request){
+    public function update(Request $request, $id){
+        if($request->user()->tokenCan(Abilities::User)){
+            return response()->json([
+                'message' => 'you are not authorized'
+            ]);
+        }
         try{
             $validated = $request->validate ([
                 'name' => 'required|unique:categories,name',
@@ -47,7 +58,12 @@ class CategoryController extends Controller
         }
     }
 
-    public function delete($id) {
+    public function delete(Request $request, $id) {
+        if($request->user()->tokenCan(Abilities::User)){
+            return response()->json([
+                'message' => 'you are not authorized'
+            ]);
+        }
         $category =Category::find($id);
         if($category){
             $category->delete();

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade')->nullable();
             $table->foreignId('shop_id')->constrained('shops')->onDelete('cascade')->nullable();
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade')->nullable();
-            $table->double('quantity');
+            $table->double('quantity')->nullable();
             $table->timestamps();
         });
     }

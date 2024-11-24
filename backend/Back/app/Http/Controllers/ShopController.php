@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Permissions\Abilities;
 use Illuminate\Http\Request;
 use App\Models\Shop;
-
+use Exception;
 class ShopController extends Controller
 {
     
@@ -14,15 +15,20 @@ class ShopController extends Controller
     }
 
     public function show($id){
-        $shops = Shop::find($id);
-        if($shops){
-            return response()->json($shops , 200);
+        $shop = Shop::find($id);
+        if($shop){
+            return response()->json($shop , 200);
         }else{
             return response()->json('the shop not found');
         }
     }
 
     public function store(Request $request){
+        if($request->user()->tokenCan(Abilities::User)){
+            return response()->json([
+                'message' => 'you are not authorized'
+            ]);
+        }
         try{
             $validated = $request->validate([
                 'name' => 'required|unique:shops,name'
@@ -37,6 +43,11 @@ class ShopController extends Controller
     }
 
     public function update($id , Request $request){
+        if($request->user()->tokenCan(Abilities::User)){
+            return response()->json([
+                'message' => 'you are not authorized'
+            ]);
+        }
         try{
             $validated = $request->validate([
                 'name' => 'required|unique:shops,name'
@@ -48,7 +59,12 @@ class ShopController extends Controller
         }
     }
 
-    public function delete($id){
+    public function delete(Request $request,$id){
+        if($request->user()->tokenCan(Abilities::User)){
+            return response()->json([
+                'message' => 'you are not authorized'
+            ]);
+        }
         $shop = Shop::find($id);
         if($shop){
             $shop->delete();

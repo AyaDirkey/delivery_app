@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\OrderController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -20,9 +22,9 @@ use App\Http\Controllers\CategoryController;
 Route::prefix('shops')->controller(ShopController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('{id}', 'show'); 
-    Route::post('/', 'store'); 
-    Route::put('{id}', 'update'); 
-    Route::delete('{id}', 'delete'); 
+    Route::middleware('auth:sanctum')->post('/', 'store'); 
+    Route::middleware('auth:sanctum')->put('{id}', 'update'); 
+    Route::middleware('auth:sanctum')->delete('{id}', 'delete'); 
     Route::post('search' , 'search');
 });
 
@@ -30,9 +32,9 @@ Route::prefix('shops')->controller(ShopController::class)->group(function () {
 Route::prefix('categories')->controller(CategoryController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('{id}', 'show'); 
-    Route::post('/', 'store'); 
-    Route::put('{id}', 'update'); 
-    Route::delete('{id}', 'delete'); 
+    Route::middleware('auth:sanctum')->post('/', 'store'); 
+    Route::middleware('auth:sanctum')->put('{id}', 'update'); 
+    Route::middleware('auth:sanctum')->delete('{id}', 'delete'); 
 });
 
 
@@ -40,9 +42,9 @@ Route::prefix('categories')->controller(CategoryController::class)->group(functi
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('{id}', 'show'); 
-    Route::post('/', 'store'); 
-    Route::put('{id}', 'update'); 
-    Route::delete('{id}', 'delete'); 
+    Route::middleware('auth:sanctum')->post('/', 'store'); 
+    Route::middleware('auth:sanctum')->put('{id}', 'update'); 
+    Route::middleware('auth:sanctum')->delete('{id}', 'delete'); 
     Route::get('search/{name}' , 'search');
 });
 
@@ -56,4 +58,6 @@ Route::prefix('orders')->controller(OrderController::class)->group(function () {
 });
 
 
-
+Route::post('/login',[AuthController::class,'login']);
+Route::middleware('auth:sanctum')->post('/logout',[AuthController::class,'logout']);
+Route::post('/register',[AuthController::class,'register']);
