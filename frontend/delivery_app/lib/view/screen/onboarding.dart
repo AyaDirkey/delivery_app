@@ -11,6 +11,8 @@ class OnBoarding extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.put(OnBoardingControllerImp()) ; 
+    double screenWidth = MediaQuery.of(context).size.height;
+    int felx = screenWidth > 600 ? 1 : screenWidth > 400? 2 : 3;
     return Scaffold(
       body: Column(
         children: [
@@ -19,7 +21,7 @@ class OnBoarding extends StatelessWidget {
             child: CustomSliderOnBoarding()
           ),
           Expanded(
-            flex: 1,
+            flex: felx,
             child: Container(
               color: Colors.black,
               width: double.infinity,

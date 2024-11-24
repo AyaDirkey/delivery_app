@@ -12,8 +12,7 @@ class OnBoardingControllerImp extends OnBoardingController {
   late PageController pageController;
 
   var currentPage = 0.obs;
-
-
+ 
   @override
   next() {
     currentPage++;
