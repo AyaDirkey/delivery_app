@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/screen/onboarding.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'routes.dart';
@@ -16,6 +17,17 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
+      theme: ThemeData(
+        textTheme: const TextTheme(
+          headlineLarge: TextStyle(
+                  color: AppColor.white,
+                  fontWeight: FontWeight.bold, 
+                  fontSize: 27),
+          bodyMedium: TextStyle(
+                    color: AppColor.gray,
+                    fontSize: 18),
+        ),
+      ),
       home:const OnBoarding(),
       routes: routes,
     );

@@ -19,7 +19,7 @@ class OnBoardingControllerImp extends OnBoardingController {
     currentPage++;
 
     if (currentPage > onBoardingList.length - 1) {
-      Get.offAllNamed(AppRoute.login);
+      Get.offAllNamed(AppRoute.location);
     } else {
       pageController.animateToPage(currentPage.value,
           duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);

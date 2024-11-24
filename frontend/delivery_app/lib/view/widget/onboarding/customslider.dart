@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/controller/onboarding_controller.dart';
 import 'package:frontend/data/datasource/static/static.dart';
 
@@ -39,9 +38,7 @@ class CustomSliderOnBoarding extends GetView<OnBoardingControllerImp> {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(onBoardingList[i].title!,
-                style: const TextStyle(
-                  color: AppColor.white,
-                    fontWeight: FontWeight.bold, fontSize: 27)),
+                style: Theme.of(context).textTheme.headlineLarge),
               Container(
                 padding: const EdgeInsets.all(10),
                 width: double.infinity,
@@ -49,9 +46,7 @@ class CustomSliderOnBoarding extends GetView<OnBoardingControllerImp> {
                 child: Text(
                   onBoardingList[i].body!,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: AppColor.gray,
-                    fontSize: 18),
+                  style: Theme.of(context).textTheme.bodyMedium,
               )),
             ],
           ),
