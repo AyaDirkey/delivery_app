@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/localization/translation.dart';
+import 'package:frontend/core/services/services.dart';
 import 'package:frontend/view/screen/onboarding.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'routes.dart';
 
-void main() {
+void main() async{
+
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initialServices();
+
   runApp(const MyApp());
 }
 
@@ -17,6 +24,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
+      translations: AppTranslation(),
       theme: ThemeData(
         textTheme: const TextTheme(
           headlineLarge: TextStyle(
