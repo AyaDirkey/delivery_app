@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/auth/verifycode_controller.dart'; 
+import 'package:frontend/controller/auth/verifycode_controller.dart';
 import 'package:frontend/view/widget/auth/customappbar.dart';
 import 'package:frontend/view/widget/auth/custombuttonauth.dart'; 
 import 'package:frontend/view/widget/auth/customtextbodyauth.dart'; 

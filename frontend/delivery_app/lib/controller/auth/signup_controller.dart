@@ -14,7 +14,7 @@ class SignUpControllerImp extends SignUpController {
 
   @override 
   signUp() {
-     Get.offNamed(AppRoute.verfiyCode) ; 
+    Get.offNamed(AppRoute.verfiyCode); 
   }
 
   @override
@@ -27,6 +27,7 @@ class SignUpControllerImp extends SignUpController {
     username = TextEditingController() ; 
     phone = TextEditingController() ; 
     password = TextEditingController();
+    
     super.onInit();
   }
 

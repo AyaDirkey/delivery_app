@@ -29,6 +29,7 @@ class VerifyCodeControllerImp extends VerifyCodeController {
   @override
   setNextPage(String nextpage){
     this.nextpage = nextpage;
+    update();
   }
 
 }
