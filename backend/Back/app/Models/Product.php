@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Category;
 use App\Models\Shop;
+use App\Models\BreakTable;
+
 
 class Product extends Model
 {
@@ -27,4 +29,10 @@ class Product extends Model
     public function shop(){
         return $this->belongsTo(Shop::class , 'shop_id');
     }
+
+ 
+    
+
+
+
 }

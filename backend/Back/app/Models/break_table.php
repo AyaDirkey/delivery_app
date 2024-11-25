@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Models\Product;
 use App\Models\Shop;
 use App\Models\Category;
+use App\Models\Order;
+use App\Models\Location;
 
 class break_table extends Model
 {
@@ -18,7 +20,9 @@ class break_table extends Model
         'product_id',
         'shop_id',
         'category_id',
-        'quantity'
+        'order_id',
+        'quantity',
+        'location_id'
     ];
 
     public function user(){
@@ -35,5 +39,13 @@ class break_table extends Model
 
     public function shop(){
         return $this->belongsTo(Shop::class , 'shop_id');
+    }
+
+    public function order(){
+        return $this->belongsTo(Order::class , 'order_id');
+    }
+
+    public function location(){
+        return $this->belongsTo(Location::class , 'location_id');
     }
 }

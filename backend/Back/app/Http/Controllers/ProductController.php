@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\File;
@@ -110,8 +109,11 @@ class ProductController extends Controller
 
     public function delete($id){
         $product = Product::find($id);
-        if($product)
-        {
+        $image_path = storage_path('app/public/products/' , $product->image);
+        if($product) {
+                if(file_exists($imag_path)){
+                    unlink($image_path); 
+                }
             $product->delete();
             return response()->json('product is deleted');
         }
@@ -124,8 +126,9 @@ class ProductController extends Controller
         if($name){
         return Product::where("name",$name)->get();
         }else{
-            return response()->json(['message' => 'No Products found'], 404);
+            return response()->json(['message' => 'No Shops found'], 404);
         }
     }
+    
     
 }
