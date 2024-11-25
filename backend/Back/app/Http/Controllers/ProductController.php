@@ -1,5 +1,6 @@
 <?php
 namespace App\Http\Controllers;
+use App\Permissions\Abilities;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
@@ -27,12 +28,18 @@ class ProductController extends Controller
     }
 
     public function store(Request $request){
+        /// shouldn't have dd!! also different from update! needs to be checked
+        if($request->user()->tokenCan(Abilities::User)){
+            return response()->json([
+                "you're not authorized"
+            ]);
+        }
         Validator::make($request->all(),[
             'name' => 'required',
             'image' => 'required',
             'price' => 'required|numeric',
             'quantity' => 'required|numeric',
-            'category_id' => 'required|numeric',
+            'category_id' => 'sometimes|numeric',
             'shop_id' => 'required|numeric',
         ]);
 
@@ -50,7 +57,7 @@ class ProductController extends Controller
                     File::delete($path);
                 }
             }
-                    $file = $request->file('image');
+            $file = $request->file('image');
             $ext = $file->getClientOriginalExtension(); 
             $filename = time() . '.' . $ext; 
         
@@ -109,9 +116,9 @@ class ProductController extends Controller
 
     public function delete($id){
         $product = Product::find($id);
-        $image_path = storage_path('app/public/products/' , $product->image);
+        $image_path = storage_path('app/public/products/' . $product->image);
         if($product) {
-                if(file_exists($imag_path)){
+                if(file_exists($image_path)){
                     unlink($image_path); 
                 }
             $product->delete();
@@ -123,6 +130,7 @@ class ProductController extends Controller
     }
 
     public function search($name){
+        /// needs to be changed
         if($name){
         return Product::where("name",$name)->get();
         }else{

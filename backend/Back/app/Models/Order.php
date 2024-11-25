@@ -16,21 +16,15 @@ class Order extends Model
         'user_id',
         'status',
         'total_price',
-        'product_id',
-        'location_id'
+        'location_id',
     ];
 
     public function user(){
         return $this->belongsTo(User::class , 'user_id');
     }
 
-
-    public function product(){
-        return $this->belongsTo(Product::class , 'user_id');
-    }
-
     public function location(){
-        return $this->belongsTo(Location::class , 'user_id');
+        return $this->belongsTo(Location::class , 'location_id');
     }
 
 }

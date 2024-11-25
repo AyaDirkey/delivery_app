@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Models\Product;
 use App\Permissions\Abilities;
 use Exception;
 class CategoryController extends Controller
@@ -14,11 +15,12 @@ class CategoryController extends Controller
     }
 
     public function show($id) {
-        $categories = Category::find($id);
-        if ($categories) {
-            return response()->json($categories , 200);
+        $category = Category::find($id);
+        if ($category) {
+            $products=Product::where('category_id',$id);
+            return response()->json($products , 200);
         } else  {
-            return response()->json('the category not found');
+            return response()->json('Category not found');
         }
     }
 
@@ -37,7 +39,9 @@ class CategoryController extends Controller
             $category->save();
             return response()->json('category added' , 201);
         }catch(Exception $e){
-            return response()->json($e , 500);
+            return response()->json([
+                'there is already a category with this name'
+            ] , 500);
         }
     }
 
@@ -54,7 +58,9 @@ class CategoryController extends Controller
            Category::where('id' , $id)->update(['name' => $request->name]);
            return response()->json('category updated' , 200);
         }catch(Exception $e){
-            return response()->json($e , 500);
+            return response()->json([
+                "you can't change the Category name to another existing category name"
+            ] , 500);
         }
     }
 
@@ -67,6 +73,7 @@ class CategoryController extends Controller
         $category =Category::find($id);
         if($category){
             $category->delete();
+            Product::where('category_id',$id)->update(['category_id'=>null]);
             return response()->json('category deleted');
         } else {
             return response()->json('category not found');

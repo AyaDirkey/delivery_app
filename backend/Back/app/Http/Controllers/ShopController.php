@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Permissions\Abilities;
 use Illuminate\Http\Request;
 use App\Models\Shop;
+use App\Models\Product;
 use Exception;
 class ShopController extends Controller
 {
@@ -17,9 +18,10 @@ class ShopController extends Controller
     public function show($id){
         $shop = Shop::find($id);
         if($shop){
-            return response()->json($shop , 200);
+            $products=Product::where('shop_id',$id);
+            return response()->json($products , 200);
         }else{
-            return response()->json('the shop not found');
+            return response()->json('Shop not found');
         }
     }
 
@@ -38,7 +40,9 @@ class ShopController extends Controller
             $shop->save();
             return response()->json('Shop Added' , 201);
         }catch(Exception $e){
-            return response()->json($e , 500);
+            return response()->json([
+                'there is already a shop with this name'
+            ] , 500);
         }
     }
 
@@ -55,7 +59,9 @@ class ShopController extends Controller
             Shop::where('id' , $id)->update(['name' => $request->name]);
             return response()->json('Shop Updated' , 200 );
         }catch(Exception $e){
-            return response()->json($e , 500);
+            return response()->json([
+                "can't update shop name to another existing shop name"
+            ] , 500);
         }
     }
 
@@ -75,6 +81,7 @@ class ShopController extends Controller
     }
 
     public function search($name){
+        /// needs to be changed
         if($name){
         return Shop::where("name",$name)->get();
         }else{

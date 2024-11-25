@@ -35,11 +35,6 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        if($request->user()->tokenCan(Abilities::User)){
-            return response()->json([
-                'message'=>"can't logout"
-            ]);
-        }
         $request->user()->currentAccessToken()->delete();
         return response()->json([
             'message' => 'logout successfully'

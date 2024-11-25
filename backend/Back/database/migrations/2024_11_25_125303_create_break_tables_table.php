@@ -14,11 +14,12 @@ return new class extends Migration
     {
         Schema::create('break_tables', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade')->nullable();
-            $table->foreignId('product_id')->constrained('products')->onDelete('cascade')->nullable();
-            $table->foreignId('shop_id')->constrained('shops')->onDelete('cascade')->nullable();
-            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade')->nullable();
-            $table->foreignId('location_id')->constrained('locations')->onDelete('cascade')->nullable();
+            $table->foreignId('user_id')->nullable();
+            $table->foreignId('product_id')->nullable();
+            $table->foreignId('shop_id')->nullable();
+            $table->foreignId('category_id')->nullable();
+            $table->foreignId('order_id')->nullable();
+            $table->foreignId('location_id')->nullable();
             $table->double('quantity')->nullable();
             $table->timestamps();
         });

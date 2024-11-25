@@ -11,7 +11,7 @@ use App\Models\Category;
 use App\Models\Order;
 use App\Models\Location;
 
-class break_table extends Model
+class BreakTable extends Model
 {
     use HasFactory;
 

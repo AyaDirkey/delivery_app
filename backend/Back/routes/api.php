@@ -51,11 +51,14 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 
 //orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
+    ////////////////////////////// Aya's Routes  //////////////////////////////////
     Route::post('/', 'add_order');
     Route::get('/my_orders', 'myOrder');
     Route::post('/confirm','confirmOrder');
     Route::put('/{id}', 'Update_Order_Status');
     Route::get('users/{id}', 'Get_All_User_Orders');
+    ////////////////////////////// Salim's Routes  //////////////////////////////////
+    Route::post('/','store');
 });
 
 

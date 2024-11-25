@@ -14,12 +14,9 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->enum('status',['Pending','canceled','delivering','delivered'])->default('Pending');
-            $table->double('total_price')->nullable();
+            $table->double('total_price');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
-            $table->foreignId('location_id')->nullable()->default(null)->constrained('locations')->onDelete('cascade');
-            $table->double('quantity')->nullable();
-            $table->timestamps();
+            $table->foreignId('location_id');
         });
     }
 

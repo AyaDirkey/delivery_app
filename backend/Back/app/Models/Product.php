@@ -30,9 +30,4 @@ class Product extends Model
         return $this->belongsTo(Shop::class , 'shop_id');
     }
 
- 
-    
-
-
-
 }
