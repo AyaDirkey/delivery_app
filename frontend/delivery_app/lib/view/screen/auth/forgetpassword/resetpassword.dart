@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/resetpassword_controller.dart';
-import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/widget/auth/customappbar.dart';
 import 'package:frontend/view/widget/auth/custombuttonauth.dart';
 import 'package:frontend/view/widget/auth/customtextbodyauth.dart';
 import 'package:frontend/view/widget/auth/customtextformauth.dart';
@@ -15,16 +15,7 @@ class ResetPassword extends StatelessWidget {
     ResetPasswordControllerImp controller =
         Get.put(ResetPasswordControllerImp());
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: AppColor.black,
-        elevation: 0.0,
-        title: Text('ResetPassword',
-            style: Theme.of(context)
-                .textTheme
-                .headlineLarge!
-                .copyWith(color: AppColor.gray)),
-      ),
+      appBar: const CustomAppBar(),
       body: Container(
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
         child: ListView(children: [

@@ -12,7 +12,7 @@ class SignUpControllerImp extends SignUpController {
   late TextEditingController phone;
   late TextEditingController password;
 
-  @override
+  @override 
   signUp() {
      Get.offNamed(AppRoute.checkphone) ; 
   }

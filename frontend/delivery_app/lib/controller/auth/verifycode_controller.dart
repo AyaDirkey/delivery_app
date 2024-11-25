@@ -18,6 +18,8 @@ class VerifyCodeControllerImp extends VerifyCodeController {
     Get.offNamed(AppRoute.resetPassword);
   }
 
+  void goToHomePage() {}
+
 
  
 }

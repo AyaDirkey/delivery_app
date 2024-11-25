@@ -1,39 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/verifycode_controller.dart'; 
-import 'package:frontend/core/constant/color.dart'; 
+import 'package:frontend/view/widget/auth/customappbar.dart';
+import 'package:frontend/view/widget/auth/custombuttonauth.dart'; 
 import 'package:frontend/view/widget/auth/customtextbodyauth.dart'; 
 import 'package:frontend/view/widget/auth/customtexttitleauth.dart'; 
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:get/get.dart';
 
 class VerfiyCode extends StatelessWidget {
-  const VerfiyCode({super.key});
+  const VerfiyCode({super.key}); 
 
   @override
   Widget build(BuildContext context) {
     VerifyCodeControllerImp controller =
         Get.put(VerifyCodeControllerImp());
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: AppColor.redColor,
-        elevation: 0.0,
-        title: Text('App Name',
-            style: Theme.of(context)
-                .textTheme
-                .headlineLarge!
-                .copyWith(color: AppColor.gray)),
-      ),
+      appBar: const CustomAppBar(),
       body: Container(
         color: Colors.black,
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
         child: ListView(children: [
           const SizedBox(height: 20),
-          const CustomTextTitleAuth(text: "Verification Code"),
+            CustomTextTitleAuth(text: "OTP Verification".tr),
           const SizedBox(height: 10),
-          const CustomTextBodyAuth(
+            CustomTextBodyAuth(
               text:
-                  "Please Enter The Digit Code Sent To Your Phone Number"),
+                  "Enter the OTP sent to your phone number".tr),
           const SizedBox(height: 15),
             OtpTextField(
               
@@ -53,6 +45,9 @@ class VerfiyCode extends StatelessWidget {
                 }, // end onSubmit
               ), 
           const SizedBox(height: 40),
+          CustomButtomAuth(text: "Verfiy & Continue".tr, onPressed: () {
+            controller.goToHomePage() ; 
+          }),
         ]),
       ),
     );

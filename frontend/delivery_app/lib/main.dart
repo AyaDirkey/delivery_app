@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
           headlineLarge: TextStyle(
                   color: AppColor.white,
                   fontWeight: FontWeight.bold, 
-                  fontSize: 27),
+                  fontSize: 32),
           bodyMedium: TextStyle(
                     color: AppColor.gray,
                     fontSize: 18),

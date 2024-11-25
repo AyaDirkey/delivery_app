@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/login_controller.dart';
-import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/widget/auth/customappbar.dart';
 import 'package:frontend/view/widget/auth/custombuttonauth.dart';
 import 'package:frontend/view/widget/auth/customtextbodyauth.dart';
 import 'package:frontend/view/widget/auth/customtextformauth.dart';
@@ -14,17 +14,8 @@ class Login extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     LoginControllerImp controller = Get.put(LoginControllerImp());
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: AppColor.redColor,
-        elevation: 0.0,
-        title: Text('App Name',
-            style: Theme.of(context)
-                .textTheme
-                .headlineLarge!
-                .copyWith(color: AppColor.white)),
-      ),
+    return  Scaffold(
+      appBar: const CustomAppBar(),
       body: Container(
         color: Colors.black,
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
@@ -58,7 +49,7 @@ class Login extends StatelessWidget {
             child:   Text(
               "FORGOT PASSWORD?".tr,
               textAlign: TextAlign.right,
-               style: TextStyle(
+               style: const TextStyle(
               color: Colors.red, 
              ),
             ),

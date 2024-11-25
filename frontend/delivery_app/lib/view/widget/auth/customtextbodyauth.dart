@@ -7,7 +7,7 @@ class CustomTextBodyAuth extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 25),
+      margin: const EdgeInsets.only(right: 25, left: 25, bottom: 25),
       child: Text(
         text,
         textAlign: TextAlign.center,

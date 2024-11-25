@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/widget/auth/customappbar.dart';
 import 'package:frontend/view/widget/auth/custombuttonauth.dart';
 import 'package:get/get_utils/get_utils.dart';
 
@@ -9,16 +10,7 @@ class SuccessResetPassword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: AppColor.black,
-        elevation: 0.0,
-        title: Text('Success',
-            style: Theme.of(context)
-                .textTheme
-                .headlineLarge!
-                .copyWith(color: AppColor.gray)),
-      ),
+      appBar: const CustomAppBar(),
       body: Container(
         padding: const EdgeInsets.all(15),
         child: Column(children: [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/constant/color.dart';
 
 class CustonTextFormAuth extends StatelessWidget {
   final String hinttext;
@@ -16,21 +17,38 @@ class CustonTextFormAuth extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 20),
+      margin: const EdgeInsets.only(bottom: 40),
       child: TextFormField(
         controller: mycontroller,
+        style: const TextStyle(
+          color: AppColor.gray
+        ),
+        cursorColor: AppColor.primaryColor,
         decoration: InputDecoration(
-            hintText: hinttext,
-            hintStyle: const TextStyle(fontSize: 14),
-            floatingLabelBehavior: FloatingLabelBehavior.always,
-            contentPadding:
-                const EdgeInsets.symmetric(vertical: 5, horizontal: 30),
-            label: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 9),
-                child: Text(labeltext)),
-            suffixIcon: Icon(iconData),
-            border:
-                OutlineInputBorder(borderRadius: BorderRadius.circular(30))),
+          hintText: hinttext,
+          hintStyle: const TextStyle(fontSize: 14,),
+          floatingLabelBehavior: FloatingLabelBehavior.always,
+          contentPadding:
+              const EdgeInsets.symmetric(vertical: 5, horizontal: 30),
+
+          label: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 9),
+              child: Text(
+                labeltext, 
+                style: const TextStyle(color: AppColor.gray),
+              )),
+          suffixIcon: Icon(iconData),
+          suffixIconColor: AppColor.gray,
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(30),
+            borderSide: const BorderSide(color: AppColor.primaryColor),
+          ),
+          enabledBorder:
+              OutlineInputBorder(
+                borderRadius: BorderRadius.circular(30),
+                borderSide: const BorderSide(color: AppColor.gray)
+              )),
+          
       ),
     );
   }

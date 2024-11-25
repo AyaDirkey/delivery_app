@@ -19,9 +19,10 @@ class CustomTextSignUpOrSignIn extends StatelessWidget {
         Text(textone),
         InkWell(
           onTap: onTap,
-          child: Text(texttwo,
+          child: Text(" $texttwo",
               style: const TextStyle(
-                  color: AppColor.primaryColor, fontWeight: FontWeight.bold)),
+                  color: AppColor.primaryColor, 
+                  fontWeight: FontWeight.bold)),
         )
       ],
     );
