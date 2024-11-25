@@ -5,6 +5,8 @@ import 'package:frontend/core/services/services.dart';
 import 'package:frontend/view/screen/onboarding.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'routes.dart';
+//import 'package:frontend/test.dart';
+import 'package:get/get.dart';
 
 void main() async{
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class ShareLocation extends GetView<ShareloactionControllerImp> {
   const ShareLocation({super.key});
@@ -21,7 +20,7 @@ class ShareLocation extends GetView<ShareloactionControllerImp> {
               onPressed: (){
                 controller.next();
               },
-              child: Text("Sign in"),
+              child: const Text("Sign in"),
             )
           ],
         )
