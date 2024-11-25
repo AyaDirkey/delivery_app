@@ -41,12 +41,12 @@ class VerfiyCode extends StatelessWidget {
                 },
                 //runs when every textfield is filled
                 onSubmit: (String verificationCode) {
-                     controller.goToResetPassword() ; 
+                     controller.goNextPage() ; 
                 }, // end onSubmit
               ), 
           const SizedBox(height: 40),
           CustomButtomAuth(text: "Verfiy & Continue".tr, onPressed: () {
-            controller.goToHomePage() ; 
+            controller.goNextPage() ; 
           }),
         ]),
       ),

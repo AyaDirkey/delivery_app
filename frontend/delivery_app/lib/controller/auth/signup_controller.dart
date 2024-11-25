@@ -14,7 +14,7 @@ class SignUpControllerImp extends SignUpController {
 
   @override 
   signUp() {
-     Get.offNamed(AppRoute.checkphone) ; 
+     Get.offNamed(AppRoute.verfiyCode) ; 
   }
 
   @override
