@@ -12,7 +12,19 @@ class ShareLocation extends GetView<ShareloactionControllerImp> {
       appBar: AppBar(
         title: const Text('location'),
       ),
-      body: Container()
+      body: Container(
+                child: Column(
+          children: [
+            const Text("location"),
+            MaterialButton(
+              onPressed: (){
+                controller.next();
+              },
+              child: const Text("Sign in"),
+            )
+          ],
+        )
+      )
     );
   }
 }
