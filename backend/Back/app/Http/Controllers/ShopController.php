@@ -12,16 +12,27 @@ class ShopController extends Controller
     
     public function index(){
         $shops = Shop::paginate(10);
-        return response()->json($shops , 200);
+        return response()->json([
+            'message' => 'shops sent',
+            'data' => $shops
+            ] , 200);
     }
 
     public function show($id){
         $shop = Shop::find($id);
         if($shop){
             $products=Product::where('shop_id',$id);
-            return response()->json($products , 200);
+            return response()->json([
+                'message' => 'shop details sent ',
+                'data' => [
+                    'shopName'=> $shop->name,
+                    'products' => $products
+                    ]
+                ] , 200);
         }else{
-            return response()->json('Shop not found');
+            return response()->json([
+                'message' => 'Shop not found'
+            ]);
         }
     }
 
@@ -41,7 +52,7 @@ class ShopController extends Controller
             return response()->json('Shop Added' , 201);
         }catch(Exception $e){
             return response()->json([
-                'there is already a shop with this name'
+                'message' => 'there is already a shop with this name'
             ] , 500);
         }
     }
@@ -57,10 +68,12 @@ class ShopController extends Controller
                 'name' => 'required|unique:shops,name'
             ]);
             Shop::where('id' , $id)->update(['name' => $request->name]);
-            return response()->json('Shop Updated' , 200 );
+            return response()->json([
+                'message' => 'Shop Updated'
+                ] , 200 );
         }catch(Exception $e){
             return response()->json([
-                "can't update shop name to another existing shop name"
+                'message' => "can't update shop name to another existing shop name"
             ] , 500);
         }
     }
@@ -74,14 +87,18 @@ class ShopController extends Controller
         $shop = Shop::find($id);
         if($shop){
             $shop->delete();
-            return response()->json('Shop Deleted');
+            return response()->json([
+                'message' => 'Shop Deleted'
+            ]);
         }else{
-            return response()->json('shop not found');
+            return response()->json([
+                'message' => 'shop not found'
+            ]);
         }
     }
 
     public function search($name){
-        /// needs to be changed
+        /// must change
         if($name){
         return Shop::where("name",$name)->get();
         }else{

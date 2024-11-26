@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ShopController;
@@ -73,5 +74,10 @@ Route::post('/login',[AuthController::class,'login']);
 Route::middleware('auth:sanctum')->post('/logout',[AuthController::class,'logout']);
 Route::post('/register',[AuthController::class,'register']);
 
-
+Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::class)->group(function(){
+    Route::post('/update','update');
+    Route::get('/favourites','favourites');
+    Route::post('/favourites/add','addFavourite');
+    Route::post('/favourites/remove','removeFavourite');
+});
 

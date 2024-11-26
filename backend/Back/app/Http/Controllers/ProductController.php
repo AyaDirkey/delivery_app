@@ -12,18 +12,28 @@ class ProductController extends Controller
     public function index(){
         $products = Product::paginate(10);
         if($products){
-            return response()->json($products , 200);
+            return response()->json([
+                'message' => 'products sent',
+                'data' => $products
+                ] , 200);
         }else{
-            return response()->json('no products');
+            return response()->json([
+                'message' =>'no products'
+            ]);
         }
     }
 
     public function show($id){
         $product = Product::find($id);
         if($product){
-            return response()->json($product , 200);
+            return response()->json([
+                'message' => 'product details sent',
+                'data' => $product
+                ] , 200);
         }else{
-            return response()->json('Product not found');
+            return response()->json([
+                'message' => 'Product not found'
+            ]);
         }
     }
 
@@ -31,7 +41,7 @@ class ProductController extends Controller
         /// shouldn't have dd!! also different from update! needs to be checked
         if($request->user()->tokenCan(Abilities::User)){
             return response()->json([
-                "you're not authorized"
+                'message' => "you're not authorized"
             ]);
         }
         Validator::make($request->all(),[
@@ -70,7 +80,9 @@ class ProductController extends Controller
         }
         
         $product->save();
-        return response()->json('product added' , 201);
+        return response()->json([
+            'message' => 'product added'
+            ] , 201);
     }
 
     public function update($id , Request $request){
@@ -110,7 +122,9 @@ class ProductController extends Controller
                 $product->image = $filename;
             }
             $product->save();
-            return response()->json('product updated');
+            return response()->json([
+                'message' => 'product updated'
+            ]);
         }
     }
 
@@ -122,15 +136,19 @@ class ProductController extends Controller
                     unlink($image_path); 
                 }
             $product->delete();
-            return response()->json('product is deleted');
+            return response()->json([
+                'message' => 'product is deleted'
+            ]);
         }
         else{
-            return response()->json('product not found');
+            return response()->json([
+                'message' => 'product not found'
+            ]);
         }
     }
 
     public function search($name){
-        /// needs to be changed
+        /// must change
         if($name){
         return Product::where("name",$name)->get();
         }else{

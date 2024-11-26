@@ -25,11 +25,13 @@ class AuthController extends Controller
         $abilities=Abilities::getAbilities($user);
         return response()->json([
             'message' => 'login succesfully',
-            'token' => $user->createToken
-            ('API token',
-            $abilities,
-            now()->addMonth()
-            )->plainTextToken
+            'data' => [
+                'token' => $user->createToken
+                ('API token',
+                $abilities,
+                now()->addMonth()
+                )->plainTextToken
+            ]
         ]);
     }
 
@@ -58,7 +60,7 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'account created succesfully',
-            [
+            'data' => [
                 'token' => $user->createToken(
                     'API token',
                     $abilites,

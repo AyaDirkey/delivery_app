@@ -262,12 +262,12 @@ class OrderController extends Controller
             $product=Product::firstWhere('product_id',$product_quantity->product_id);
             if(is_null($product)){
                 return response()->json([
-                    'some products not found'
+                    'message' => 'some products not found'
                 ]);
             }
             if($product->quantity < $product_quantity->quantity){
                 return response()->json([
-                    "you're ordering more quantity than existed"
+                    'message'=>"you're ordering more quantity than existed"
                 ]);
             }
             $totalPrice=$totalPrice+$product_quantity->quantity * $product->price;
@@ -278,7 +278,7 @@ class OrderController extends Controller
             $request->location->city,
             $request->location->street
         ];
-        $id=Location::whereAll(['longitude','langitude','city','street'],$locationAttributes);
+        $id=Location::whereAll(['longitude','langitude','city','street'],$locationAttributes)->pluck('id');
         if(is_null($id)){
             $id=Location::create($locationAttributes)->pluck('id');
         }
@@ -287,7 +287,7 @@ class OrderController extends Controller
             'location_id'=>$id,
             'total_price'=>$totalPrice
         ];
-        $order_id=Order::create($attributes)->pluck('id');
+        $order=Order::create($attributes);
         foreach($request->data->products as $product_quantity){
             $attributes=self::DEFAULTS;
             $attributes['product_id']=$product_quantity->product_id;
@@ -295,9 +295,13 @@ class OrderController extends Controller
             $product=Product::where('id',$attributes['product_id']);
             $product->quantity-=$attributes['quantity'];
             $product_quantity->save();
-            $attributes['order_id']=$order_id;
+            $attributes['order_id']=$order->id;
             BreakTable::create($attributes);
         }
+        return response()->json([
+            'message' => 'order added',
+            'data' => $order 
+        ]);
     }
     
     public function index(Request $request){
@@ -305,15 +309,17 @@ class OrderController extends Controller
             $orders=Order::where('user_id',$request->user()->user_id);
             if(is_null($orders)){
                 return response()->json([
-                    "this user doesn't have orders yet"
+                    'message' => "this user doesn't have orders yet"
                 ]);
             }
             return response()->json([
+                'message'=>" User order's send successfully",
                 'data'=>$orders
             ]);
         }
         $orders=Order::paginate(10);
         return response()->json([
+            'message'=> 'all order sent successfully',
             'data'=>$orders
         ]);
     }
@@ -322,17 +328,18 @@ class OrderController extends Controller
         $order=Order::firstWhere('id',$id);
         if(is_null($order)){
             return response()->json([
-                'Order not found'
+                'message'=>'Order not found'
             ]);
         }
         if($request->user()->tokenCan(Abilities::User)){
             if($order->user_id != $request->user()->user_id){
                 return response()->json([
-                    "you're not authorized"
+                    'message'=>"you're not authorized"
                 ]);
             }
         }
         return response()->json([
+            'message' => 'order details sent successfully',
             'data' => $order
         ]);
     }
@@ -341,14 +348,14 @@ class OrderController extends Controller
         $order_id=Order::firstWhere('id',$request->data->order_id)->pluck('id');
         if(is_null($order_id)){
             return response()->json([
-                'Order not found'
+                'message' => 'Order not found'
             ]);
         }
         $order_user_id=Order::where('id',$order_id)->pluck('user_id');
         if($request->user()->tokenCan(Abilities::User)){
             if($request->user()->user_id!=$order_user_id){
                 return response()->json([
-                    "you're not authorized"
+                    'message' => "you're not authorized"
                 ]);
             }
         }
@@ -365,20 +372,24 @@ class OrderController extends Controller
         }
         $order=Order::where('id',$order_id);
         $order->delete();
+        return response()->json([
+            'message' => 'order deleted'
+        ]);
     }
     public function update(Request $request){
         $order=Order::firstWhere('id',$request->data->order_id);
         if(is_null($order)){
             return response()->json([
-                'Order not found'
+                'message' => 'Order not found'
             ]);
         }
         if($request->user()->tokenCan(Abilities::User)){
             if($request->user()->user_id != $order->user_id)
             return response()->json([
-                "you're not authorized"
+                'message' => "you're not authorized"
             ]);
         }
+        //// needs to be continued, depends on frontend
         ///// if data coming is the full order, has bug if the admin updated an order of another user
         self::destroy($request);
         self::store($request);
@@ -388,24 +399,25 @@ class OrderController extends Controller
     {
         if($request->user()->tokenCan(Abilities::User)){
             return response()->json([
-                "you're not authorized"
+                'message' => "you're not authorized"
             ]);
         }
         $order=Order::firstWhere('id',$request->data->order_id);
         if(is_null($order)){
             return response()->json([
-                'Order not found'
+                'message' => 'Order not found'
             ]);
         }
         try{
             $order->status=$request->data->status;
             $order->save();
             return response()->json([
-                "status updated successfully"
+                'message' => "status updated successfully",
+                'data' => $order
             ]);
         }catch(Exception $e){
             return response()->json([
-                'status value is not one of these values [Pending,Canceled,delivering,deliverd]'
+                'message' => 'status value is not one of these values [Pending,Canceled,delivering,deliverd]'
             ]);
         }
     }

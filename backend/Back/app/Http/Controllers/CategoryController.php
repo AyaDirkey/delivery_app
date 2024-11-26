@@ -11,16 +11,27 @@ class CategoryController extends Controller
 {
     public function index() {
         $categories = Category::paginate(10);
-        return response()->json($categories , 200);
+        return response()->json([
+            'message' => 'categories sent',
+            'data' => $categories
+            ] , 200);
     }
 
     public function show($id) {
         $category = Category::find($id);
         if ($category) {
             $products=Product::where('category_id',$id);
-            return response()->json($products , 200);
+            return response()->json([
+                'message' => 'category details sent',
+                'data' => [
+                    'name' => $category->name,
+                    'products' => $products
+                    ]
+                ] , 200);
         } else  {
-            return response()->json('Category not found');
+            return response()->json([
+                'message' => 'Category not found'
+            ]);
         }
     }
 
@@ -37,10 +48,12 @@ class CategoryController extends Controller
             $category = new Category();
             $category->name = $request->name;
             $category->save();
-            return response()->json('category added' , 201);
+            return response()->json([
+                'message' => 'category added'
+                ] , 201);
         }catch(Exception $e){
             return response()->json([
-                'there is already a category with this name'
+                'message' => 'there is already a category with this name'
             ] , 500);
         }
     }
@@ -56,10 +69,12 @@ class CategoryController extends Controller
                 'name' => 'required|unique:categories,name',
             ]);
            Category::where('id' , $id)->update(['name' => $request->name]);
-           return response()->json('category updated' , 200);
+           return response()->json([
+            'message' => 'category updated'
+            ] , 200);
         }catch(Exception $e){
             return response()->json([
-                "you can't change the Category name to another existing category name"
+                'message' => "you can't change the Category name to another existing category name"
             ] , 500);
         }
     }
@@ -74,9 +89,13 @@ class CategoryController extends Controller
         if($category){
             $category->delete();
             Product::where('category_id',$id)->update(['category_id'=>null]);
-            return response()->json('category deleted');
+            return response()->json([
+                'message' => 'category deleted'
+            ]);
         } else {
-            return response()->json('category not found');
+            return response()->json([
+                'message' => 'category not found'
+            ]);
+        }
     }
-}
 }
