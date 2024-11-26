@@ -18,3 +18,7 @@ List<OnBoardingModel> onBoardingList = [
     image: AppImageAsset.onboarding3,
   ),
 ];
+
+List<dynamic> searchResultsList = [
+
+];

@@ -22,7 +22,7 @@ class CustomButtonOnBoarding extends GetView<OnBoardingControllerImp> {
           colors: [
             AppColor.redColor,
             AppColor.primaryColor,
-        ])
+        ]) 
       ),
       child: MaterialButton(
         //padding: const EdgeInsets.symmetric(horizontal: 100, vertical: 0),
