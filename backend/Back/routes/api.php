@@ -9,44 +9,38 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\LocationController;
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
 
-//shops
+
+//shops(search)
 Route::prefix('shops')->controller(ShopController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
-    Route::post('search/{name}' , 'search');
+    // Route::post('search/{name}' , 'search');
 });
 
-//Categories
+
+
+//Categories (done)
 Route::prefix('categories')->controller(CategoryController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
 });
 
-//orders
+
+//products(search and update need to chexk )
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
-    Route::get('{id}', 'show'); 
+    Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
-    Route::middleware('auth:sanctum')->put('{id}', 'update'); 
-    Route::middleware('auth:sanctum')->delete('{id}', 'delete'); 
-    Route::post('search/{name}' , 'search');
+    Route::middleware('auth:sanctum')->put('/update', 'update'); 
+    Route::middleware('auth:sanctum')->delete('/delete', 'delete'); 
+    // Route::post('search/{name}' , 'search'); 
 }); 
 
 
-//orders
+//orders(show and update)
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
     Route::post('/','store');
     Route::get('/', 'index');
@@ -57,10 +51,13 @@ Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController:
 });
 
 
+//Auth (done)
 Route::post('/login',[AuthController::class,'login']);
 Route::middleware('auth:sanctum')->post('/logout',[AuthController::class,'logout']);
 Route::post('/register',[AuthController::class,'register']);
 
+
+//users (done)
 Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::class)->group(function(){
     Route::post('/update','update');
     Route::get('/favourites','favourites');

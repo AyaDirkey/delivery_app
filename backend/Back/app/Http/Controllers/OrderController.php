@@ -164,7 +164,6 @@ public function destroy(Request $request) {
     ]);
 }
 
-
     
     // public function update(Request $request){
     //     $order=Order::firstWhere('id',$request->data->order_id);
