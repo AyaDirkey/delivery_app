@@ -14,7 +14,7 @@ class Location extends Model
     protected $fillable = [
         'longitude',
         'langitude',
-        'area',
+        'city',
         'street',
     ];
 

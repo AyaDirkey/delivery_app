@@ -68,25 +68,35 @@ class OrderController extends Controller
             $totalPrice=$totalPrice+$product_quantity['quantity'] * $product->price;
         }
         $locationAttributes=[
-            $request->location['longitude'],
-            $request->location['langitude'],
-            $request->location['city'],
-            $request->location['street']
+            'longitude' => $request->location['longitude'],
+            'langitude' => $request->location['langitude'],
+            'city' => $request->location['city'],
+            'street' => $request->location['street']
         ];
-        $id=Location::whereAll(['longitude','langitude','city','street'],$locationAttributes)->pluck('id');
-        if(is_null($id)){
-            Location::create($locationAttributes);
-            $id=Location::firstWhere($locationAttributes)->pluck('id');
+        $locations=Location::all();
+        $id=-1;
+        foreach($locations as $location){
+            if($location->longitude != $locationAttributes['longitude'])continue;
+            if($location->langitude != $locationAttributes['langitude'])continue;
+            if($location->city != $locationAttributes['city'])continue;
+            if($location->street != $locationAttributes['street'])continue;
+            $id=$location->id;
+            break;
         }
-        return response()->json([
-            'message' => 'check',
-            'data' => $id
-        ]);
+        
+        if($id==-1){
+            $location=Location::create($locationAttributes);
+            $id=$location->id;
+        }
         $attributes = [
-            'user_id'=> $request->user()->user_id,
+            'user_id'=> $request->user()->id,
             'location_id'=>$id,
             'total_price'=>$totalPrice
         ];
+        /*return response()->json([
+            'message' => 'check',
+            'data' => $location
+        ]);*/
         $order=Order::create($attributes);
         foreach($request->data['products'] as $product_quantity){
             $attributes=self::DEFAULTS;
