@@ -1,4 +1,6 @@
+import 'package:flutter_map/flutter_map.dart';
 import 'package:frontend/core/constant/imageasset.dart';
+import 'package:frontend/data/model/marker_data_model.dart';
 import 'package:frontend/data/model/onboardingmodel.dart';
 
 List<OnBoardingModel> onBoardingList = [
@@ -17,6 +19,13 @@ List<OnBoardingModel> onBoardingList = [
     body: "By knowing your current location, we can accurately estimate delivery times and ensure that your orders arrive when you need them.",
     image: AppImageAsset.onboarding3,
   ),
+];
+
+List<MarkerDataModel> markersDataList = [
+
+];
+List <Marker> markerList = [
+
 ];
 
 List<dynamic> searchResultsList = [
