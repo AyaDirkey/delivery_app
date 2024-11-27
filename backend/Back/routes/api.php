@@ -61,12 +61,6 @@ Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController:
 });
 
 
-//location
-Route::middleware('auth:sanctum')->prefix('locations')->controller(LocationController::class)->group(function () {
-    Route::post('/', 'store');
-    Route::put('/{id}', 'update');
-});
-
 
 Route::post('/login',[AuthController::class,'login']);
 Route::middleware('auth:sanctum')->post('/logout',[AuthController::class,'logout']);

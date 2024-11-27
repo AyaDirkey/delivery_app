@@ -53,40 +53,45 @@ class OrderController extends Controller
     public function store(Request $request)
     {
         $totalPrice=0;
-        foreach($request->data->products as $product_quantity){
-            $product=Product::firstWhere('product_id',$product_quantity->product_id);
+        foreach($request->data['products'] as $product_quantity){
+            $product=Product::firstWhere('id',$product_quantity['product_id']);
             if(is_null($product)){
                 return response()->json([
                     'message' => 'some products not found'
                 ]);
             }
-            if($product->quantity < $product_quantity->quantity){
+            if($product->quantity < $product_quantity['quantity']){
                 return response()->json([
                     'message'=>"you're ordering more quantity than existed"
                 ]);
             }
-            $totalPrice=$totalPrice+$product_quantity->quantity * $product->price;
+            $totalPrice=$totalPrice+$product_quantity['quantity'] * $product->price;
         }
         $locationAttributes=[
-            $request->location->longitude,
-            $request->location->langitude,
-            $request->location->city,
-            $request->location->street
+            $request->location['longitude'],
+            $request->location['langitude'],
+            $request->location['city'],
+            $request->location['street']
         ];
         $id=Location::whereAll(['longitude','langitude','city','street'],$locationAttributes)->pluck('id');
         if(is_null($id)){
-            $id=Location::create($locationAttributes)->pluck('id');
+            Location::create($locationAttributes);
+            $id=Location::firstWhere($locationAttributes)->pluck('id');
         }
+        return response()->json([
+            'message' => 'check',
+            'data' => $id
+        ]);
         $attributes = [
             'user_id'=> $request->user()->user_id,
             'location_id'=>$id,
             'total_price'=>$totalPrice
         ];
         $order=Order::create($attributes);
-        foreach($request->data->products as $product_quantity){
+        foreach($request->data['products'] as $product_quantity){
             $attributes=self::DEFAULTS;
-            $attributes['product_id']=$product_quantity->product_id;
-            $attributes['quantity']=$product_quantity->quantity;
+            $attributes['product_id']=$product_quantity['product_id'];
+            $attributes['quantity']=$product_quantity['quantity'];
             $product=Product::where('id',$attributes['product_id']);
             $product->quantity-=$attributes['quantity'];
             $product_quantity->save();
