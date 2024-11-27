@@ -23,19 +23,16 @@ use App\Http\Controllers\LocationController;
 //shops
 Route::prefix('shops')->controller(ShopController::class)->group(function () {
     Route::get('/', 'index'); 
-    Route::get('{id}', 'show'); 
+    Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
-    Route::middleware('auth:sanctum')->put('{id}', 'update'); 
-    Route::middleware('auth:sanctum')->delete('{id}', 'delete'); 
     Route::post('search/{name}' , 'search');
 });
 
 //Categories
 Route::prefix('categories')->controller(CategoryController::class)->group(function () {
     Route::get('/', 'index'); 
-    Route::get('{id}', 'show'); 
+    Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
-    Route::middleware('auth:sanctum')->delete('{id}', 'delete'); 
 });
 
 //orders
@@ -52,13 +49,12 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 //orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
     Route::post('/','store');
-    Route::get('/orders', 'index');
-    Route::get('/delete', 'destroy'); 
+    Route::get('/', 'index');
+    Route::delete('/destroy', 'destroy'); 
     // Route::get('/orders/{id}', 'show');
     // Route::get('/orders', 'index');
     Route::post('/update-status', 'updateStatus');    
 });
-
 
 
 Route::post('/login',[AuthController::class,'login']);

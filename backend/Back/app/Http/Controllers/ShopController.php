@@ -18,17 +18,23 @@ class ShopController extends Controller
             ] , 200);
     }
 
-    public function show($id){
-        $shop = Shop::find($id);
+    public function show(Request $request){
+        $shop = Shop::find($request->data['id']);
         if($shop){
-            $products=Product::where('shop_id',$id);
+            /*$data=Product::all();
+            $products=[];
+            foreach($data as $product){
+                if($product->shop_id != $request->data['id'])continue;
+                array_push($products,$product);
+            } */
+           $products = Product::where('shop_id',$request->data['id'])->get();           
             return response()->json([
                 'message' => 'shop details sent ',
                 'data' => [
                     'shopName'=> $shop->name,
                     'products' => $products
-                    ]
-                ] , 200);
+                ]
+            ] , 200);
         }else{
             return response()->json([
                 'message' => 'Shop not found'
@@ -54,46 +60,6 @@ class ShopController extends Controller
             return response()->json([
                 'message' => 'there is already a shop with this name'
             ] , 500);
-        }
-    }
-
-    public function update($id , Request $request){
-        if($request->user()->tokenCan(Abilities::User)){
-            return response()->json([
-                'message' => 'you are not authorized'
-            ]);
-        }
-        try{
-            $validated = $request->validate([
-                'name' => 'required|unique:shops,name'
-            ]);
-            Shop::where('id' , $id)->update(['name' => $request->name]);
-            return response()->json([
-                'message' => 'Shop Updated'
-                ] , 200 );
-        }catch(Exception $e){
-            return response()->json([
-                'message' => "can't update shop name to another existing shop name"
-            ] , 500);
-        }
-    }
-
-    public function delete(Request $request,$id){
-        if($request->user()->tokenCan(Abilities::User)){
-            return response()->json([
-                'message' => 'you are not authorized'
-            ]);
-        }
-        $shop = Shop::find($id);
-        if($shop){
-            $shop->delete();
-            return response()->json([
-                'message' => 'Shop Deleted'
-            ]);
-        }else{
-            return response()->json([
-                'message' => 'shop not found'
-            ]);
         }
     }
 

@@ -17,10 +17,15 @@ class CategoryController extends Controller
             ] , 200);
     }
 
-    public function show($id) {
-        $category = Category::find($id);
+    public function show(Request $request) {
+        $category = Category::find($request->data['id']);
         if ($category) {
-            $products=Product::where('category_id',$id);
+            $data=Product::all();
+            $products=[];
+            foreach($data as $product){
+                if($product->category_id != $request->data['id'])continue;
+                array_push($products,$product);
+            }
             return response()->json([
                 'message' => 'category details sent',
                 'data' => [

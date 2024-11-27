@@ -17,4 +17,12 @@ class Location extends Model
         'city',
         'street',
     ];
+
+    public function users(){
+        return $this->hasMany(User::class,'location_id');
+    }
+    
+    public function orders(){
+        return $this->hasMany(Order::class,'location_id');
+    }
 }

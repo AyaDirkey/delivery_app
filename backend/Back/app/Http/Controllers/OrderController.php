@@ -54,7 +54,7 @@ class OrderController extends Controller
             break;
         }
         if($id==-1){
-            $location=Location::create($l*-ocationAttributes);
+            $location=Location::create($locationAttributes);
             $id=$location->id;
         }
 
@@ -90,38 +90,36 @@ class OrderController extends Controller
                 ]);
             }
             return response()->json([
-                'message'=>" User order's send successfully",
+                'message'=>" User order's sent successfully",
                 'data'=>$orders
             ]);
         }
         $orders=Order::paginate(10);
         return response()->json([
-            'message'=> 'all order sent successfully',
+            'message'=> 'all orders sent successfully',
             'data'=>$orders
         ]);
     }
 
-    //_________________________________________________________________
-    // public function show(Request $request,$id){
-    //     $order=Order::firstWhere('id',$id);
-    //     if(is_null($order)){
-    //         return response()->json([
-    //             'message'=>'Order not found'
-    //         ]);
-    //     }
-    //     if($request->user()->tokenCan(Abilities::User)){
-    //         if($order->user_id != $request->user()->user_id){
-    //             return response()->json([
-    //                 'message'=>"you're not authorized"
-    //             ]);
-    //         }
-    //     }
-    //     return response()->json([
-    //         'message' => 'order details sent successfully',
-    //         'data' => $order
-    //     ]);
-    // }
-    //_________________________________________________________________
+    public function show(Request $request,$id){
+        $order=Order::firstWhere('id',$id);
+        if(is_null($order)){
+             return response()->json([
+                'message'=>'Order not found'
+            ]);
+        }
+        if($request->user()->tokenCan(Abilities::User)){
+            if($order->user_id != $request->user()->user_id){
+                return response()->json([
+                    'message'=>"you're not authorized"
+                ]);
+            }
+        }
+        return response()->json([
+            'message' => 'order details sent successfully',
+            'data' => $order
+        ]);
+    }
 
 
 
@@ -130,6 +128,13 @@ public function destroy(Request $request) {
         return response()->json([
             'message' => 'Order ID is missing'
         ]);
+    }
+    if($request->user()->tokenCan(Abilities::User)){
+        if($request->user()->id != $request->data['order_id']){
+            return response()->json([
+                'message' => "you're not authorized"
+            ]);
+        }
     }
     $order = Order::firstWhere('id', $request->data['order_id']);
     if (is_null($order)) {
