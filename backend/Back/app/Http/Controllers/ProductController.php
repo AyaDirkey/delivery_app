@@ -49,7 +49,7 @@ class ProductController extends Controller
             'image' => 'required',
             'price' => 'required|numeric',
             'quantity' => 'required|numeric',
-            'category_id' => 'sometimes|numeric',
+            'category_id' => 'required|numeric',
             'shop_id' => 'required|numeric',
         ]);
 

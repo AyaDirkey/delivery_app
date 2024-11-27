@@ -17,5 +17,4 @@ class Location extends Model
         'city',
         'street',
     ];
-
 }

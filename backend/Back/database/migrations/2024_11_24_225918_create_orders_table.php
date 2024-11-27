@@ -17,6 +17,7 @@ return new class extends Migration
             $table->double('total_price');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('location_id');
+            $table->timestamps();
         });
     }
 

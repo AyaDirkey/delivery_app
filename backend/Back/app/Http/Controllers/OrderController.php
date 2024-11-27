@@ -82,21 +82,35 @@ class OrderController extends Controller
             if($location->street != $locationAttributes['street'])continue;
             $id=$location->id;
             break;
+
+
+        $id=Location::whereAll(['longitude','langitude','city','street'],$locationAttributes)->pluck('id');
+        if($id->isEmpty()){
+            Location::create($locationAttributes);
+            $id=Location::WhereAll(['longitude','langitude','city','street'],$locationAttributes)->pluck('id');
+
         }
-        
+
         if($id==-1){
             $location=Location::create($locationAttributes);
             $id=$location->id;
         }
+
         $attributes = [
             'user_id'=> $request->user()->id,
+
+            'total_price'=>$totalPrice,
+            'user_id'=> $request->user()->id,
             'location_id'=>$id,
-            'total_price'=>$totalPrice
         ];
         /*return response()->json([
             'message' => 'check',
             'data' => $location
         ]);*/
+                //     return response()->json([
+        //     'message' => 'check',
+        //     'data' => $id
+        // ]);
         $order=Order::create($attributes);
         foreach($request->data['products'] as $product_quantity){
             $attributes=self::DEFAULTS;
@@ -112,7 +126,7 @@ class OrderController extends Controller
             'message' => 'order added',
             'data' => $order 
         ]);
-    }
+    }}
     
     public function index(Request $request){
         if($request->user()->tokenCan(Abilities::User)){

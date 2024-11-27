@@ -58,44 +58,46 @@ class CategoryController extends Controller
         }
     }
 
-    public function update(Request $request, $id){
-        if($request->user()->tokenCan(Abilities::User)){
-            return response()->json([
-                'message' => 'you are not authorized'
-            ]);
-        }
-        try{
-            $validated = $request->validate ([
-                'name' => 'required|unique:categories,name',
-            ]);
-           Category::where('id' , $id)->update(['name' => $request->name]);
-           return response()->json([
-            'message' => 'category updated'
-            ] , 200);
-        }catch(Exception $e){
-            return response()->json([
-                'message' => "you can't change the Category name to another existing category name"
-            ] , 500);
-        }
-    }
+    // public function update(Request $request, $id){
+    //     if($request->user()->tokenCan(Abilities::User)){
+    //         return response()->json([
+    //             'message' => 'you are not authorized'
+    //         ]);
+    //     }
+    //     try{
+    //         $validated = $request->validate ([
+    //             'name' => 'required|unique:categories,name',
+    //         ]);
+    //        Category::where('id' , $id)->update(['name' => $request->name]);
+    //        return response()->json([
+    //         'message' => 'category updated'
+    //         ] , 200);
+    //     }catch(Exception $e){
+    //         return response()->json([
+    //             'message' => "you can't change the Category name to another existing category name"
+    //         ] , 500);
+    //     }
+    // }
 
     public function delete(Request $request, $id) {
-        if($request->user()->tokenCan(Abilities::User)){
+        if (!$request->user()->tokenCan(Abilities::User)) {
             return response()->json([
-                'message' => 'you are not authorized'
-            ]);
+                'message' => 'You are not authorized'
+            ], 403);
         }
-        $category =Category::find($id);
-        if($category){
+        $category = Category::find($id);
+        if ($category) {
+            Product::where('category_id', $id)->delete();
             $category->delete();
-            Product::where('category_id',$id)->update(['category_id'=>null]);
+    
             return response()->json([
-                'message' => 'category deleted'
+                'message' => 'Category and its related products have been deleted'
             ]);
         } else {
             return response()->json([
-                'message' => 'category not found'
-            ]);
+                'message' => 'Category not found'
+            ], 404);
         }
     }
+    
 }

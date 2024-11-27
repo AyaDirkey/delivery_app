@@ -35,11 +35,10 @@ Route::prefix('categories')->controller(CategoryController::class)->group(functi
     Route::get('/', 'index'); 
     Route::get('{id}', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
-    Route::middleware('auth:sanctum')->put('{id}', 'update'); 
     Route::middleware('auth:sanctum')->delete('{id}', 'delete'); 
 });
 
-
+//orders
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('{id}', 'show'); 
