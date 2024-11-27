@@ -16,10 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->nullable();
             $table->foreignId('product_id')->nullable();
-            $table->foreignId('shop_id')->nullable();
-            $table->foreignId('category_id')->nullable();
             $table->foreignId('order_id')->nullable();
-            $table->foreignId('location_id')->nullable();
             $table->double('quantity')->nullable();
             $table->timestamps();
         });

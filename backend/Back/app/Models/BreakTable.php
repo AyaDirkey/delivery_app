@@ -18,11 +18,8 @@ class BreakTable extends Model
     protected $fillable = [
         'user_id',
         'product_id',
-        'shop_id',
-        'category_id',
         'order_id',
-        'quantity',
-        'location_id'
+        'quantity'
     ];
 
     public function user(){
@@ -32,20 +29,9 @@ class BreakTable extends Model
     public function product(){
         return $this->belongsTo(Product::class , 'product_id');
     }
-
-    public function category(){
-        return $this->belongsTo(Category::class , 'category_id');
-    }
-
-    public function shop(){
-        return $this->belongsTo(Shop::class , 'shop_id');
-    }
-
     public function order(){
         return $this->belongsTo(Order::class , 'order_id');
     }
 
-    public function location(){
-        return $this->belongsTo(Location::class , 'location_id');
-    }
+
 }

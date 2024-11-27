@@ -13,10 +13,7 @@ class UserController extends Controller
     public const DEFAULTS=[
         'user_id'=>null,
         'product_id'=>null,
-        'shop_id'=>null,
-        'category_id'=>null,
         'order_id'=>null,
-        'location_id'=>null,
         'quantity'=>null,
     ];
     public function update(Request $request){
@@ -48,8 +45,8 @@ class UserController extends Controller
     public function favourites(Request $request){
         $user_id=$request->user()->user_id;
         $relations=BreakTable::whereAll(
-            ['user_id','shop_id','category_id','order_id'],
-            [$user_id,null,null,null]
+            ['user_id','order_id'],
+            [$user_id,null]
         )->pluck('product_id');
         $products=Product::whereIn('id',$relations);
         if(is_null($products)){
@@ -67,8 +64,8 @@ class UserController extends Controller
         $user_id=$request->user()->user_id;
         $product_id=$request->data->product_id;
         $check=BreakTable::firstWhere(
-            ['user_id','shop_id','category_id','order_id','product_id'],
-            [$user_id,null,null,null,$product_id]
+            ['user_id','order_id','product_id'],
+            [$user_id,null,$product_id]
         );
         if(!is_null($check)){
             return response()->json([
@@ -88,8 +85,8 @@ class UserController extends Controller
         $user_id=$request->user()->user_id;
         $product_id=$request->data->product_id;
         $check=BreakTable::firstWhere(
-            ['user_id','shop_id','category_id','order_id','product_id'],
-            [$user_id,null,null,null,$product_id]
+            ['user_id','order_id','product_id'],
+            [$user_id,null,$product_id]
         );
         if(is_null($check)){
             return response()->json([
@@ -121,7 +118,7 @@ class UserController extends Controller
         'message' => 'Profile picture updated successfully',
         'profile_picture_url' => asset('storage/' . $user->profile_picture),
     ]);
-}
+    }
 
     
 }
