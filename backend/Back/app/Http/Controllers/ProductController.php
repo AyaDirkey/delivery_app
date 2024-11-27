@@ -152,7 +152,7 @@ class ProductController extends Controller
         if($name){
         return Product::where("name",$name)->get();
         }else{
-            return response()->json(['message' => 'No Shops found'], 404);
+            return response()->json(['message' => 'No Products found'], 404);
         }
     }
     

@@ -101,5 +101,27 @@ class UserController extends Controller
             'message'=> 'product removed from favourites'
         ]);
     }
+
+    public function updateProfilePicture(Request $request){
+    $request->validate([
+        'profile_picture' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', 
+    ]);
+    $user = $request->user();
+    if ($request->hasFile('profile_picture')) {
+        $file = $request->file('profile_picture');
+        $filename = time() . '_' . $file->getClientOriginalName(); 
+        $path = $file->storeAs('profile_pictures', $filename, 'public'); 
+        if ($user->profile_picture) {
+            \Storage::disk('public')->delete($user->profile_picture);
+        }
+        $user->profile_picture = $path;
+        $user->save();
+    }
+    return response()->json([
+        'message' => 'Profile picture updated successfully',
+        'profile_picture_url' => asset('storage/' . $user->profile_picture),
+    ]);
+}
+
     
 }

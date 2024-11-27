@@ -7,16 +7,15 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+ 
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
             //// must add profile image
             $table->id();
             $table->string('first_name');
-            $table->string('last_name');         
+            $table->string('last_name');    
+            $table->string('profile_picture')->nullable();     
             $table->string('number')->unique();
             //$table->timestamp('number_verified_at')->nullable();
             $table->string('password');

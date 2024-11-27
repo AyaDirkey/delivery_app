@@ -52,14 +52,12 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 
 //orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
-    ////////////////////////////// Aya's Routes  //////////////////////////////////
-    Route::post('/', 'add_order');
-    Route::get('/my_orders', 'myOrder');
-    Route::post('/confirm','confirmOrder');
-    Route::put('/{id}', 'Update_Order_Status');
-    Route::get('users/{id}', 'Get_All_User_Orders');
-    ////////////////////////////// Salim's Routes  //////////////////////////////////
     Route::post('/','store');
+    // Route::get('/orders', 'index');
+    // Route::get('/orders/{id}', 'show');
+    // Route::get('/delete', 'destroy');
+    // Route::get('/orders', 'index');
+    // Route::post('/orders/update-status', 'updateStatus');    
 });
 
 
@@ -79,5 +77,6 @@ Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::cl
     Route::get('/favourites','favourites');
     Route::post('/favourites/add','addFavourite');
     Route::post('/favourites/remove','removeFavourite');
+    Route::post('/user/profile-picture', 'updateProfilePicture');
 });
 
