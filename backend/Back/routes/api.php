@@ -52,11 +52,11 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 //orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
     Route::post('/','store');
-    // Route::get('/orders', 'index');
+    Route::get('/orders', 'index');
+    Route::get('/delete', 'destroy'); 
     // Route::get('/orders/{id}', 'show');
-    // Route::get('/delete', 'destroy');
     // Route::get('/orders', 'index');
-    // Route::post('/orders/update-status', 'updateStatus');    
+    Route::post('/update-status', 'updateStatus');    
 });
 
 
