@@ -63,12 +63,19 @@ class ShopController extends Controller
         }
     }
 
-    public function search($name){
-        /// must change
-        if($name){
-        return Shop::where("name",$name)->get();
-        }else{
-            return response()->json(['message' => 'No Shops found'], 404);
+    public function search(Request $request){
+        $name='%' . $request->input('data.name') . '%';
+        $shops = Shop::where('name','like',$name)->get();
+        if(! $shops->isEmpty()){
+            return response()->json([
+            'message' => 'shops sent',
+            'data' => $shops
+            ]);
         }
+        
+        return response()->json([
+            'message' => 'No shops found'
+        ]);
+        
     }
 }

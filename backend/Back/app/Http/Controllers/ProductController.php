@@ -199,13 +199,20 @@ class ProductController extends Controller
     }
     
 
-    public function search($name){
-        /// must change
-        if($name){
-        return Product::where("name",$name)->get();
-        }else{
-            return response()->json(['message' => 'No Products found'], 404);
+    public function search(Request $request){
+        $name='%' . $request->input('data.name') . '%';
+        $products = Product::where('name','like',$name)->get();
+        if(! $products->isEmpty()){
+            return response()->json([
+            'message' => 'products sent',
+            'data' => $products
+            ]);
         }
+        
+        return response()->json([
+            'message' => 'No products found'
+        ]);
+        
     }
     
     

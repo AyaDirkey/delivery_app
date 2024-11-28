@@ -11,12 +11,12 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\LocationController;
 
 
-//shops(search)
+//shops(done)
 Route::prefix('shops')->controller(ShopController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
-    // Route::post('search/{name}' , 'search');
+    Route::get('/search' , 'search');
 });
 
 
@@ -29,14 +29,14 @@ Route::prefix('categories')->controller(CategoryController::class)->group(functi
 });
 
 
-//products(search)
+//products(done)
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
     Route::middleware('auth:sanctum')->put('/update', 'update'); 
     Route::middleware('auth:sanctum')->delete('/delete', 'delete'); 
-    // Route::post('search/{name}' , 'search'); 
+    Route::get('/search' , 'search'); 
 }); 
 
 
