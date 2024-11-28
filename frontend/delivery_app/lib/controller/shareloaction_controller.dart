@@ -1,11 +1,8 @@
 import 'dart:convert';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/constant/routes.dart';
-import 'package:frontend/data/datasource/static/static.dart';
 import 'package:frontend/data/model/marker_data_model.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -20,6 +17,10 @@ abstract class ShareloactionController extends GetxController {
 }
 
 class ShareloactionControllerImp extends ShareloactionController {
+  
+  var markersDataList = <MarkerDataModel>[].obs;
+  var markerList = <Marker>[].obs;
+  List<dynamic> searchResultsList = [].obs;
 
   @override
   late MapController mapController;
@@ -103,7 +104,7 @@ class ShareloactionControllerImp extends ShareloactionController {
     );
   }
 
-  void showMarkerDialog(BuildContext context, LatLng position){
+  /*void showMarkerDialog(BuildContext context, LatLng position){
     final TextEditingController titleController = TextEditingController();
     final TextEditingController descriptionController = TextEditingController();
 
@@ -139,11 +140,11 @@ class ShareloactionControllerImp extends ShareloactionController {
         ],
       )
     );
-  }
+  }*/
   
   //show marker infor when tapped
 
-  void showMarkerInfo (BuildContext context, MarkerDataModel markerData){
+  /*void showMarkerInfo (BuildContext context, MarkerDataModel markerData){
     showDialog(
       context: context, 
       builder: (context) => AlertDialog(
@@ -156,7 +157,7 @@ class ShareloactionControllerImp extends ShareloactionController {
           icon: Icon(Icons.close))
         ],
       ));
-  }
+  }*/
 
   Future<void> searchPlaces (String query) async {
     if(query.isEmpty){
