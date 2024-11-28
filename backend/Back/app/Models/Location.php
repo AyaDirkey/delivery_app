@@ -18,6 +18,11 @@ class Location extends Model
         'street',
     ];
 
+    protected $hidden = [
+        'id',
+        'created_at',
+        'updated_at'
+    ];
     public function users(){
         return $this->hasMany(User::class,'location_id');
     }

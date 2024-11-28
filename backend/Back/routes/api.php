@@ -29,7 +29,7 @@ Route::prefix('categories')->controller(CategoryController::class)->group(functi
 });
 
 
-//products(search and update need to chexk )
+//products(search)
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
@@ -40,12 +40,12 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 }); 
 
 
-//orders(show and update)
+//orders(update)
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
     Route::post('/','store');
     Route::get('/', 'index');
     Route::delete('/destroy', 'destroy'); 
-    // Route::get('/orders/{id}', 'show');
+    Route::get('/show', 'show');
     // Route::get('/orders', 'index');
     Route::post('/update-status', 'updateStatus');    
 });

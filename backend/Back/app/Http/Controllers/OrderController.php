@@ -101,23 +101,39 @@ class OrderController extends Controller
         ]);
     }
 
-    public function show(Request $request,$id){
-        $order=Order::firstWhere('id',$id);
+    public function show(Request $request){
+        $order=Order::firstWhere('id',$request->input('data.id'));
         if(is_null($order)){
              return response()->json([
                 'message'=>'Order not found'
             ]);
         }
         if($request->user()->tokenCan(Abilities::User)){
-            if($order->user_id != $request->user()->user_id){
+            if($order->user_id != $request->user()->id){
                 return response()->json([
                     'message'=>"you're not authorized"
                 ]);
             }
         }
+        $relations=BreakTable::where('order_id',$request->input('data.id'))->get();
+        $products=[];
+        foreach($relations as $relation){
+            $product=Product::firstWhere('id',$relation->product_id);
+            array_push($products,[
+                'name' => $product->name,
+                'quantity' => $relation->quantity,
+                'totalPrice' => $relation->quantity * $product->price
+            ]);
+        }
+        $location=Location::firstWhere('id',$order->location_id);
         return response()->json([
             'message' => 'order details sent successfully',
-            'data' => $order
+            'data' => [
+                'status' => $order->status,
+                'totalPrice' => $order->total_price,
+                'location' => $location,
+                'products'=> $products
+            ]
         ]);
     }
 
