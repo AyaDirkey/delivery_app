@@ -109,7 +109,6 @@ class ProductController extends Controller
         ], 201);
     }
     
-    //need to ckeck 
     public function update(Request $request){
         if ($request->user()->tokenCan(Abilities::User)) {
             return response()->json([

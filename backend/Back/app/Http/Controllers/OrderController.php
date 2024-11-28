@@ -201,6 +201,7 @@ public function destroy(Request $request) {
     //     /////// if only updates
     // }
 
+
     public function updateStatus(Request $request)
     {
         if($request->user()->tokenCan(Abilities::User)){

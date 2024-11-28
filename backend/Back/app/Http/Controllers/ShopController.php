@@ -21,17 +21,12 @@ class ShopController extends Controller
     public function show(Request $request){
         $shop = Shop::find($request->data['id']);
         if($shop){
-            /*$data=Product::all();
-            $products=[];
-            foreach($data as $product){
-                if($product->shop_id != $request->data['id'])continue;
-                array_push($products,$product);
-            } */
            $products = Product::where('shop_id',$request->data['id'])->get();           
             return response()->json([
                 'message' => 'shop details sent ',
                 'data' => [
                     'shopName'=> $shop->name,
+                    'shopDeliveryPrice'=> $shop->delivery_price,
                     'products' => $products
                 ]
             ] , 200);
