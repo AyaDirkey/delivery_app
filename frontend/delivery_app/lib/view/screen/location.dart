@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/data/datasource/static/static.dart';
 import 'package:get/get.dart';
 
@@ -104,7 +105,36 @@ class ShareLocation extends StatelessWidget {
                   )
                 ],
               )
-            )
+            ),
+            Positioned(
+              bottom: 50,
+              right: 20,
+              left: 20,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.center,
+                    colors: [
+                      AppColor.redColor,
+                      AppColor.primaryColor,
+                  ]) 
+                ),
+                child: MaterialButton(
+                  textColor: Colors.white,
+                  color: AppColor.primaryColor,
+                  onPressed: (){
+                    controller.next();
+                  },
+                  child: const Text(
+                    "Confirm", 
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                          ),),
+                            ),
+              ),)
 
             /*/Container(
               width: 80,
