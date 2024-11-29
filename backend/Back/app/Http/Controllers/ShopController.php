@@ -48,52 +48,52 @@ class ShopController extends Controller
     
 
     public function store(Request $request){
-    if ($request->user()->tokenCan(Abilities::User)) {
-        return response()->json([
-            'message' => 'you are not authorized'
-        ], 403);
-    }
-    try {
-        $validated = $request->validate([
-            'name' => 'required|unique:shops,name',
-            'location.longitude' => 'required|numeric',
-            'location.langitude' => 'required|numeric',
-            'location.city' => 'required|string',
-            'location.street' => 'required|string',
-        ]);
-        $locationAttributes = [
-            'longitude' => $request->location['longitude'],
-            'langitude' => $request->location['langitude'],
-            'city' => $request->location['city'],
-            'street' => $request->location['street']
-        ];
-        $location = Location::firstOrCreate($locationAttributes);
-        $shop = new Shop();
-        $shop->name = $request->name;
-        $shop->location_id = $location->id;
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
-            try {
-                $file->storeAs('public/shops', $filename);
-            } catch (\Exception $e) {
-                return response()->json([
-                    'message' => 'Error storing image',
-                    'details' => $e->getMessage()
-                ], 500);
-            }
-            $shop->image = $filename;
+        if ($request->user()->tokenCan(Abilities::User)) {
+            return response()->json([
+                'message' => 'you are not authorized'
+            ], 403);
         }
-        $shop->save();
-        return response()->json('Shop Added', 201);
-    } catch (\Exception $e) {
-        return response()->json([
-            'message' => 'An error occurred while creating the shop',
-            'details' => $e->getMessage()
-        ], 500);
+        try {
+            $validated = $request->validate([
+                'name' => 'required|unique:shops,name',
+                'location.longitude' => 'required|numeric',
+                'location.langitude' => 'required|numeric',
+                'location.city' => 'required|string',
+                'location.street' => 'required|string',
+            ]);
+            $locationAttributes = [
+                'longitude' => $request->location['longitude'],
+                'langitude' => $request->location['langitude'],
+                'city' => $request->location['city'],
+                'street' => $request->location['street']
+            ];
+            $location = Location::firstOrCreate($locationAttributes);
+            $shop = new Shop();
+            $shop->name = $request->name;
+            $shop->location_id = $location->id;
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . '.' . $ext;
+                try {
+                    $file->storeAs('public/shops', $filename);
+                } catch (Exception $e) {
+                    return response()->json([
+                        'message' => 'Error storing image',
+                        'details' => $e->getMessage()
+                    ], 500);
+                }
+                $shop->image = $filename;
+            }
+            $shop->save();
+            return response()->json('Shop Added', 201);
+        } catch (Exception $e) {
+            return response()->json([
+                'message' => 'An error occurred while creating the shop',
+                'details' => $e->getMessage()
+            ], 500);
+        }
     }
-}
 
 
 }

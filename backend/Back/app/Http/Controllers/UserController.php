@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Location;
 use App\Models\Product;
 use App\Models\BreakTable;
+use Exception;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -41,7 +42,7 @@ class UserController extends Controller
             try {
                 $file->storeAs('public/profile_pictures', $filename);
                 $user->profile_picture = $filename;
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 return response()->json([
                     'message' => 'Error storing image',
                     'details' => $e->getMessage()
@@ -57,7 +58,7 @@ class UserController extends Controller
     
     
     public function favourites(Request $request){
-        $user_id=$request->user()->user_id;
+        $user_id=$request->user()->id;
         $relations=BreakTable::whereAll(
             ['user_id','order_id'],
             [$user_id,null]
@@ -75,7 +76,7 @@ class UserController extends Controller
     }
 
     public function addFavourite(Request $request){
-        $user_id=$request->user()->user_id;
+        $user_id=$request->user()->id;
         $product_id=$request->data->product_id;
         $check=BreakTable::firstWhere(
             ['user_id','order_id','product_id'],
@@ -114,24 +115,24 @@ class UserController extends Controller
     }
 
     public function updateProfilePicture(Request $request){
-    $request->validate([
-        'profile_picture' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', 
-    ]);
-    $user = $request->user();
-    if ($request->hasFile('profile_picture')) {
-        $file = $request->file('profile_picture');
-        $filename = time() . '_' . $file->getClientOriginalName(); 
-        $path = $file->storeAs('profile_pictures', $filename, 'public'); 
-        if ($user->profile_picture) {
-            \Storage::disk('public')->delete($user->profile_picture);
+        $request->validate([
+            'profile_picture' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', 
+        ]);
+        $user = $request->user();
+        if ($request->hasFile('profile_picture')) {
+            $file = $request->file('profile_picture');
+            $filename = time() . '_' . $file->getClientOriginalName(); 
+            $path = $file->storeAs('profile_pictures', $filename, 'public'); 
+            if ($user->profile_picture) {
+                \Storage::disk('public')->delete($user->profile_picture);
+            }
+            $user->profile_picture = $path;
+            $user->save();
         }
-        $user->profile_picture = $path;
-        $user->save();
-    }
-    return response()->json([
-        'message' => 'Profile picture updated successfully',
-        'profile_picture_url' => asset('storage/' . $user->profile_picture),
-    ]);
+        return response()->json([
+            'message' => 'Profile picture updated successfully',
+            'profile_picture_url' => asset('storage/' . $user->profile_picture),
+        ]);
     }
 
     

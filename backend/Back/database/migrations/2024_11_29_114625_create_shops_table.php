@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('image')->nullable();
             $table->foreignId('location_id');
-           $table->timestamps();
+            $table->timestamps();
         });
     }
 

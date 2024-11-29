@@ -182,11 +182,9 @@ class ProductController extends Controller
 
     public function delete(Request $request) {
         if ($request->user()->tokenCan(Abilities::User)) {
-            if ($request->user()->id != $request->data['product_id']) {
-                return response()->json([
-                    'message' => "you're not authorized"
-                ]);
-            }
+            return response()->json([
+                'message' => "you're not authorized"
+            ]);
         }
         $product = Product::firstWhere('id', $request->data['product_id']);
         if (is_null($product)) {
@@ -194,7 +192,6 @@ class ProductController extends Controller
                 'message' => 'Product not found'
             ]);
         }
-        $product_id = $product->id;
         $image_path = storage_path('app/public/products/' . $product->image);
             if (!empty($product->image) && file_exists($image_path) && is_file($image_path)) {
             unlink($image_path);

@@ -59,7 +59,7 @@ class CategoryController extends Controller
                 $filename = time() . '.' . $ext;
                 try {
                     $file->storeAs('public/categories', $filename);
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     dd($e);
                 }
                 $category->image = $filename;
