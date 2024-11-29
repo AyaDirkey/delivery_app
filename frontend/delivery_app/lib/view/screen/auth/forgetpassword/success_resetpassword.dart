@@ -12,6 +12,7 @@ class SuccessResetPassword extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: Container(
+        color: Colors.black,
         padding: const EdgeInsets.all(15),
         child: Column(children: [
           const Center(
@@ -20,13 +21,17 @@ class SuccessResetPassword extends StatelessWidget {
             size: 200,
             color: AppColor.primaryColor,
           )),
-          Text("37".tr , style: Theme.of(context).textTheme.headlineLarge!.copyWith(fontSize: 30)),
-          Text("36".tr),
+          Text(" Your password has been \n   successfully modified".tr,
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineLarge!
+                  .copyWith(fontSize: 30)),
+          Text("You are ready to go".tr),
           const Spacer(),
           SizedBox(
             width: double.infinity,
             child: CustomButtomAuth(
-                text: "31".tr,
+                text: "Continue".tr,
                 onPressed: () {
                   // controller.signUp();
                 }),
@@ -37,5 +42,3 @@ class SuccessResetPassword extends StatelessWidget {
     );
   }
 }
-
- 

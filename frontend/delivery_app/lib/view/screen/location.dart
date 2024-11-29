@@ -75,7 +75,7 @@ class ShareLocation extends StatelessWidget {
                               borderRadius: BorderRadius.circular(50),
                               borderSide: BorderSide.none,
                             ),
-                            prefixIcon: Icon(Icons.search),
+                            prefixIcon: const Icon(Icons.search),
                             /*suffixIcon: controller.isSearching? IconButton(onPressed: (){
                               controller.searchController.clear();
                             }, icon: icon)*/
@@ -130,7 +130,7 @@ class ShareLocation extends StatelessWidget {
                       },
                       child: const Text(
                         "Confirm", 
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
                               ),),

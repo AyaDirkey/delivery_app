@@ -17,29 +17,30 @@ class ResetPassword extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: Container(
+        color: Colors.black,
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
         child: ListView(children: [
           const SizedBox(height: 20),
-          CustomTextTitleAuth(text: "35".tr),
+          CustomTextTitleAuth(text: "Reset Password".tr),
           const SizedBox(height: 10),
-          CustomTextBodyAuth(text: "35".tr),
+          CustomTextBodyAuth(text: "Please Enter Your New Password".tr),
           const SizedBox(height: 15),
           CustonTextFormAuth(
             mycontroller: controller.password,
-            hinttext: "13".tr,
+            hinttext: "*****".tr,
             iconData: Icons.lock_outline,
-            labeltext: "19".tr,
+            labeltext: "Password".tr,
             // mycontroller: ,
           ),
           CustonTextFormAuth(
             mycontroller: controller.password,
-            hinttext: "Re ${"13".tr}",
+            hinttext: "Re ${"*****".tr}",
             iconData: Icons.lock_outline,
-            labeltext: "19".tr,
+            labeltext: "Password".tr,
             // mycontroller: ,
           ),
           CustomButtomAuth(
-              text: "33".tr,
+              text: "Confirm".tr,
               onPressed: () {
                 controller.goToSuccessResetPassword();
               }),
