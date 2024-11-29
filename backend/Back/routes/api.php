@@ -10,13 +10,13 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\LocationController;
 
-//Auth (done)
+//Auth 
 Route::post('/login',[AuthController::class,'login']);
 Route::middleware('auth:sanctum')->post('/logout',[AuthController::class,'logout']);
 Route::post('/register',[AuthController::class,'register']);
 
 
-//users (done)
+//users 
 Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::class)->group(function(){
     Route::post('/update','update');
     Route::get('/favourites','favourites');
@@ -26,16 +26,15 @@ Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::cl
 });
 
 
-//shops(done) 
+//shops
 Route::prefix('shops')->controller(ShopController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
-    Route::get('/search' , 'search');
 });
 
 
-//Categories (done)
+//Categories
 Route::prefix('categories')->controller(CategoryController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
@@ -43,7 +42,7 @@ Route::prefix('categories')->controller(CategoryController::class)->group(functi
 });
 
 
-//products(done)
+//products
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
@@ -54,13 +53,12 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 }); 
 
 
-//orders(update depends on frontend) 
+//orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
     Route::post('/','store');
     Route::get('/', 'index');
     Route::delete('/destroy', 'destroy'); 
     Route::get('/show', 'show');
-    // Route::get('/orders', 'index');
     Route::post('/update-status', 'updateStatus');    
 });
 

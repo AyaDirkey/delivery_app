@@ -18,10 +18,11 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'first_name' => fake()->name(),
-            'last_name' => fake()->name(),
-            'number' => '093' . fake()->numerify('#######'),
+            'first_name' => $this->faker->firstName(),
+            'last_name' => $this->faker->lastName(),
+            'number' => '093' . $this->faker->numerify('#######'),
             'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
+            'profile_picture' => $this->faker->imageUrl(640, 480, 'people', true, 'Faker'), 
         ];
     }
 

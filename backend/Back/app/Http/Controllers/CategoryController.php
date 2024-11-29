@@ -30,7 +30,8 @@ class CategoryController extends Controller
                 'message' => 'category details sent',
                 'data' => [
                     'name' => $category->name,
-                    'products' => $products
+                    'products' => $products,
+                    'image_url' => $category->image ? $category->image : 'Image not available'
                     ]
                 ] , 200);
         } else  {
@@ -52,6 +53,17 @@ class CategoryController extends Controller
             ]);
             $category = new Category();
             $category->name = $request->name;
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . '.' . $ext;
+                try {
+                    $file->storeAs('public/categories', $filename);
+                } catch (\Exception $e) {
+                    dd($e);
+                }
+                $category->image = $filename;
+            }
             $category->save();
             return response()->json([
                 'message' => 'category added'

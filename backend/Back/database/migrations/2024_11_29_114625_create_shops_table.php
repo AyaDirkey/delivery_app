@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,13 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('break_tables', function (Blueprint $table) {
+        Schema::create('shops', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable();
-            $table->foreignId('product_id')->nullable();
-            $table->foreignId('order_id')->nullable();
-            $table->double('quantity')->nullable();
-            $table->timestamps();
+            $table->string('name');
+            $table->string('image')->nullable();
+            $table->foreignId('location_id');
+           $table->timestamps();
         });
     }
 
@@ -27,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('break_tables');
+        Schema::dropIfExists('shops');
     }
 };

@@ -23,7 +23,8 @@ class ProductFactory extends Factory
             'name' => fake()->name,
             'price' => fake()->numberBetween(1,100),
             'quantity' => fake()->numberBetween(1,100),
-            'image' => null,
+            'image' => $this->faker->imageUrl(640, 480, 'shops', true, 'Faker'), 
+            'discount' => fake()->numberBetween(10,70),
             'shop_id' => $shop_id[0],
             'category_id' => $category_id[0]
         ];

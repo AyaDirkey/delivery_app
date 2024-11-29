@@ -17,7 +17,8 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->colorName
+            'name' => fake()->colorName,
+            'image' => $this->faker->imageUrl(640, 480, 'shops', true, 'Faker'), 
         ];
     }
 }

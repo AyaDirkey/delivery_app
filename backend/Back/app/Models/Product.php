@@ -20,6 +20,7 @@ class Product extends Model
         'quantity',
         'price',
         'image',
+        'descount'
     ];
 
     public function category(){

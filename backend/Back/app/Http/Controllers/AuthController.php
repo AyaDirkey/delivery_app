@@ -42,31 +42,28 @@ class AuthController extends Controller
             'message' => 'logout successfully'
         ]);
     }
-    
-    public function register(RegisterUserRequest $request)
-    {
-        $attributes=$request->validate($request->rules());
-        $attributes['password']=Hash::make($attributes['password']);
-        $user = User::firstWhere('number',$attributes['number']);
-        if($user!=null)
-        {
-            return response()->json([
-                'message' => 'there is already an account with this number'
-            ]);
-        }
-        
-        $user = User::create($attributes);
-        $abilites=Abilities::getAbilities($user);
 
+    public function register(RegisterUserRequest $request){
+    $attributes = $request->validate($request->rules());
+    $attributes['password'] = Hash::make($attributes['password']);
+    $user = User::firstWhere('number', $attributes['number']);
+    if ($user != null) {
         return response()->json([
-            'message' => 'account created succesfully',
-            'data' => [
-                'token' => $user->createToken(
-                    'API token',
-                    $abilites,
-                    now()->addMonth()
-                    )->plainTextToken
-            ]
-        ]);
+            'message' => 'there is already an account with this number'
+        ], 409);
     }
+    $user = User::create($attributes);
+    $abilites = Abilities::getAbilities($user);
+    return response()->json([
+        'message' => 'account created successfully',
+        'data' => [
+            'token' => $user->createToken(
+                'API token',
+                $abilites,
+                now()->addMonth()
+            )->plainTextToken
+        ]
+    ]);
+}
+
 }

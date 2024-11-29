@@ -16,31 +16,45 @@ class UserController extends Controller
         'order_id'=>null,
         'quantity'=>null,
     ];
-    public function update(Request $request){
-        $user=User::firstWhere('id',$request->user()->user_id);
-        if(!is_null($request->data->first_name)){
-            $user->first_name=$request->data->first_name;
+
+    public function update(Request $request)
+    {
+        $user = User::firstWhere('id', $request->user()->id);
+        if ($request->has('data.first_name')) {
+            $user->first_name = $request->input('data.first_name');
         }
-        if(!is_null($request->data->last_name)){
-            $user->last_name=$request->data->last_name;
+        if ($request->has('data.last_name')) {
+            $user->last_name = $request->input('data.last_name');
         }
-        $locationAttributes=[
-            $request->location->longitude,
-            $request->location->langitude,
-            $request->location->city,
-            $request->location->street
+        $locationAttributes = [
+            'longitude' => $request->location['longitude'],
+            'latitude' => $request->location['latitude'],
+            'city' => $request->location['city'],
+            'street' => $request->location['street']
         ];
-        $id=Location::whereAll(['longitude','langitude','city','street'],$locationAttributes)->pluck('id');
-        if(is_null($id)){
-            $id=Location::create($locationAttributes)->pluck('id');
+        $location = Location::firstOrCreate($locationAttributes);
+        $user->location_id = $location->id;
+        if ($request->hasFile('profile_picture')) {
+            $file = $request->file('profile_picture');
+            $ext = $file->getClientOriginalExtension();
+            $filename = time() . '.' . $ext;
+            try {
+                $file->storeAs('public/profile_pictures', $filename);
+                $user->profile_picture = $filename;
+            } catch (\Exception $e) {
+                return response()->json([
+                    'message' => 'Error storing image',
+                    'details' => $e->getMessage()
+                ], 500);
+            }
         }
-        $user->location_id=$id;
         $user->save();
         return response()->json([
-            'message'=>'profile udpated successfully',
-            'data'=> $user
+            'message' => 'Profile updated successfully',
+            'data' => $user
         ]);
     }
+    
     
     public function favourites(Request $request){
         $user_id=$request->user()->user_id;

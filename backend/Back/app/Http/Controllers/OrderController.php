@@ -22,65 +22,87 @@ class OrderController extends Controller
     ];  
 
     public function store(Request $request){
-        $totalPrice=0;
-        foreach($request->data['products'] as $product_quantity){
-            $product=Product::firstWhere('id',$product_quantity['product_id']);
-            if(is_null($product)){
-                return response()->json([
-                    'message' => 'some products not found'
-                ]);
-            }
-            if($product->quantity < $product_quantity['quantity']){
-                return response()->json([
-                    'message'=>"you're ordering more quantity than existed"
-                ]);
-            }
-            $totalPrice=$totalPrice+$product_quantity['quantity'] * $product->price;
+    $totalPrice = 0;
+    $totalDiscount = 0;
+    $totalDeliveryCost = 0;
+    $userLocation = [
+        'longitude' => $request->location['longitude'],
+        'langitude' => $request->location['langitude']
+    ];
+    foreach ($request->data['products'] as $product_quantity) {
+        $product = Product::firstWhere('id', $product_quantity['product_id']);
+        if (is_null($product)) {
+            return response()->json([
+                'message' => 'some products not found'
+            ], 404);
         }
-        $locationAttributes=[
-            'longitude' => $request->location['longitude'],
-            'langitude' => $request->location['langitude'],
-            'city' => $request->location['city'],
-            'street' => $request->location['street']
+        if ($product->quantity < $product_quantity['quantity']) {
+            return response()->json([
+                'message' => "you're ordering more quantity than existed"
+            ], 400);
+        }
+        $discountedPrice = $product->price;
+        if (!is_null($product->discount)) {
+            $discountedPrice = $product->price * ((100 - $product->discount) / 100);
+            $totalDiscount += $product_quantity['quantity'] * ($product->price - $discountedPrice);
+        }
+        $totalPrice += $product_quantity['quantity'] * $discountedPrice;
+        $shop = $product->shop;
+        $shopLocation = [
+            'longitude' => $shop->location->longitude,
+            'langitude' => $shop->location->langitude
         ];
-        $locations=Location::all();
-        $id=-1;
-        foreach($locations as $location){
-            if($location->longitude != $locationAttributes['longitude'])continue;
-            if($location->langitude != $locationAttributes['langitude'])continue;
-            if($location->city != $locationAttributes['city'])continue;
-            if($location->street != $locationAttributes['street'])continue;
-            $id=$location->id;
-            break;
-        }
-        if($id==-1){
-            $location=Location::create($locationAttributes);
-            $id=$location->id;
-        }
-
-        $attributes = [
-            'total_price'=>$totalPrice,
-            'user_id'=> $request->user()->id,
-            'location_id'=>$id,
-        ];
-        
-        $order=Order::create($attributes);
-        foreach($request->data['products'] as $product_quantity){
-            $attributes=self::DEFAULTS;
-            $attributes['product_id']=$product_quantity['product_id'];
-            $attributes['quantity']=$product_quantity['quantity'];
-            $product=Product::firstWhere('id',$attributes['product_id']);
-            $product->quantity-=$attributes['quantity'];
-            $product->save();
-            $attributes['order_id']=$order->id;
-            BreakTable::create($attributes);
-        }
-        return response()->json([
-            'message' => 'order added',
-            'data' => $order 
-        ]);
+        $distance = $this->haversineGreatCircleDistance($userLocation['langitude'], $userLocation['longitude'], $shopLocation['langitude'], $shopLocation['longitude']);
+        $deliveryCost =round( $distance * 10 ); 
+        $totalDeliveryCost += $deliveryCost;
     }
+    $locationAttributes = [
+        'longitude' => $userLocation['longitude'],
+        'langitude' => $userLocation['langitude'],
+        'city' => $request->location['city'],
+        'street' => $request->location['street']
+    ];
+    $location = Location::firstOrCreate($locationAttributes);
+    $totalPrice = round($totalPrice);
+    $attributes = [
+        'total_price' => $totalPrice,
+        'user_id' => $request->user()->id,
+        'location_id' => $location->id,
+        'delivery_cost' => $totalDeliveryCost 
+    ];
+    $order = Order::create($attributes);
+    foreach ($request->data['products'] as $product_quantity) {
+        $attributes = self::DEFAULTS;
+        $attributes['product_id'] = $product_quantity['product_id'];
+        $attributes['quantity'] = $product_quantity['quantity'];
+        $product = Product::firstWhere('id', $attributes['product_id']);
+        $product->quantity -= $attributes['quantity'];
+        $product->save();
+        $attributes['order_id'] = $order->id;
+        BreakTable::create($attributes);
+    }
+    return response()->json([
+        'message' => 'order added',
+        'data' => [
+            'order' => $order,
+            'total_discount' => round($totalDiscount, 2) . '%',
+            'total_delivery_cost' => round($totalDeliveryCost, 2)
+        ]
+    ], 201);
+}
+private function haversineGreatCircleDistance($langitudeFrom , $longitudeFrom, $langitudeTo, $longitudeTo, $earthRadius = 6371){
+    $latFrom = deg2rad($langitudeFrom);
+    $lonFrom = deg2rad($longitudeFrom);
+    $latTo = deg2rad($langitudeTo);
+    $lonTo = deg2rad($longitudeTo);
+
+    $latDelta = $latTo - $latFrom;
+    $lonDelta = $lonTo - $lonFrom;
+    $angle = 2 * asin(sqrt(pow(sin($latDelta / 2), 2) + cos($latFrom) * cos($latTo) * pow(sin($lonDelta / 2), 2)));
+    return $angle * $earthRadius;
+}
     
+
     public function index(Request $request){
         if($request->user()->tokenCan(Abilities::User)){
             $orders=Order::Where('user_id',$request->user()->id)->get();
@@ -102,105 +124,90 @@ class OrderController extends Controller
     }
 
     public function show(Request $request){
-        $order=Order::firstWhere('id',$request->input('data.id'));
-        if(is_null($order)){
-             return response()->json([
-                'message'=>'Order not found'
-            ]);
+        $order = Order::firstWhere('id', $request->input('data.id'));
+        if (is_null($order)) {
+            return response()->json([
+                'message' => 'Order not found'
+            ], 404);
         }
-        if($request->user()->tokenCan(Abilities::User)){
-            if($order->user_id != $request->user()->id){
+        if ($request->user()->tokenCan(Abilities::User)) {
+            if ($order->user_id != $request->user()->id) {
                 return response()->json([
-                    'message'=>"you're not authorized"
-                ]);
+                    'message' => "you're not authorized"
+                ], 403);
             }
         }
-        $relations=BreakTable::where('order_id',$request->input('data.id'))->get();
-        $products=[];
+        $relations = BreakTable::where('order_id', $request->input('data.id'))->get();
+        $products = [];
+        $totalPrice = 0;
         foreach($relations as $relation){
-            $product=Product::firstWhere('id',$relation->product_id);
-            array_push($products,[
+            $product = Product::firstWhere('id', $relation->product_id);
+            $discountedPrice = $product->price;
+            if (!is_null($product->discount)) {
+                $discountedPrice = $product->price * ((100 - $product->discount) / 100);
+            }
+            $totalPrice += $relation->quantity * $discountedPrice;
+            array_push($products, [
                 'name' => $product->name,
                 'quantity' => $relation->quantity,
-                'totalPrice' => $relation->quantity * $product->price
+                'originalPrice' => $product->price,
+                'discountPrice' =>  $product->discount . '%',
             ]);
         }
-        $location=Location::firstWhere('id',$order->location_id);
+        $totalPrice = round($totalPrice);
+        $location = Location::firstWhere('id', $order->location_id);
         return response()->json([
             'message' => 'order details sent successfully',
             'data' => [
                 'status' => $order->status,
-                'totalPrice' => $order->total_price,
+                'totalPrice' => $totalPrice,
                 'location' => $location,
-                'products'=> $products
+                'products' => $products
             ]
-        ]);
+        ], 200);
     }
-
-
-
-public function destroy(Request $request) {
-    if (!isset($request->data['order_id'])) {
-        return response()->json([
-            'message' => 'Order ID is missing'
-        ]);
-    }
-    if($request->user()->tokenCan(Abilities::User)){
-        if($request->user()->id != $request->data['order_id']){
-            return response()->json([
-                'message' => "you're not authorized"
-            ]);
-        }
-    }
-    $order = Order::firstWhere('id', $request->data['order_id']);
-    if (is_null($order)) {
-        return response()->json([
-            'message' => 'Order not found'
-        ]);
-    }
-    $order_id = $order->id;
-    $order_user_id = $order->user_id;
-    if ($request->user()->tokenCan(Abilities::User)) {
-        if ($request->user()->id != $order_user_id) {
-            return response()->json([
-                'message' => "you're not authorized"
-            ]);
-        }
-    }
-    $relations = BreakTable::where('order_id', $order_id)->get();
-    foreach ($relations as $product_quantity) {
-        $product = Product::firstWhere('id', $product_quantity->product_id);
-        $product->quantity += $product_quantity->quantity;
-        $product->save();
-        $product_quantity->delete();
-    }
-    $order->delete();
-    return response()->json([
-        'message' => 'order deleted'
-    ]);
-}
-
     
-    // public function update(Request $request){
-    //     $order=Order::firstWhere('id',$request->data->order_id);
-    //     if(is_null($order)){
-    //         return response()->json([
-    //             'message' => 'Order not found'
-    //         ]);
-    //     }
-    //     if($request->user()->tokenCan(Abilities::User)){
-    //         if($request->user()->user_id != $order->user_id)
-    //         return response()->json([
-    //             'message' => "you're not authorized"
-    //         ]);
-    //     }
-    //     //// needs to be continued, depends on frontend
-    //     ///// if data coming is the full order, has bug if the admin updated an order of another user
-    //     self::destroy($request);
-    //     self::store($request);
-    //     /////// if only updates
-    // }
 
+        public function destroy(Request $request) {
+            if (!isset($request->data['order_id'])) {
+                return response()->json([
+                    'message' => 'Order ID is missing'
+                ]);
+            }
+            if($request->user()->tokenCan(Abilities::User)){
+                if($request->user()->id != $request->data['order_id']){
+                    return response()->json([
+                        'message' => "you're not authorized"
+                    ]);
+                }
+            }
+            $order = Order::firstWhere('id', $request->data['order_id']);
+            if (is_null($order)) {
+                return response()->json([
+                    'message' => 'Order not found'
+                ]);
+            }
+            $order_id = $order->id;
+            $order_user_id = $order->user_id;
+            if ($request->user()->tokenCan(Abilities::User)) {
+                if ($request->user()->id != $order_user_id) {
+                    return response()->json([
+                        'message' => "you're not authorized"
+                    ]);
+                }
+            }
+            $relations = BreakTable::where('order_id', $order_id)->get();
+            foreach ($relations as $product_quantity) {
+                $product = Product::firstWhere('id', $product_quantity->product_id);
+                $product->quantity += $product_quantity->quantity;
+                $product->save();
+                $product_quantity->delete();
+            }
+            $order->delete();
+            return response()->json([
+                'message' => 'order deleted'
+            ]);
+        }
 
     public function updateStatus(Request $request)
     {
@@ -229,3 +236,25 @@ public function destroy(Request $request) {
         }
     }
 }
+   
+
+
+    // public function update(Request $request){
+    //     $order=Order::firstWhere('id',$request->data->order_id);
+    //     if(is_null($order)){
+    //         return response()->json([
+    //             'message' => 'Order not found'
+    //         ]);
+    //     }
+    //     if($request->user()->tokenCan(Abilities::User)){
+    //         if($request->user()->user_id != $order->user_id)
+    //         return response()->json([
+    //             'message' => "you're not authorized"
+    //         ]);
+    //     }
+    //     //// needs to be continued, depends on frontend
+    //     ///// if data coming is the full order, has bug if the admin updated an order of another user
+    //     self::destroy($request);
+    //     self::store($request);
+    //     /////// if only updates
+    // }
