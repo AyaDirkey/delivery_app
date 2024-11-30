@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/widget/location/custom_confirm_button.dart';
 import 'package:frontend/view/widget/location/custom_searchlocation.dart';
 import 'package:frontend/view/widget/location/custome_map.dart';
 import 'package:get/get.dart';
@@ -27,7 +28,7 @@ class ShareLocation extends StatelessWidget {
               ),
               //current location button
               Positioned(
-                bottom: 120,
+                bottom: 100,
                 right: 20,
                 child: FloatingActionButton(
                   backgroundColor: Colors.white,
@@ -39,97 +40,37 @@ class ShareLocation extends StatelessWidget {
                 )
               ),
 
-              Positioned(
-                bottom: 20,
+              const Positioned(
+                bottom: 30,
                 right: 20,
                 left: 20,
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.center,
-                      colors: [
-                        AppColor.redColor,
-                        AppColor.primaryColor,
-                    ]) 
-                  ),
-                  child: MaterialButton(
-                    textColor: Colors.white,
-                    color: AppColor.primaryColor,
-                    onPressed: (){
-                      controller.next();
-                    },
-                    child: const Text(
-                      "Confirm", 
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                            ),),
-                              ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),
+                        child: CustomConfirmButton(
+                          label: "Skip", 
+                          buttonColor: AppColor.gray,),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),
+                        child: CustomConfirmButton(
+                          label: "Confirm", 
+                          buttonColor: Color.fromARGB(255, 245, 141, 104),),
+                      ),
+                    ),
+                    
+                  ],
                 ),)
-          
-              /*/Container(
-                width: 80,
-                height: 80,
-                color: Colors.grey,
-                child: MaterialButton(
-                  onPressed: (){
-                    controller.showCurrentLocation();
-                  },
-                  child: const Icon(Icons.location_on),
-                ),
-              ),*/
-              /*Positioned(
-                bottom: 50,
-                right: 20,
-                left: 20,
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.center,
-                      colors: [
-                        AppColor.redColor,
-                        AppColor.primaryColor,
-                    ]) 
-                  ),
-                  child: MaterialButton(
-                    textColor: Colors.white,
-                    color: AppColor.primaryColor,
-                    onPressed: (){
-                      controller.next();
-                    },
-                    child: const Text(
-                      "Confirm", 
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                            ),),
-                              ),
-                ),)*/
             ]
           ),
         ),
-        
-      
-      
-      
-      
-      /*Container(
-                child: Column(
-          children: [
-            const Text("location"),
-            MaterialButton(
-              onPressed: (){
-                controller.next();
-              },
-              child: const Text("Sign in"),
-            )
-          ],
-        )
-      )*/
     );
   }
 }

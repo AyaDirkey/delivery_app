@@ -15,7 +15,7 @@ class ForgetPasswordControllerImp extends ForgetPasswordController {
 
   @override
   goToVerfiyCode() {
-    Get.offNamed(AppRoute.verfiyCode);
+    Get.offNamed(AppRoute.verfiyCodeResetPassord);
   }
 
   @override

@@ -4,14 +4,14 @@ import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/view/widget/auth/custome_verifypage.dart'; 
 import 'package:get/get.dart';
 
-class VerfiyCode extends StatelessWidget {
-  const VerfiyCode({super.key}); 
+class VerfiyCodeSignUp extends StatelessWidget {
+  const VerfiyCodeSignUp({super.key}); 
 
   @override
   Widget build(BuildContext context) {
     VerifyCodeControllerImp controller =
         Get.put(VerifyCodeControllerImp());
-    controller.setNextPage(AppRoute.HomePage);
+    controller.setNextPage(AppRoute.homePage); 
     return CustomeVerifypage(controller: controller,);
     
   }

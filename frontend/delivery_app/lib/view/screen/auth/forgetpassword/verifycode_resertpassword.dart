@@ -4,8 +4,8 @@ import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/view/widget/auth/custome_verifypage.dart'; 
 import 'package:get/get.dart';
 
-class VerfiyCode extends StatelessWidget {
-  const VerfiyCode({super.key}); 
+class VerfiyCodeResetPassword extends StatelessWidget {
+  const VerfiyCodeResetPassword({super.key}); 
 
   @override
   Widget build(BuildContext context) {

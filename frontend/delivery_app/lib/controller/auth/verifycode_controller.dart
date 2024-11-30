@@ -18,8 +18,8 @@ class VerifyCodeControllerImp extends VerifyCodeController {
 
     @override
   goNextPage() {
-    if(nextpage == AppRoute.HomePage){
-      Get.offNamed(AppRoute.HomePage);
+    if(nextpage == AppRoute.homePage){
+      Get.offNamed(AppRoute.homePage);
     }
     else if (nextpage == AppRoute.resetPassword){
     Get.offNamed(AppRoute.resetPassword);

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/localization/changelocal.dart';
 import 'package:frontend/core/localization/translation.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/view/screen/onboarding.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'routes.dart';
-//import 'package:frontend/test.dart';
 import 'package:get/get.dart';
 
 void main() async{
@@ -23,10 +23,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    LocaleController controller = Get.put(LocaleController());
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       translations: AppTranslation(),
+      locale: controller.language,
       theme: ThemeData(
         textTheme: const TextTheme(
           headlineLarge: TextStyle(

@@ -27,14 +27,14 @@ class ResetPassword extends StatelessWidget {
           const SizedBox(height: 15),
           CustonTextFormAuth(
             mycontroller: controller.password,
-            hinttext: "*****".tr,
+            hinttext: "Enter your password".tr,
             iconData: Icons.lock_outline,
             labeltext: "Password".tr,
             // mycontroller: ,
           ),
           CustonTextFormAuth(
             mycontroller: controller.password,
-            hinttext: "Re ${"*****".tr}",
+            hinttext: "Re enter your password".tr,
             iconData: Icons.lock_outline,
             labeltext: "Password".tr,
             // mycontroller: ,

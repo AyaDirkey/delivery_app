@@ -29,7 +29,7 @@ class ForgetPassword extends StatelessWidget {
           const SizedBox(height: 15),
           CustonTextFormAuth(
             mycontroller: controller.phone,
-            hinttext: "+963-".tr,
+            hinttext: "Enter your phone number".tr,
             iconData: Icons.phone_outlined,
             labeltext: "Phone Number".tr,
             // mycontroller: ,

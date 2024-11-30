@@ -22,43 +22,43 @@ class Login extends StatelessWidget {
         child: ListView(children: [
           //const LogoAuth(),
           const SizedBox(height: 20),
-            CustomTextTitleAuth(text: "Welcome Back!".tr),
+            CustomTextTitleAuth(text: "1".tr),
           const SizedBox(height: 10),
             CustomTextBodyAuth(
               text:
-                  "Enter your details below".tr),
+                  "2".trArgs()),
           const SizedBox(height: 15),
           CustonTextFormAuth(
             mycontroller: controller.phone,
-            hinttext: "+963-".tr,
+            hinttext: "4".trArgs(),
             iconData: Icons.phone_outlined,
-            labeltext: "Phone number".tr,
+            labeltext: "3".trArgs(),
             // mycontroller: ,
           ),
           CustonTextFormAuth(
             mycontroller: controller.password,
-            hinttext: "*****".tr,
+            hinttext: "6".trArgs(),
             iconData: Icons.lock_outline,
-            labeltext: "Password".tr,
+            labeltext: "5".trArgs(),
             // mycontroller: ,
           ),
           InkWell(
             onTap: () {
               controller.goToForgetPassword();
             },
-            child:   Text(
-              "FORGOT PASSWORD?".tr,
+            child: Text(
+              "8".trArgs(),
               textAlign: TextAlign.right,
                style: const TextStyle(
               color: Colors.red, 
              ),
             ),
           ),
-          CustomButtomAuth(text: "Sign in".tr, onPressed: () {}),
+          CustomButtomAuth(text: "7".trArgs(), onPressed: () {}),
           const SizedBox(height: 40),
           CustomTextSignUpOrSignIn(
-            textone: "New user?".tr,
-            texttwo: "SIGN UP".tr,
+            textone: "9".trArgs(),
+            texttwo: "10".trArgs(),
             onTap: () {
               controller.goToSignUp();
             },
