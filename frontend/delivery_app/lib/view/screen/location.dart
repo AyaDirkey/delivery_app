@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/location/custom_confirm_button.dart';
+import 'package:frontend/view/widget/location/custom_button.dart';
 import 'package:frontend/view/widget/location/custom_searchlocation.dart';
-import 'package:frontend/view/widget/location/custome_map.dart';
+import 'package:frontend/view/widget/location/custom_map.dart';
 import 'package:get/get.dart';
 
 class ShareLocation extends StatelessWidget {
@@ -62,7 +62,7 @@ class ShareLocation extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: 8),
                         child: CustomConfirmButton(
                           label: "Confirm", 
-                          buttonColor: Color.fromARGB(255, 245, 141, 104),),
+                          buttonColor: AppColor.primaryColor,),
                       ),
                     ),
                     

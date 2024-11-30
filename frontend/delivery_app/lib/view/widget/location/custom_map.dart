@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:latlong2/latlong.dart';
 
 class CustomeMap extends StatelessWidget{
@@ -13,7 +14,7 @@ class CustomeMap extends StatelessWidget{
           mapController: controller.mapController,
           options: MapOptions(
             initialCenter: const LatLng(33.5132, 36.2768),
-            initialZoom: 13.0,
+            initialZoom: 15.0,
             onTap: (tapPosition, latlng){
               controller.setCurrLocation(latlng);
             }
@@ -27,11 +28,13 @@ class CustomeMap extends StatelessWidget{
           MarkerLayer(
               markers: [
                 Marker(
+                  rotate: true,
                   point: controller.currectLocation!, 
-                  child: const Icon(Icons.location_on, 
-                    color: Colors.indigo,
+                  child: const Icon(Icons.location_on,
+                    color: AppColor.primaryColor,
                     size: 40,
-              ))
+                  )
+                )
             ],),
         ]);
     }

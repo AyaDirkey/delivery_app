@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/marker_data_model.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -17,6 +17,8 @@ abstract class ShareloactionController extends GetxController {
 }
 
 class ShareloactionControllerImp extends ShareloactionController {
+  
+  AppServices myServices = Get.find();
   
   var markersDataList = <MarkerDataModel>[].obs;
   var markerList = <Marker>[].obs;
@@ -69,43 +71,6 @@ class ShareloactionControllerImp extends ShareloactionController {
       print(e);
     }
   }
-
-  void addMarker(LatLng position, String title, String description){
-    final markerData = MarkerDataModel(position: position, title: title, description: description);
-    markersDataList.add(markerData);
-    markerList.add(Marker(
-      point: position, 
-      width: 80,
-      height: 80,
-      child: GestureDetector(
-        //onTap: () => showMarkerInfo(markerData),
-        onTap: (){},
-        child: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColor.gray,
-                borderRadius: BorderRadius.circular(4),
-              ),
-              child: Text(
-                title,
-                style: const TextStyle(
-                  color: AppColor.black,
-                  fontWeight: FontWeight.bold
-                ),
-              ),
-            ),
-            const Icon(Icons.location_on,
-            color: AppColor.redColor,
-            size: 40,)
-          ],
-        ),
-      ),
-      )
-    );
-  }
-
 
   Future<void> searchPlaces (String query) async {
     if(query.isEmpty){
