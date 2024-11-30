@@ -26,13 +26,15 @@ class ShareloactionControllerImp extends ShareloactionController {
   late MapController mapController;
   late TextEditingController searchController;
 
-  RxBool isDragging = false.obs;
   RxBool isSearching = false.obs;
 
   LatLng? selectedPosition;
-  LatLng? userLocation;
-  LatLng? draggedPosition;
+  LatLng? currectLocation;
 
+  void setCurrLocation(LatLng latlng){
+    currectLocation = latlng;
+    update();
+  }
   Future <Position> determinePosition() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -60,7 +62,7 @@ class ShareloactionControllerImp extends ShareloactionController {
       Position position = await determinePosition();
       LatLng currentLatln = LatLng(position.latitude, position.longitude);
       mapController.move(currentLatln, 15.0);
-      userLocation = currentLatln;
+      currectLocation = currentLatln;
       update();
     } 
     catch(e){
@@ -104,60 +106,6 @@ class ShareloactionControllerImp extends ShareloactionController {
     );
   }
 
-  /*void showMarkerDialog(BuildContext context, LatLng position){
-    final TextEditingController titleController = TextEditingController();
-    final TextEditingController descriptionController = TextEditingController();
-
-    showDialog(
-      context: context, 
-      builder: (context) => AlertDialog(
-        title: const Text("Add MArker"),
-        content: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextField(
-              controller: titleController,
-              decoration: InputDecoration(labelText: "Title"),
-            ),
-            TextField(
-              controller:descriptionController,
-              decoration: InputDecoration(labelText: "Description"),
-            ),
-        ],),
-        actions: [
-          TextButton(
-            onPressed: (){
-              Navigator.pop(context);
-            }, 
-            child: Text("Cancel")
-          ),
-          TextButton(
-            onPressed: (){
-              addMarker(position, titleController.text, descriptionController.text);
-            }, 
-            child: Text("Save")
-          )
-        ],
-      )
-    );
-  }*/
-  
-  //show marker infor when tapped
-
-  /*void showMarkerInfo (BuildContext context, MarkerDataModel markerData){
-    showDialog(
-      context: context, 
-      builder: (context) => AlertDialog(
-        title: Text(markerData.title),
-        content: Text(markerData.description),
-        actions: [
-          IconButton(onPressed: (){
-            Navigator.pop(context);
-          }, 
-          icon: Icon(Icons.close))
-        ],
-      ));
-  }*/
 
   Future<void> searchPlaces (String query) async {
     if(query.isEmpty){
@@ -181,10 +129,11 @@ class ShareloactionControllerImp extends ShareloactionController {
     update();
   }
 
-  //move to specific location
+  //move to specific locations
 
   void moveToLocation(double lat, double lan){
   LatLng location = LatLng(lat, lan);
+  currectLocation = location;
   mapController.move(location, 15.0);
   selectedPosition = location;
   searchResultsList = [];
