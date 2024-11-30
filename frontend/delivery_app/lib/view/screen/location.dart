@@ -76,9 +76,9 @@ class ShareLocation extends StatelessWidget {
                               borderSide: BorderSide.none,
                             ),
                             prefixIcon: const Icon(Icons.search),
-                            /*suffixIcon: controller.isSearching? IconButton(onPressed: (){
+                            /*suffixIcon: controller.isSearching.value? IconButton(onPressed: (){
                               controller.searchController.clear();
-                            }, icon: icon)*/
+                            }, icon: Icon(Icons.clear))*/
                           ),
                           onTap: (){
                             controller.isSearching.value = true;
