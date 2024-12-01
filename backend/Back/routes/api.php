@@ -18,46 +18,46 @@ Route::post('/register',[AuthController::class,'register']);
 
 //users 
 Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::class)->group(function(){
-    Route::post('/update_profile','update_profile');
+    Route::post('/update','update');
     Route::get('/favourites','favourites');
-    Route::post('/favourites/add','add_favourite');
-    Route::post('/favourites/remove','remove_favourite');
+    Route::post('/favourites/add','addFavourite');
+    Route::post('/favourites/remove','removeFavourite');
 });
 
 
 //shops
 Route::prefix('shops')->controller(ShopController::class)->group(function () {
-    Route::get('/', 'shops'); 
-    Route::get('/show_shop', 'show_shop'); 
-    Route::middleware('auth:sanctum')->post('/', 'add_shop'); 
+    Route::get('/', 'index'); 
+    Route::get('/show', 'show'); 
+    Route::middleware('auth:sanctum')->post('/', 'store'); 
 });
 
 
 //Categories
 Route::prefix('categories')->controller(CategoryController::class)->group(function () {
-    Route::get('/', 'categories'); 
-    Route::get('/show_category', 'show_category'); 
-    Route::middleware('auth:sanctum')->post('/', 'add_category'); 
+    Route::get('/', 'index'); 
+    Route::get('/show_category', 'show'); 
+    Route::middleware('auth:sanctum')->post('/', 'store'); 
 });
 
 
 //products
 Route::prefix('products')->controller(ProductController::class)->group(function () {
-    Route::get('/', 'products'); 
-    Route::get('/show_product', 'show_product'); 
-    Route::middleware('auth:sanctum')->post('/', 'add_product'); 
-    Route::middleware('auth:sanctum')->put('/update_product', 'update_product'); 
-    Route::middleware('auth:sanctum')->delete('/remove_product', 'remove_product'); 
+    Route::get('/', 'index'); 
+    Route::get('/show', 'show'); 
+    Route::middleware('auth:sanctum')->post('/', 'store'); 
+    Route::middleware('auth:sanctum')->put('/update', 'update'); 
+    Route::middleware('auth:sanctum')->delete('/remove', 'destroy'); 
     // Route::get('/filter_search' , 'filter_search'); 
 }); 
 
 
 //orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
-    Route::post('/','add_order');
-    Route::delete('/remove_order', 'remove_order'); 
-    Route::get('/show_order', 'show_order');
-    Route::post('/update_order_status', 'update_order_status');    
+    Route::post('/','store');
+    Route::delete('/remove', 'destroy'); 
+    Route::get('/show', 'show');
+    Route::post('/update_order_status', 'updateOrderStatus');    
 });
 
 

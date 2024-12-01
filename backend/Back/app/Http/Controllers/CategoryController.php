@@ -9,39 +9,42 @@ use App\Permissions\Abilities;
 use Exception;
 class CategoryController extends Controller
 {
-    
-    public function categories() {
+
+    public function index()
+    {
         $categories = Category::paginate(10);
         return response()->json([
             'message' => 'categories sent',
             'data' => $categories
-            ] , 200);
+        ], 200);
     }
 
 
-    public function show_category(Request $request) {
+    public function show(Request $request)
+    {
         $category = Category::find($request->data['id']);
         if ($category) {
             $products = Product::where('category_id', $request->data['id'])->get();
             return response()->json([
-                'message' => 'category details are sent',
+                'message' => 'category details sent',
                 'data' => [
                     'name' => $category->name,
                     'products' => $products,
-                    'image_url' =>  $category->image ,
-                    ]
-                ] , 200);
-        } else  {
+                    'image_url' => $category->image,
+                ]
+            ], 200);
+        } else {
             return response()->json([
-                'message' => 'Category not found'
+                'message' => 'category not found'
             ]);
         }
     }
 
 
 
-    public function add_category(Request $request) {
-        if (!$request->user()->tokenCan(Abilities::Admin)) {
+    public function store(Request $request)
+    {
+        if (!$request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "you're not authorized"
             ], 403);
@@ -53,7 +56,7 @@ class CategoryController extends Controller
             ]);
             if ($validator->fails()) {
                 return response()->json([
-                    'message' => 'Validation failed',
+                    'message' => 'validation failed',
                     'errors' => $validator->errors()
                 ], 400);
             }
@@ -67,7 +70,7 @@ class CategoryController extends Controller
                     $file->storeAs('public/categories', $filename);
                 } catch (Exception $e) {
                     return response()->json([
-                        'message' => 'something happen while upload image',
+                        'message' => 'something happened while uploading image',
                         'details' => $e->getMessage()
                     ], 500);
                 }
@@ -75,20 +78,20 @@ class CategoryController extends Controller
             }
             $category->save();
             return response()->json([
-                'message' => 'Category Added',
-                'date' => [
+                'message' => 'category added',
+                'data' => [
                     'name' => $category->name,
                 ]
             ], 200);
-    
+
         } catch (Exception $e) {
             return response()->json([
-                'message' => 'An error occurred while creating the category',
+                'message' => 'an error occurred while creating category',
                 'details' => $e->getMessage()
             ], 500);
         }
     }
-    
 
-    
+
+
 }

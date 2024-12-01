@@ -19,7 +19,7 @@ class UserController extends Controller
     ];
 
 
-    public function update_profile(Request $request) {
+    public function update(Request $request) {
         $user = User::firstWhere('id', $request->user()->id);
 
         if ($request->has('data.first_name')) {
@@ -30,10 +30,10 @@ class UserController extends Controller
         }
 
         $locationAttributes = [
-            'longitude' => $request->location['longitude'],
-            'latitude' => $request->location['latitude'],
-            'city' => $request->location['city'],
-            'street' => $request->location['street']
+            'longitude' => $request->data['location']['longitude'],
+            'latitude' => $request->data['location']['latitude'],
+            'city' => $request->data['location']['city'],
+            'street' => $request->data['location']['street']
         ];
         $location = Location::firstOrCreate($locationAttributes);
         $user->location_id = $location->id;
@@ -47,14 +47,14 @@ class UserController extends Controller
             $filename = time() . '_' . $file->getClientOriginalName(); 
             $path = $file->storeAs('profile_pictures', $filename, 'public'); 
             if ($user->profile_picture) {
-                \Storage::disk('public')->delete($user->profile_picture);
+                Storage::disk('public')->delete($user->profile_picture);
             }
             $user->profile_picture = $path;
         }
 
         $user->save();
         return response()->json([
-            'message' => 'Profile updated successfully',
+            'message' => 'profile updated successfully',
             'data' => $user
         ]);
     }
@@ -82,7 +82,7 @@ class UserController extends Controller
     }
 
 
-    public function add_favourite(Request $request){
+    public function addFavourite(Request $request){
         $user_id=$request->user()->id;
         $product_id=$request->data['product_id'];
 
@@ -97,12 +97,12 @@ class UserController extends Controller
         $attributes['product_id']=$product_id;
         BreakTable::create($attributes);
         return response()->json([
-            'message'=> 'product is added to favourites'
+            'message'=> 'product added to favourites'
         ]);
     }
 
     
-    public function remove_favourite(Request $request){
+    public function removeFavourite(Request $request){
         $user_id=$request->user()->id;
         $product_id = $request->input('data.product_id');
 

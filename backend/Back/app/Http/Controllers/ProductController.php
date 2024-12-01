@@ -9,58 +9,62 @@ use App\Models\Product;
 use App\Models\Shop;
 use App\Models\Category;
 use Illuminate\Support\Arr;
+use Exception;
 
 class ProductController extends Controller
 {
-    public function products(){
+    public function index()
+    {
         $products = Product::paginate(10);
-        if($products){
+        if ($products) {
             return response()->json([
-                'message' => 'products is sent',
+                'message' => 'products sent',
                 'data' => $products
-                ] , 200);
-        }else{
+            ], 200);
+        } else {
             return response()->json([
-                'message' =>'no products found'
+                'message' => 'no products found'
             ]);
         }
     }
 
 
 
-    public function show_product(Request $request) {
+    public function show(Request $request)
+    {
         $product = Product::find($request->input('data.id'));
         if ($product) {
             $shop = Shop::find($product->shop_id);
             $category = Category::find($product->category_id);
             return response()->json([
-                'message' => 'Product details are sent',
+                'message' => 'product details sent',
                 'data' => [
                     'product_name' => $product->name,
-                    'shop_name' =>  $shop->name,
-                    'category_name' => $category->name ,
+                    'shop_name' => $shop->name,
+                    'category_name' => $category->name,
                     'price' => $product->price,
                     'quantity' => $product->quantity,
                     'discount' => $product->discount,
-                    'image_url' =>  $product->image 
+                    'image_url' => $product->image
                 ]
             ], 200);
         } else {
             return response()->json([
-                'message' => 'Product not found'
+                'message' => 'product not found'
             ], 400);
         }
     }
-    
 
 
-    public function add_product(Request $request){
-        if (!$request->user()->tokenCan(Abilities::Admin)) {
+
+    public function store(Request $request)
+    {
+        if (!$request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "you're not authorized"
             ], 403);
         }
-        
+
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'image' => 'required|file|image|max:2048',
@@ -68,7 +72,7 @@ class ProductController extends Controller
             'quantity' => 'required|numeric',
             'category_name' => 'required|string',
             'shop_name' => 'required|string',
-            'discount' => 'required|numeric|between:0,100', 
+            'discount' => 'required|numeric|between:0,100',
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -80,12 +84,12 @@ class ProductController extends Controller
         $category = Category::where('name', $request->input('category_name'))->first();
         if (is_null($shop)) {
             return response()->json([
-                'message' => 'Shop not found'
+                'message' => 'shop not found'
             ], 404);
         }
         if (is_null($category)) {
             return response()->json([
-                'message' => 'Category not found'
+                'message' => 'category not found'
             ], 404);
         }
         $product = new Product();
@@ -94,24 +98,24 @@ class ProductController extends Controller
         $product->quantity = $request->input('quantity');
         $product->discount = $request->input('discount');
         $product->category_id = $category->id;
-        $product->shop_id = $shop->id;    
+        $product->shop_id = $shop->id;
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $ext = $file->getClientOriginalExtension();
             $filename = time() . '.' . $ext;
             try {
                 $file->storeAs('public/products', $filename);
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 return response()->json([
-                    'message' => 'something happen while upload image',
-                    'message' => $e->getMessage()
+                    'message' => 'something happened while uploading image',
+                    'data' => $e->getMessage()
                 ]);
             }
             $product->image = $filename;
         }
         $product->save();
         return response()->json([
-            'message' => 'Product added',
+            'message' => 'product added successfully',
             'data' => [
                 'product' => $product,
                 'shop_name' => $shop->name,
@@ -122,8 +126,9 @@ class ProductController extends Controller
 
 
 
-    public function update_product(Request $request){
-        if (!$request->user()->tokenCan(Abilities::Admin)) {
+    public function update(Request $request)
+    {
+        if (!$request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "you're not authorized"
             ], 403);
@@ -131,7 +136,7 @@ class ProductController extends Controller
         $product = Product::find($request->input('data.id'));
         if (is_null($product)) {
             return response()->json([
-                'message' => 'Product not found'
+                'message' => 'product not found'
             ], 404);
         }
         $validator = Validator::make($request->all(), [
@@ -139,7 +144,7 @@ class ProductController extends Controller
             'data.price' => 'sometimes|numeric',
             'data.quantity' => 'sometimes|numeric',
             'image' => 'nullable|file|image|max:2048',
-            'data.discount' => 'sometimes|numeric|between:0,100' 
+            'data.discount' => 'sometimes|numeric|between:0,100'
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -158,7 +163,7 @@ class ProductController extends Controller
         }
         if ($request->has('data.discount')) {
             $product->discount = $request->input('data.discount');
-        } 
+        }
         if ($request->hasFile('image')) {
             if ($product->image) {
                 $path = storage_path('app/public/products/' . $product->image);
@@ -169,28 +174,29 @@ class ProductController extends Controller
             $file = $request->file('image');
             $ext = $file->getClientOriginalExtension();
             $filename = time() . '.' . $ext;
-    
+
             try {
                 $file->storeAs('public/products', $filename);
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 return response()->json([
-                    'message' => 'something happen while upload image',
-                      'message' => $e->getMessage()
+                    'message' => 'something happened while uploading image',
+                    'data' => $e->getMessage()
                 ]);
             }
             $product->image = $filename;
         }
         $product->save();
         return response()->json([
-            'message' => 'Product updated',
+            'message' => 'product updated',
             'data' => $product
         ], 200);
     }
-    
 
 
-    public function remove_product(Request $request) {
-        if (!$request->user()->tokenCan(Abilities::Admin)) {
+
+    public function destroy(Request $request)
+    {
+        if (!$request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "you're not authorized"
             ], 403);
@@ -198,11 +204,11 @@ class ProductController extends Controller
         $product = Product::firstWhere('id', $request->data['product_id']);
         if (is_null($product)) {
             return response()->json([
-                'message' => 'Product not found'
+                'message' => 'product not found'
             ]);
         }
         $image_path = storage_path('app/public/products/' . $product->image);
-            if (!empty($product->image) && file_exists($image_path) && is_file($image_path)) {
+        if (!empty($product->image) && file_exists($image_path) && is_file($image_path)) {
             unlink($image_path);
         }
         $product->delete();
@@ -210,8 +216,8 @@ class ProductController extends Controller
             'message' => 'product deleted'
         ]);
     }
-    
-    
+
+
     // public function filter_search(Request $request) {
     //     $keyword = '%' . $request->input('data.name') . '%';
 
@@ -227,7 +233,7 @@ class ProductController extends Controller
     //         ], 200);
 
     //     return response()->json([
-    //         'message' => 'No products or shops found'
+    //         'message' => 'no products or shops found'
     //     ], 400);
     // }
 

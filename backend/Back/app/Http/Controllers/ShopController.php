@@ -10,17 +10,19 @@ use App\Models\Location;
 use Exception;
 class ShopController extends Controller
 {
-    
-    public function shops(){
+
+    public function index()
+    {
         $shops = Shop::paginate(10);
         return response()->json([
             'message' => 'shops sent',
             'data' => $shops
-            ] , 200);
+        ], 200);
     }
 
 
-    public function show_shop(Request $request){
+    public function show(Request $request)
+    {
         $shop = Shop::find($request->data['id']);
         if ($shop) {
             $products = Product::where('shop_id', $request->data['id'])->get();
@@ -28,28 +30,22 @@ class ShopController extends Controller
                 'message' => 'shop details sent ',
                 'data' => [
                     'shop_name' => $shop->name,
-                    'shopDeliveryPrice' => $shop->delivery_price,
                     'products' => $products,
-                    'image_url' => $shop->image,
-                    'location' => [
-                        'longitude' => $shop->location->longitude,
-                        'langitude' => $shop->location->langitude,
-                        'city' => $shop->location->city,
-                        'street' => $shop->location->street
-                    ]
+                    'image_url' => $shop->image
                 ]
             ], 200);
         } else {
             return response()->json([
-                'message' => 'Shop not found'
+                'message' => 'shop not found'
             ]);
         }
     }
-    
 
-    public function add_shop(Request $request){
 
-        if (!$request->user()->tokenCan(Abilities::Admin)) {
+    public function store(Request $request)
+    {
+
+        if (!$request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "you're not authorized"
             ], 403);
@@ -59,10 +55,6 @@ class ShopController extends Controller
             $validator = Validator::make($request->all(), [
                 'name' => 'required|unique:shops,name',
                 'image' => 'file|image|max:2048',
-                'location.longitude' => 'required|numeric',
-                'location.langitude' => 'required|numeric',
-                'location.city' => 'required|string',
-                'location.street' => 'required|string',
             ]);
             if ($validator->fails()) {
                 return response()->json([
@@ -70,16 +62,8 @@ class ShopController extends Controller
                     'errors' => $validator->errors()
                 ], 400);
             }
-            $locationAttributes = [
-                'longitude' => $request->location['longitude'],
-                'langitude' => $request->location['langitude'],
-                'city' => $request->location['city'],
-                'street' => $request->location['street']
-            ];
-            $location = Location::firstOrCreate($locationAttributes);
             $shop = new Shop();
             $shop->name = $request->input('name');
-            $shop->location_id = $location->id;
             if ($request->hasFile('image')) {
                 $file = $request->file('image');
                 $ext = $file->getClientOriginalExtension();
@@ -88,24 +72,23 @@ class ShopController extends Controller
                     $file->storeAs('public/shops', $filename);
                 } catch (Exception $e) {
                     return response()->json([
-                        'message' => 'something happen while upload image',
-                        'details' => $e->getMessage()
+                        'message' => 'something happened while uploading image',
+                        'data' => $e->getMessage()
                     ], 500);
                 }
                 $shop->image = $filename;
             }
             $shop->save();
             return response()->json([
-                'message' => 'Shop Added',
-                'date' => [
+                'message' => 'shop added',
+                'data' => [
                     'name' => $shop->name,
-                    'location' => $location
                 ]
             ], 200);
         } catch (Exception $e) {
             return response()->json([
-                'message' => 'An error occurred while creating the shop',
-                'details' => $e->getMessage()
+                'message' => 'an error occurred while creating shop',
+                'data' => $e->getMessage()
             ], 500);
         }
     }

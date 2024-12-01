@@ -4,15 +4,15 @@ namespace App\Permissions;
 use App\Models\User;
 
 final class Abilities{
-    public const Admin='admin';
-    public const User='user';
+    public const ADMIN='admin';
+    public const USER='user';
 
     public static function getAbilities(User $user)
     {
         if($user->is_admin){
-            return [self::Admin];
+            return [self::ADMIN];
         }
-        else return [self::User];
+        else return [self::USER];
     }
    
 }

@@ -18,7 +18,9 @@ class AuthController extends Controller
 
         if(!Auth::attempt($attributes))
         {
-            return response()->json('Invalid credentials');
+            return response()->json([
+                'message' => 'Invalid credentials'
+            ]);
         }
 
         $user = User::firstWhere('number',$attributes['number']);
@@ -46,26 +48,26 @@ class AuthController extends Controller
 
 
     public function register(RegisterUserRequest $request){
-    $attributes = $request->validate($request->rules());
-    $attributes['password'] = Hash::make($attributes['password']);
-    $user = User::firstWhere('number', $attributes['number']);
-    if ($user != null) {
+        $attributes = $request->validate($request->rules());
+        $attributes['password'] = Hash::make($attributes['password']);
+        $user = User::firstWhere('number', $attributes['number']);
+        if ($user != null) {
+            return response()->json([
+                'message' => 'there is already an account with this number'
+            ], 409);
+        }
+        $user = User::create($attributes);
+        $abilites = Abilities::getAbilities($user);
         return response()->json([
-            'message' => 'there is already an account with this number'
-        ], 409);
+            'message' => 'account created successfully',
+            'data' => [
+                'token' => $user->createToken(
+                    'API token',
+                    $abilites,
+                    now()->addMonth()
+                )->plainTextToken
+            ]
+        ]);
     }
-    $user = User::create($attributes);
-    $abilites = Abilities::getAbilities($user);
-    return response()->json([
-        'message' => 'account created successfully',
-        'data' => [
-            'token' => $user->createToken(
-                'API token',
-                $abilites,
-                now()->addMonth()
-            )->plainTextToken
-        ]
-    ]);
-}
 
 }
