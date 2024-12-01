@@ -53,8 +53,8 @@ class LocaleController extends GetxController {
       appTheme = themeEnglish;
     }
     else {
-      //language = Locale(Get.deviceLocale!.languageCode);
-       language = const Locale("ar");
+      language = Locale(Get.deviceLocale!.languageCode);
+      //language = const Locale("ar");
     }
     super.onInit();
   }
