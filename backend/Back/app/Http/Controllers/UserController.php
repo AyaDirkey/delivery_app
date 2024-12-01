@@ -18,15 +18,17 @@ class UserController extends Controller
         'quantity'=>null,
     ];
 
-    public function update(Request $request)
-    {
+
+    public function update_profile(Request $request) {
         $user = User::firstWhere('id', $request->user()->id);
+
         if ($request->has('data.first_name')) {
             $user->first_name = $request->input('data.first_name');
         }
         if ($request->has('data.last_name')) {
             $user->last_name = $request->input('data.last_name');
         }
+
         $locationAttributes = [
             'longitude' => $request->location['longitude'],
             'latitude' => $request->location['latitude'],
@@ -35,20 +37,21 @@ class UserController extends Controller
         ];
         $location = Location::firstOrCreate($locationAttributes);
         $user->location_id = $location->id;
+
+        $request->validate([
+            'profile_picture' => 'image|mimes:jpeg,png,jpg,gif|max:2048', 
+        ]);
+        // $user = $request->user();
         if ($request->hasFile('profile_picture')) {
             $file = $request->file('profile_picture');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
-            try {
-                $file->storeAs('public/profile_pictures', $filename);
-                $user->profile_picture = $filename;
-            } catch (Exception $e) {
-                return response()->json([
-                    'message' => 'Error storing image',
-                    'details' => $e->getMessage()
-                ], 500);
+            $filename = time() . '_' . $file->getClientOriginalName(); 
+            $path = $file->storeAs('profile_pictures', $filename, 'public'); 
+            if ($user->profile_picture) {
+                \Storage::disk('public')->delete($user->profile_picture);
             }
+            $user->profile_picture = $path;
         }
+
         $user->save();
         return response()->json([
             'message' => 'Profile updated successfully',
@@ -56,32 +59,34 @@ class UserController extends Controller
         ]);
     }
     
+
     
     public function favourites(Request $request){
         $user_id=$request->user()->id;
-        $relations=BreakTable::whereAll(
-            ['user_id','order_id'],
-            [$user_id,null]
-        )->pluck('product_id');
-        $products=Product::whereIn('id',$relations);
+        $relations = BreakTable::where('user_id', $user_id)
+        ->whereNull('order_id')
+        ->pluck('product_id');
+
+        $products = Product::whereIn('id', $relations)->get();
+
         if(is_null($products)){
             return response()->json([
                 'message'=>'there is no products in this user favourite list'
             ]);
         }
+
         return response()->json([
             'message'=>'user favourite products sent successfully',
             'data'=>$products
         ]);
     }
 
-    public function addFavourite(Request $request){
+
+    public function add_favourite(Request $request){
         $user_id=$request->user()->id;
-        $product_id=$request->data->product_id;
-        $check=BreakTable::firstWhere(
-            ['user_id','order_id','product_id'],
-            [$user_id,null,$product_id]
-        );
+        $product_id=$request->data['product_id'];
+
+        $check = BreakTable::where('user_id', $user_id) ->whereNull('order_id') ->where('product_id', $product_id) ->first();
         if(!is_null($check)){
             return response()->json([
                 'message'=> 'producte already in favourites'
@@ -95,14 +100,14 @@ class UserController extends Controller
             'message'=> 'product is added to favourites'
         ]);
     }
+
     
-    public function removeFavourite(Request $request){
-        $user_id=$request->user()->user_id;
-        $product_id=$request->data->product_id;
-        $check=BreakTable::firstWhere(
-            ['user_id','order_id','product_id'],
-            [$user_id,null,$product_id]
-        );
+    public function remove_favourite(Request $request){
+        $user_id=$request->user()->id;
+        $product_id = $request->input('data.product_id');
+
+        $check = BreakTable::where('user_id', $user_id) ->whereNull('order_id') ->where('product_id', $product_id) ->first();
+
         if(is_null($check)){
             return response()->json([
                 'message'=> 'producte is not in favourites'
@@ -111,27 +116,6 @@ class UserController extends Controller
         $check->delete();
         return response()->json([
             'message'=> 'product removed from favourites'
-        ]);
-    }
-
-    public function updateProfilePicture(Request $request){
-        $request->validate([
-            'profile_picture' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', 
-        ]);
-        $user = $request->user();
-        if ($request->hasFile('profile_picture')) {
-            $file = $request->file('profile_picture');
-            $filename = time() . '_' . $file->getClientOriginalName(); 
-            $path = $file->storeAs('profile_pictures', $filename, 'public'); 
-            if ($user->profile_picture) {
-                \Storage::disk('public')->delete($user->profile_picture);
-            }
-            $user->profile_picture = $path;
-            $user->save();
-        }
-        return response()->json([
-            'message' => 'Profile picture updated successfully',
-            'profile_picture_url' => asset('storage/' . $user->profile_picture),
         ]);
     }
 

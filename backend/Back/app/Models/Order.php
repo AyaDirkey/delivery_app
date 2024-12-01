@@ -13,10 +13,19 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
         'status',
         'total_price',
+        'location_id', 
+        'total_delivery_cost',
+         'user_id',
+    ];
+
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+        'id' ,
         'location_id',
+      
     ];
 
     public function user(){

@@ -2,6 +2,7 @@
 
 namespace App\Permissions;
 use App\Models\User;
+
 final class Abilities{
     public const Admin='admin';
     public const User='user';
@@ -13,4 +14,5 @@ final class Abilities{
         }
         else return [self::User];
     }
+   
 }

@@ -23,6 +23,14 @@ class Product extends Model
         'descount'
     ];
 
+    protected $hidden = [
+        'category_id',
+        'shop_id',
+        'created_at',
+        'updated_at',
+        'id'
+    ];
+
     public function category(){
         return $this->belongsTo(Category::class , 'category_id');
     }

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->enum('status',['Pending','canceled','delivering','delivered'])->default('Pending');
             $table->double('total_price');
-            $table->double('totalDeliveryCost')->nullable();
+            $table->double('total_delivery_cost')->default(0);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('location_id');
             $table->timestamps();

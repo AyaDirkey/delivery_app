@@ -19,7 +19,7 @@ return new class extends Migration
             $table->double('discount')->default(0);
             $table->string('image')->nullable();
             $table->foreignId('shop_id')->constrained('shops')->onDelete('cascade');
-            $table->foreignId('category_id')->nullable()->default(null);
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->timestamps();
         });
     }
