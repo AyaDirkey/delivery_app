@@ -21,40 +21,40 @@ class SignUp extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
         child: ListView(children: [
           const SizedBox(height: 20),
-          CustomTextTitleAuth(text: "Let's get started".tr),
+          CustomTextTitleAuth(text: "signup1".tr),
           const SizedBox(height: 10),
-          CustomTextBodyAuth(text: "We will send you 4 digit verification code".tr),
+          CustomTextBodyAuth(text: "signup2".tr),
           const SizedBox(height: 15),
           CustonTextFormAuth(
             mycontroller: controller.phone,
-            hinttext: "Enter your phone number".tr,
+            hinttext: "login4".tr,
             iconData: Icons.phone,
-            labeltext: "Phone number".tr, 
+            labeltext: "login3".tr, 
             // mycontroller: ,
           ),
           CustonTextFormAuth(
             mycontroller: controller.password,
-            hinttext: "Enter your password".tr,
+            hinttext: "login6".tr,
             iconData: Icons.lock_outlined,
-            labeltext: "Password".tr,
+            labeltext: "login5".tr,
             // mycontroller: ,
           ),
           CustonTextFormAuth(
             mycontroller: controller.confirmPassword,
-            hinttext: "Re enter your password".tr,
+            hinttext: "signup3".tr,
             iconData: Icons.lock_outline,
-            labeltext: "Confirm password".tr,
+            labeltext: "signup4".tr,
             // mycontroller: ,
           ),
           CustomButtomAuth(
-              text: "Generate OTP".tr,
+              text: "signup5".tr,
               onPressed: () {
                 controller.signUp();
               }), 
           const SizedBox(height: 40),
           CustomTextSignUpOrSignIn(
-            textone: "Joined us before?".tr,
-            texttwo: "Sign In".tr,
+            textone: "signup6".tr,
+            texttwo: "signup7".tr,
             onTap: () {
               controller.goToSignIn();
             },

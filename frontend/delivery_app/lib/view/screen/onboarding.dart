@@ -36,33 +36,6 @@ class OnBoarding extends StatelessWidget {
           ),)
       )],
       ),
-        
-
-
-        /*Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(AppImageAsset.onboarding1),
-              fit: BoxFit.cover
-            )
-          ),
-          child: const SafeArea(
-            child: Column(children: [
-              Expanded(
-                flex: 3,
-                child: CustomSliderOnBoarding(),
-              ),
-              Expanded(
-                  flex: 1,
-                  child: Column(
-                    children: [
-                      CustomDotControllerOnBoarding(),
-                      Spacer(flex: 2),
-                      CustomButtonOnBoarding()
-                    ],
-                  ))
-            ]),
-          ),
-        )*/);
+      );
   }
 }

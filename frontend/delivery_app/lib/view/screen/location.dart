@@ -40,7 +40,7 @@ class ShareLocation extends StatelessWidget {
                 )
               ),
 
-              const Positioned(
+              Positioned(
                 bottom: 30,
                 right: 20,
                 left: 20,
@@ -50,18 +50,18 @@ class ShareLocation extends StatelessWidget {
                     Expanded(
                       flex: 2,
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: CustomConfirmButton(
-                          label: "Skip", 
+                          label: "map3".tr, 
                           buttonColor: AppColor.gray,),
                       ),
                     ),
                     Expanded(
                       flex: 2,
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: CustomConfirmButton(
-                          label: "Confirm", 
+                          label: "map2".tr, 
                           buttonColor: AppColor.primaryColor,),
                       ),
                     ),

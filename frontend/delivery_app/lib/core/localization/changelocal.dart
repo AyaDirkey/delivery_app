@@ -1,4 +1,5 @@
-import 'dart:ui';
+import 'package:flutter/material.dart';
+import 'package:frontend/core/constant/apptheme.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:get/get.dart';
 
@@ -6,9 +7,14 @@ class LocaleController extends GetxController {
   Locale? language;
 
   AppServices appServices = Get.find();
+
+  ThemeData appTheme = themeEnglish;
+
   changeLang (String langcode){
     Locale locale = Locale(langcode);
     appServices.sharedPreference.setString("language", langcode);
+    appTheme = langcode == "ar" ? themeArabic : themeEnglish;
+    Get.changeTheme(appTheme);
     Get.updateLocale(locale);
   }
 
@@ -40,12 +46,15 @@ class LocaleController extends GetxController {
     String? sharedpreflang = appServices.sharedPreference.getString("language");
     if(sharedpreflang == "ar"){
       language = const Locale("ar");
+      appTheme = themeArabic;
     }
     if(sharedpreflang == "en"){
       language = const Locale("en");
+      appTheme = themeEnglish;
     }
     else {
-      language = Locale(Get.deviceLocale!.languageCode);
+      //language = Locale(Get.deviceLocale!.languageCode);
+       language = const Locale("ar");
     }
     super.onInit();
   }

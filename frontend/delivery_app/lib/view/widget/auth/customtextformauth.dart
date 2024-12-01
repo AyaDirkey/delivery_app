@@ -4,10 +4,10 @@ import 'package:frontend/core/constant/color.dart';
 class CustonTextFormAuth extends StatelessWidget {
   final String hinttext;
   final String labeltext;
-  final IconData iconData;
+  final IconData iconData; 
   final TextEditingController? mycontroller;
 
-  const CustonTextFormAuth(
+  const CustonTextFormAuth( 
       {super.key,
       required this.hinttext,
       required this.labeltext,

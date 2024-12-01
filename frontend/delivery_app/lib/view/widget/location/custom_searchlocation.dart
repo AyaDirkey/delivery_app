@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
+import 'package:get/get.dart';
 
 class CustomSearchlocation extends StatelessWidget{
   final ShareloactionControllerImp controller;
@@ -14,7 +15,7 @@ class CustomSearchlocation extends StatelessWidget{
               child: TextField(
                 controller: controller.searchController,
                 decoration: InputDecoration(
-                  hintText: "Search Place...",
+                  hintText: "map1".tr,
                   fillColor: Colors.white,
                   filled: true,
                   border: OutlineInputBorder(

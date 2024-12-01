@@ -6,7 +6,11 @@ import 'package:get/get.dart';
 class CustomConfirmButton extends GetView<ShareloactionControllerImp>{
   final String label;
   final Color buttonColor;
-  const CustomConfirmButton({super.key, required this.label, required this.buttonColor});
+  const CustomConfirmButton({
+    super.key, 
+    required this.label, 
+    required this.buttonColor
+  });
 
   @override
   Widget build(BuildContext context) {

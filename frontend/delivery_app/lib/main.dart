@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/localization/changelocal.dart';
 import 'package:frontend/core/localization/translation.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/view/screen/onboarding.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'routes.dart';
 import 'package:get/get.dart';
 
@@ -29,17 +27,7 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       translations: AppTranslation(),
       locale: controller.language,
-      theme: ThemeData(
-        textTheme: const TextTheme(
-          headlineLarge: TextStyle(
-                  color: AppColor.white,
-                  fontWeight: FontWeight.bold, 
-                  fontSize: 32),
-          bodyMedium: TextStyle(
-                    color: AppColor.gray,
-                    fontSize: 18),
-        ),
-      ),
+      theme: controller.appTheme,
       home:const OnBoarding(),
       routes: routes,
     );

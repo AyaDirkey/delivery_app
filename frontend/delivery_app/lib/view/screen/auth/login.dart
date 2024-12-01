@@ -22,24 +22,24 @@ class Login extends StatelessWidget {
         child: ListView(children: [
           //const LogoAuth(),
           const SizedBox(height: 20),
-            CustomTextTitleAuth(text: "1".tr),
+            CustomTextTitleAuth(text: "login1".tr),
           const SizedBox(height: 10),
             CustomTextBodyAuth(
               text:
-                  "2".trArgs()),
+                  "login2".trArgs()),
           const SizedBox(height: 15),
           CustonTextFormAuth(
             mycontroller: controller.phone,
-            hinttext: "4".trArgs(),
+            hinttext: "login4".trArgs(),
             iconData: Icons.phone_outlined,
-            labeltext: "3".trArgs(),
+            labeltext: "login3".trArgs(),
             // mycontroller: ,
           ),
           CustonTextFormAuth(
             mycontroller: controller.password,
-            hinttext: "6".trArgs(),
+            hinttext: "login6".trArgs(),
             iconData: Icons.lock_outline,
-            labeltext: "5".trArgs(),
+            labeltext: "login5".trArgs(),
             // mycontroller: ,
           ),
           InkWell(
@@ -47,18 +47,18 @@ class Login extends StatelessWidget {
               controller.goToForgetPassword();
             },
             child: Text(
-              "8".trArgs(),
+              "login8".trArgs(),
               textAlign: TextAlign.right,
                style: const TextStyle(
               color: Colors.red, 
              ),
             ),
           ),
-          CustomButtomAuth(text: "7".trArgs(), onPressed: () {}),
+          CustomButtomAuth(text: "login7".trArgs(), onPressed: () {}),
           const SizedBox(height: 40),
           CustomTextSignUpOrSignIn(
-            textone: "9".trArgs(),
-            texttwo: "10".trArgs(),
+            textone: "login9".trArgs(),
+            texttwo: "login10".trArgs(),
             onTap: () {
               controller.goToSignUp();
             },

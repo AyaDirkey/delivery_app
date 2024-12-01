@@ -1,20 +1,21 @@
 import 'package:frontend/core/constant/imageasset.dart';
 import 'package:frontend/data/model/onboardingmodel.dart';
+import 'package:get/get.dart';
 
 List<OnBoardingModel> onBoardingList = [
   OnBoardingModel(
-    title: "All your favourite ", 
-    body: "Order from the best local shops with easy, on-demand delivery.",
+    title: "onboaridng1".tr, 
+    body: "onboaridng2".tr,
     image: AppImageAsset.onboarding1,
   ),
   OnBoardingModel(
-    title: "Get your order on time ", 
-    body: "Experience hassle-free delivery with precision timing. Track your orders in real-time and trust us to get your items to your doorstep exactly when you need them!",
+    title: "onboaridng3".tr, 
+    body: "onboaridng4".tr,
     image: AppImageAsset.onboarding2,
   ),
   OnBoardingModel(
-    title: "Where exactly are you? ", 
-    body: "By knowing your current location, we can accurately estimate delivery times and ensure that your orders arrive when you need them.",
+    title: "onboaridng5".tr, 
+    body: "onboaridng6".tr,
     image: AppImageAsset.onboarding3,
   ),
 ];

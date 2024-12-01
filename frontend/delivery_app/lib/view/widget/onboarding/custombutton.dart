@@ -32,7 +32,7 @@ class CustomButtonOnBoarding extends GetView<OnBoardingControllerImp> {
           controller.next() ; 
         },
         child: Obx(() => Text(
-          controller.currentPage.value == onBoardingList.length - 1? "Share Location" : "Continue",
+          controller.currentPage.value == onBoardingList.length - 1? "onboarding8".tr : "onboarding7".tr,
           style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
