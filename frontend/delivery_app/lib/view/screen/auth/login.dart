@@ -54,7 +54,11 @@ class Login extends StatelessWidget {
              ),
             ),
           ),
-          CustomButtomAuth(text: "login7".trArgs(), onPressed: () {}),
+          CustomButtomAuth(
+            text: "login7".trArgs(), 
+            onPressed: () {
+              controller.login();
+            }),
           const SizedBox(height: 40),
           CustomTextSignUpOrSignIn(
             textone: "login9".trArgs(),

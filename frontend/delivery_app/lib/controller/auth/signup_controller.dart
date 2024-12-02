@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 abstract class SignUpController extends GetxController {
   signUp();
@@ -14,8 +17,25 @@ class SignUpControllerImp extends SignUpController {
   late TextEditingController confirmPassword;
 
   @override 
-  signUp() {
-    Get.offNamed(AppRoute.verfiyCodeSignUp); 
+  Future signUp() async{
+    var response = await http.post(
+      Uri.parse("http://192.168.1.13:8000/api/register"),
+      body: <String, String> {
+        'number' : phone.text,
+        'password' : password.text,
+      }
+    );
+    if(response.statusCode==200){
+      var js = jsonDecode(response.body);
+      String token = js['token'];
+      print("The token is $token");
+      Get.offNamed(AppRoute.verfiyCodeSignUp); 
+    }
+    else{
+      print(response.statusCode);
+      print("________________________sorry");
+    } 
+    
   }
 
   @override
