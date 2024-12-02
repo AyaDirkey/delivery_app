@@ -57,7 +57,9 @@ Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController:
     Route::post('/','store');
     Route::delete('/remove', 'destroy'); 
     Route::get('/show', 'show');
-    Route::post('/update_order_status', 'updateOrderStatus');    
+    Route::post('/update_order_status', 'updateOrderStatus');   
+    Route::put('/update', 'update'); 
+ 
 });
 
 

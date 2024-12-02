@@ -134,12 +134,7 @@ public function update(Request $request)
 
     $product = Product::find($request->input('data.id'));
 
-    if (!$product) {
-        return response()->json([
-            'message' => 'Product not found'
-        ], 404);
-    }
-
+    try {
     $validator = Validator::make($request->all(), [
         'data.name' => 'sometimes|string|max:255',
         'data.price' => 'sometimes|numeric',
@@ -147,7 +142,6 @@ public function update(Request $request)
         'image' => 'nullable|image|mimes:jpg,png,jpeg,gif,svg|max:2048',
         'data.discount' => 'sometimes|numeric|between:0,100'
     ]);
-
     if ($validator->fails()) {
         return response()->json([
             'message' => 'Validation failed',
@@ -184,7 +178,6 @@ public function update(Request $request)
         $product->image = $filename;
     }
 
-    try {
         $product->save();
         return response()->json([
             'message' => 'product updated',

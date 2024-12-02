@@ -11,14 +11,15 @@ use Exception;
 class ShopController extends Controller
 {
 
-    public function index()
+    public function index(Request $request )
     {
         $shops = Shop::paginate(10);
         
         return response()->json([
-            'message' => 'shops sent',
+           'message' => 'shops sent',
             'data' => $shops
         ], 200);
+
     }
 
 

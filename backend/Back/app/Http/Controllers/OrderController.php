@@ -23,26 +23,21 @@ class OrderController extends Controller
 
     public function index(Request $request){
         if (!$request->user()->tokenCan(Abilities::USER)) {
-
             $orders=Order::paginate(10);
             return response()->json([
-                'message'=> 'all orders sent successfully',
+                'message'=> 'orders sent successfully',
                 'data'=>$orders
             ]);
         }
         $orders=Order::Where('user_id',$request->user()->id)->get();
-        if(is_null($orders)){
-            return response()->json([
-                'message' => "this user doesn't have orders yet"
-            ]);
-        }
+
         return response()->json([
             'message'=>" User's orders sent successfully",
             'data'=>$orders
         ]);
-    
-        
     }
+
+     
     public function store(Request $request)
     {
         if (!$request->user()->tokenCan(Abilities::USER)) {
@@ -260,29 +255,41 @@ class OrderController extends Controller
     }
 
 
+    public function update(Request $request) {
+
+          if (!$request->user()->tokenCan(Abilities::USER)) {
+            return response()->json([
+                'message' => "You're not authorized"
+            ], 403);
+        }
+    
+        $order = Order::firstWhere('id', $request->input('data.id'));
+    
+        $locationAttributes = [
+            'longitude' => $request->input('data.location.longitude'),
+            'langitude' => $request->input('data.location.langitude'), // Corrected
+            'city' => $request->input('data.location.city'),
+            'street' => $request->input('data.location.street')
+        ];
+    
+        if ($request->has('data.location_id')) {
+            $order->location_id = $request->input('data.location_id');
+        } 
+            $location = Location::firstOrCreate($locationAttributes);
+            $order->location_id = $location->id;
+    
+        $order->save();
+    
+        return response()->json([
+            'message' => 'Order updated successfully',
+            'data' => $order
+        ], 200);
+    }
+    
+    
+    
 
 
 }
-
-// public function update(Request $request){
-//     $order=Order::firstWhere('id',$request->data->order_id);
-//     if(is_null($order)){
-//         return response()->json([
-//             'message' => 'Order not found'
-//         ]);
-//     }
-//     if($request->user()->tokenCan(Abilities::User)){
-//         if($request->user()->user_id != $order->user_id)
-//         return response()->json([
-//             'message' => "you're not authorized"
-//         ]);
-//     }
-//     //// needs to be continued, depends on frontend
-//     ///// if data coming is the full order, has bug if the admin updated an order of another user
-//     self::destroy($request);
-//     self::store($request);
-//     /////// if only updates
-// }  
-
 
 
