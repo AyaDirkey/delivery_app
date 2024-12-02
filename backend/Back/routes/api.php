@@ -36,7 +36,7 @@ Route::prefix('shops')->controller(ShopController::class)->group(function () {
 //Categories
 Route::prefix('categories')->controller(CategoryController::class)->group(function () {
     Route::get('/', 'index'); 
-    Route::get('/show_category', 'show'); 
+    Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
 });
 
@@ -47,7 +47,7 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
     Route::get('/show', 'show'); 
     Route::middleware('auth:sanctum')->post('/', 'store'); 
     Route::middleware('auth:sanctum')->put('/update', 'update'); 
-    Route::middleware('auth:sanctum')->delete('/remove', 'destroy'); 
+    Route::middleware('auth:sanctum')->delete('/destroy', 'destroy'); 
     // Route::get('/filter_search' , 'filter_search'); 
 }); 
 

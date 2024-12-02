@@ -22,7 +22,7 @@ class OrderController extends Controller
     ];
 
     public function index(Request $request){
-        if (!$request->user()->tokenCan(Abilities::ADMIN)) {
+        if (!$request->user()->tokenCan(Abilities::USER)) {
 
             $orders=Order::paginate(10);
             return response()->json([
@@ -92,7 +92,7 @@ class OrderController extends Controller
         $attributes = [
             'user_id' => $user->id,
             'total_price' => $totalPrice,
-            'total_delivery_cost' => $total_delivery_cost, ,
+            'total_delivery_cost' => $total_delivery_cost, 
             'location_id' => $location->id,
         ];
 

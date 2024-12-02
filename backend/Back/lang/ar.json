@@ -6,7 +6,6 @@
         "number": "الرقم",
         "email": "الإيميل",
         "password": "كلمة المرور",
-    
     "orders": "الطلبات",
         "total price": "سعر المنتجات",
         "delivery cost": "سعر التوصيل",
@@ -16,47 +15,38 @@
             "pending": "قيد الانتظار",
             "delivered": "تم التوصيل",
             "delivering": "في الطريق",
-
     "products": "المنتجات",
         "name": "الاسم",
         "price": "السعر",
         "image": "الصورة",
         "quantity": "الكمية",
         "discount": "الخصم",
-    
     "shops": "المتاجر",
     "categories": "الأقسام",
-    
     "location": "الموقع",
         "longitude": "خط الطول",
         "langitude": "خط العرض",
         "city": "المدينة",
-        "street": "الحي",
-
+       "street": "الحي",
     "favourites": "المفضلة",
     "cart": "السلة",
     "browse": "التصفح",
     "search": "البحث",
-    
-    
     "login successfully": "تم تسجيل الدخول بنجاح",
     "account created successfully": "تم إنشاء الحساب بنجاح",
     "logout successfully": "تم تسجيل الخروج بنجاح",
     "invalid credintials": "البيانات غير متطابقة",
     "you're not authorized": "غير مسموح لك القيام بهذا الإجراء",
     "there's already an account with this number": "يوجد بالفعل حساب بهذا الرقم",
-    
     "order added successfully": "تم إضافة الطلب بنجاح",
     "category added successfully": "تم إضافة القسم بنجاح",
     "product added successfully": "تم إضافة المنتج بنجاح",
     "location added successfully": "تم إضافة الموقع بنجاح",
-    
     "profile updated successfully": "تم التعديل على الملف الشخصي بنجاح",
     "password changed successfully": "تم تعديل كلمة المرور بنجاح",
     "product updated successfully": "تم تعديل المنتج بنجاح",
     "order updated successfully": "تم تعديل الطلب بنجاح",
     "order status updated successfully": "",
-
     "order delivered": "تم توصيل الطلب",
     "order canceled": "تم إلغاء الطلب",
     "confirm order": "تأكيد الطلب",

@@ -13,6 +13,7 @@ class CategoryController extends Controller
     public function index()
     {
         $categories = Category::paginate(10);
+
         return response()->json([
             'message' => 'categories sent',
             'data' => $categories
@@ -23,8 +24,9 @@ class CategoryController extends Controller
     public function show(Request $request)
     {
         $category = Category::find($request->data['id']);
-        if ($category) {
-            $products = Product::where('category_id', $request->data['id'])->get();
+
+        $products = Product::where('category_id', $request->data['id'])->get();
+
             return response()->json([
                 'message' => 'category details sent',
                 'data' => [
@@ -33,26 +35,24 @@ class CategoryController extends Controller
                     'image_url' => $category->image,
                 ]
             ], 200);
-        } else {
-            return response()->json([
-                'message' => 'category not found'
-            ]);
+
         }
-    }
+    
 
 
 
     public function store(Request $request)
     {
-        if (!$request->user()->tokenCan(Abilities::USER)) {
+        if ($request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "you're not authorized"
             ], 403);
         }
+        
         try {
             $validator = Validator::make($request->all(), [
                 'name' => 'required|unique:categories,name',
-                'image' => 'required|file|image|max:2048',
+            'image' => 'required|image|mimes:jpg,png,jpeg,gif,svg|max:2048',
             ]);
             if ($validator->fails()) {
                 return response()->json([
@@ -60,23 +60,18 @@ class CategoryController extends Controller
                     'errors' => $validator->errors()
                 ], 400);
             }
+
             $category = new Category();
             $category->name = $request->input('name');
-            if ($request->hasFile('image')) {
+
                 $file = $request->file('image');
                 $ext = $file->getClientOriginalExtension();
                 $filename = time() . '.' . $ext;
-                try {
-                    $file->storeAs('public/categories', $filename);
-                } catch (Exception $e) {
-                    return response()->json([
-                        'message' => 'something happened while uploading image',
-                        'details' => $e->getMessage()
-                    ], 500);
-                }
+                $file->storeAs('public/categories', $filename);
                 $category->image = $filename;
-            }
+            
             $category->save();
+
             return response()->json([
                 'message' => 'category added',
                 'data' => [

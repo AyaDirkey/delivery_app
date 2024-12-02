@@ -16,11 +16,11 @@ class LocationFactory extends Factory
      */
     public function definition(): array
     {
-        return [
-            'longitude' => fake()->longitude(),
-            'langitude' => fake()->longitude(),
-            'city' => fake()->city,
-            'street' => fake()->streetName()
-        ];
+        // return [
+        //     'longitude' => fake()->longitude(),
+        //     'langitude' => fake()->longitude(),
+        //     'city' => fake()->city,
+        //     'street' => fake()->streetName()
+        // ];
     }
 }

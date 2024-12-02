@@ -14,6 +14,7 @@ class ShopController extends Controller
     public function index()
     {
         $shops = Shop::paginate(10);
+        
         return response()->json([
             'message' => 'shops sent',
             'data' => $shops
@@ -44,17 +45,16 @@ class ShopController extends Controller
 
     public function store(Request $request)
     {
-
-        if (!$request->user()->tokenCan(Abilities::USER)) {
+        if ($request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "you're not authorized"
             ], 403);
         }
-
+    
         try {
             $validator = Validator::make($request->all(), [
                 'name' => 'required|unique:shops,name',
-                'image' => 'file|image|max:2048',
+                'image' => 'required|image|mimes:jpg,png,jpeg,gif,svg|max:2048',
             ]);
             if ($validator->fails()) {
                 return response()->json([
@@ -62,29 +62,26 @@ class ShopController extends Controller
                     'errors' => $validator->errors()
                 ], 400);
             }
+    
             $shop = new Shop();
             $shop->name = $request->input('name');
-            if ($request->hasFile('image')) {
-                $file = $request->file('image');
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . '.' . $ext;
-                try {
-                    $file->storeAs('public/shops', $filename);
-                } catch (Exception $e) {
-                    return response()->json([
-                        'message' => 'something happened while uploading image',
-                        'data' => $e->getMessage()
-                    ], 500);
-                }
-                $shop->image = $filename;
-            }
+    
+            $file = $request->file('image');
+            $ext = $file->getClientOriginalExtension();
+            $filename = time() . '.' . $ext;
+            $file->storeAs('public/shops', $filename);
+            $shop->image = $filename;
+    
             $shop->save();
+    
             return response()->json([
                 'message' => 'shop added',
                 'data' => [
                     'name' => $shop->name,
+                    'image' => $shop->image, 
                 ]
             ], 200);
+    
         } catch (Exception $e) {
             return response()->json([
                 'message' => 'an error occurred while creating shop',
@@ -92,6 +89,7 @@ class ShopController extends Controller
             ], 500);
         }
     }
+    
 
 
 }
