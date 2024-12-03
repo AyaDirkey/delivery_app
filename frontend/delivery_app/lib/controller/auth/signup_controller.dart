@@ -30,7 +30,8 @@ class SignUpControllerImp extends SignUpController {
       }
     );
       print(response.statusCode);
-
+      var js = json.decode(response.body);
+      print(js);
     if(response.statusCode==200){
        var jsonResponse = json.decode(response.body);
       String token = jsonResponse['data']['token'];

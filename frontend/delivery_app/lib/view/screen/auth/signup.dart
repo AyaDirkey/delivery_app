@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/signup_controller.dart';
-import 'package:frontend/view/widget/auth/customappbar.dart';
-import 'package:frontend/view/widget/auth/custombuttonauth.dart';
-import 'package:frontend/view/widget/auth/customtextbodyauth.dart';
-import 'package:frontend/view/widget/auth/customtextformauth.dart';
-import 'package:frontend/view/widget/auth/customtexttitleauth.dart';
+import 'package:frontend/view/widget/auth/custom_appbar.dart';
+import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
+import 'package:frontend/view/widget/auth/custom_textbodyauth.dart';
+import 'package:frontend/view/widget/auth/custom_text_form_auth.dart';
+import 'package:frontend/view/widget/auth/custom_text_title_auth.dart';
 import 'package:frontend/view/widget/auth/textsignup.dart';
 import 'package:get/get.dart';
 

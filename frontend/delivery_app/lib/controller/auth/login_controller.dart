@@ -32,7 +32,7 @@ class LoginControllerImp extends LoginController {
       var jsonResponse = json.decode(response.body);
       String token = jsonResponse['data']['token'];
       print("The token is $token");
-      Get.toNamed(AppRoute.homePage);
+      Get.offNamed(AppRoute.homePage);
     }
     else{
       print("________________________sorry");

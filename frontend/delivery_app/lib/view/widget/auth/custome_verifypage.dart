@@ -1,21 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
-import 'package:frontend/controller/auth/verifycode_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/auth/customappbar.dart';
-import 'package:frontend/view/widget/auth/customtextbodyauth.dart';
-import 'package:frontend/view/widget/auth/customtexttitleauth.dart';
+import 'package:frontend/view/widget/auth/custom_textbodyauth.dart';
+import 'package:frontend/view/widget/auth/custom_text_title_auth.dart';
+import 'package:frontend/view/widget/auth/textsignup.dart';
 import 'package:get/get.dart';
 
 class CustomeVerifypage extends StatelessWidget{
-  final VerifyCodeControllerImp controller;
-  const CustomeVerifypage({super.key, required this.controller});
+  final void Function()? onPressed;
+  const CustomeVerifypage({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-   return Scaffold(
-      appBar: const CustomAppBar(),
-      body: Container(
+   return Container(
         color: Colors.black,
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
         child: ListView(children: [
@@ -43,16 +40,21 @@ class CustomeVerifypage extends StatelessWidget{
                 },
                 //runs when every textfield is filled
                 onSubmit: (String verificationCode) {
-                     controller.goNextPage() ; 
+                     onPressed!(); 
                 }, // end onSubmit
               ), 
-          const SizedBox(height: 40),
-          /*CustomButtomAuth(text: "Verfiy & Continue".tr, onPressed: () {
+          const SizedBox(height: 50),
+          CustomTextSignUpOrSignIn(
+            textone: "Didn't recieve code?", 
+            texttwo: "RESEND", 
+            onTap: (){},
+          ),
+          /*CustomButtomAuth(text: "ReSend".tr, onPressed: () {
             controller.goNextPage() ; 
           }),*/
         ]),
-      ),
-    );
+      );
+   
   }
   
 }
