@@ -26,6 +26,20 @@ class SignUp extends StatelessWidget {
           CustomTextBodyAuth(text: "signup2".tr),
           const SizedBox(height: 15),
           CustonTextFormAuth(
+            mycontroller: controller.firstName,
+            hinttext: "signup8".tr,
+            iconData: Icons.account_circle,
+            labeltext: "signup9".tr,
+            // mycontroller: ,
+          ),
+          CustonTextFormAuth(
+            mycontroller: controller.lastName,
+            hinttext: "signup10".tr,
+            iconData: Icons.account_circle,
+            labeltext: "signup11".tr,
+            // mycontroller: ,
+          ),
+          CustonTextFormAuth(
             mycontroller: controller.phone,
             hinttext: "login4".tr,
             iconData: Icons.phone,
@@ -39,13 +53,13 @@ class SignUp extends StatelessWidget {
             labeltext: "login5".tr,
             // mycontroller: ,
           ),
-          CustonTextFormAuth(
+          /*CustonTextFormAuth(
             mycontroller: controller.confirmPassword,
             hinttext: "signup3".tr,
             iconData: Icons.lock_outline,
             labeltext: "signup4".tr,
             // mycontroller: ,
-          ),
+          ),*/
           CustomButtomAuth(
               text: "signup5".tr,
               onPressed: () {

@@ -39,6 +39,10 @@ class AppTranslation extends Translations {
       "signup5" : "Generate OTP",
       "signup6" : "Joined us before?",
       "signup7" : "Sign In",
+      "signup8" : "First name",
+      "signup9" : "Enter your first name",
+      "signup10" : "Last name",
+      "signup11" : "Enter your last name",
 
     },
     "ar" : {
@@ -77,6 +81,10 @@ class AppTranslation extends Translations {
       "signup5" : "توليد رمز التحقق",
       "signup6" : "انضممت إلينا سابقاً؟",
       "signup7" : "تسجيل الدخول",
+      "signup8": "الاسم الأول",
+      "signup9": "أدخل اسمك الأول",
+      "signup10": "اسم العائلة",
+      "signup11": "أدخل اسم عائلتك"
     }
   };
 

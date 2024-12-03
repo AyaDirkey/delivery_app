@@ -19,19 +19,22 @@ class LoginControllerImp extends LoginController {
   Future login() async{
     var response = await http.post(
       Uri.parse("http://192.168.1.13:8000/api/login"),
+       headers: {
+         'Accept': 'application/json',
+       },
       body: <String, String> {
         'number' : phone.text,
         'password': password.text,
       }
     );
+    print(response.statusCode);
     if(response.statusCode==200){
-      var js = jsonDecode(response.body);
-      String token = js['token'];
+      var jsonResponse = json.decode(response.body);
+      String token = jsonResponse['data']['token'];
       print("The token is $token");
+      Get.toNamed(AppRoute.homePage);
     }
     else{
-      print(response.statusCode);
-      print(response.headers);
       print("________________________sorry");
     } 
   }

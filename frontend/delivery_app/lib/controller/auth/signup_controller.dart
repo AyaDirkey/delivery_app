@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -11,28 +10,34 @@ abstract class SignUpController extends GetxController {
 }
 
 class SignUpControllerImp extends SignUpController {
-  //late TextEditingController username;
+  late TextEditingController firstName;
+  late TextEditingController lastName;
   late TextEditingController phone;
   late TextEditingController password;
-  late TextEditingController confirmPassword;
 
   @override 
   Future signUp() async{
     var response = await http.post(
       Uri.parse("http://192.168.1.13:8000/api/register"),
+      headers: {
+         'Accept': 'application/json',
+       },
       body: <String, String> {
+        'first_name' : firstName.text,
+        'last_name' : lastName.text,
         'number' : phone.text,
         'password' : password.text,
       }
     );
+      print(response.statusCode);
+
     if(response.statusCode==200){
-      var js = jsonDecode(response.body);
-      String token = js['token'];
+       var jsonResponse = json.decode(response.body);
+      String token = jsonResponse['data']['token'];
       print("The token is $token");
       Get.offNamed(AppRoute.verfiyCodeSignUp); 
     }
     else{
-      print(response.statusCode);
       print("________________________sorry");
     } 
     
@@ -45,10 +50,10 @@ class SignUpControllerImp extends SignUpController {
 
   @override
   void onInit() {
-    //username = TextEditingController() ; 
+    firstName = TextEditingController();
+    lastName = TextEditingController();
     phone = TextEditingController() ; 
     password = TextEditingController();
-    confirmPassword = TextEditingController();
     super.onInit();
   }
 
@@ -57,7 +62,8 @@ class SignUpControllerImp extends SignUpController {
     //username.dispose();
     phone.dispose();
     password.dispose();
-    confirmPassword.dispose();
+    firstName.dispose();
+    lastName.dispose();
     super.dispose();
   }
 }
