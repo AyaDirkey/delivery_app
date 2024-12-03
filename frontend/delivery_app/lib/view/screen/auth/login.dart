@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/login_controller.dart';
+import 'package:frontend/core/functions/valid_input.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
 import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
 import 'package:frontend/view/widget/auth/custom_textbodyauth.dart';
@@ -19,55 +20,66 @@ class Login extends StatelessWidget {
       body: Container(
         color: Colors.black,
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
-        child: ListView(children: [
-          //const LogoAuth(),
-          const SizedBox(height: 20),
-            CustomTextTitleAuth(text: "login1".tr),
-          const SizedBox(height: 10),
+        child: Form(
+          key: controller.formsate,
+          child: ListView(children: [
+            //const LogoAuth(),
+            const SizedBox(height: 20),
+              CustomTextTitleAuth(text: "login1".tr),
+            const SizedBox(height: 10),
+            //phone number
             CustomTextBodyAuth(
               text:
                   "login2".trArgs()),
-          const SizedBox(height: 15),
-          CustonTextFormAuth(
-            mycontroller: controller.phone,
-            hinttext: "login4".trArgs(),
-            iconData: Icons.phone_outlined,
-            labeltext: "login3".trArgs(),
-            // mycontroller: ,
-          ),
-          CustonTextFormAuth(
-            mycontroller: controller.password,
-            hinttext: "login6".trArgs(),
-            iconData: Icons.lock_outline,
-            labeltext: "login5".trArgs(),
-            // mycontroller: ,
-          ),
-          InkWell(
-            onTap: () {
-              controller.goToForgetPassword();
-            },
-            child: Text(
-              "login8".trArgs(),
-              textAlign: TextAlign.right,
-               style: const TextStyle(
-              color: Colors.red, 
-             ),
+            const SizedBox(height: 15),
+            CustomTextFormAuth(
+              valid: (val){
+                return validInput(val!, 7, 15, "phone");
+              },
+              mycontroller: controller.phone,
+              hinttext: "login4".trArgs(),
+              iconData: Icons.phone_outlined,
+              labeltext: "login3".trArgs(),
+              // mycontroller: ,
             ),
-          ),
-          CustomButtomAuth(
-            text: "login7".trArgs(), 
-            onPressed: () {
-              controller.login();
-            }),
-          const SizedBox(height: 40),
-          CustomTextSignUpOrSignIn(
-            textone: "login9".trArgs(),
-            texttwo: "login10".trArgs(),
-            onTap: () {
-              controller.goToSignUp();
-            },
-          )
-        ]),
+            //password
+            CustomTextFormAuth(
+              valid: (val){
+                return validInput(val!, 8, 30, "password");
+              },
+              mycontroller: controller.password,
+              hinttext: "login6".trArgs(),
+              iconData: Icons.lock_outline,
+              labeltext: "login5".trArgs(),
+              // mycontroller: ,
+            ),
+            InkWell(
+              onTap: () {
+                controller.goToForgetPassword();
+              },
+              child: Text(
+                "login8".trArgs(),
+                textAlign: TextAlign.right,
+                 style: const TextStyle(
+                color: Colors.red, 
+               ),
+              ),
+            ),
+            CustomButtomAuth(
+              text: "login7".trArgs(), 
+              onPressed: () {
+                controller.login();
+              }),
+            const SizedBox(height: 40),
+            CustomTextSignUpOrSignIn(
+              textone: "login9".trArgs(),
+              texttwo: "login10".trArgs(),
+              onTap: () {
+                controller.goToSignUp();
+              },
+            )
+          ]),
+        ),
       ),
     );
   }

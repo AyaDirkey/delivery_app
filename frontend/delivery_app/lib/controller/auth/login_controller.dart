@@ -15,9 +15,18 @@ class LoginControllerImp extends LoginController {
   late TextEditingController phone;
   late TextEditingController password;
 
+  GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
+
   @override
   Future login() async{
-    var response = await http.post(
+    var formdata = formsate.currentState;
+    if(formdata!.validate()){
+      print("valid");
+    }
+    else {
+      print("Not Valid");
+    }
+    /*var response = await http.post(
       Uri.parse("http://192.168.1.13:8000/api/login"),
        headers: {
          'Accept': 'application/json',
@@ -36,7 +45,7 @@ class LoginControllerImp extends LoginController {
     }
     else{
       print("________________________sorry");
-    } 
+    } */
   }
 
   @override

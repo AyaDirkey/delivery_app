@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
 
-class CustonTextFormAuth extends StatelessWidget {
+class CustomTextFormAuth extends StatelessWidget {
   final String hinttext;
   final String labeltext;
   final IconData iconData; 
   final TextEditingController? mycontroller;
+  final String? Function(String?)? valid;
 
-  const CustonTextFormAuth( 
+  const CustomTextFormAuth( 
       {super.key,
       required this.hinttext,
       required this.labeltext,
       required this.iconData,
-      required this.mycontroller});
+      required this.mycontroller,
+      required this.valid,
+    });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 40),
       child: TextFormField(
+        validator: valid,
         controller: mycontroller,
         style: const TextStyle(
           color: AppColor.gray

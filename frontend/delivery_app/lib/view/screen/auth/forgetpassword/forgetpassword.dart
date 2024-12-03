@@ -27,7 +27,10 @@ class ForgetPassword extends StatelessWidget {
               text:
                   "please Enter Your Phone Number To Recive A verification code".tr),
           const SizedBox(height: 15),
-          CustonTextFormAuth(
+          CustomTextFormAuth(
+            valid: (val){
+              
+            },
             mycontroller: controller.phone,
             hinttext: "Enter your phone number".tr,
             iconData: Icons.phone_outlined,

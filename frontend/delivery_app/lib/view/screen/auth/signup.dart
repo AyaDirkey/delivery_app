@@ -25,35 +25,47 @@ class SignUp extends StatelessWidget {
           const SizedBox(height: 10),
           CustomTextBodyAuth(text: "signup2".tr),
           const SizedBox(height: 15),
-          CustonTextFormAuth(
+          CustomTextFormAuth(
+            valid: (val){
+
+            },
             mycontroller: controller.firstName,
             hinttext: "signup8".tr,
             iconData: Icons.account_circle,
             labeltext: "signup9".tr,
             // mycontroller: ,
           ),
-          CustonTextFormAuth(
+          CustomTextFormAuth(
+            valid: (val){
+              
+            },
             mycontroller: controller.lastName,
             hinttext: "signup10".tr,
             iconData: Icons.account_circle,
             labeltext: "signup11".tr,
             // mycontroller: ,
           ),
-          CustonTextFormAuth(
+          CustomTextFormAuth(
+            valid: (val){
+              
+            },
             mycontroller: controller.phone,
             hinttext: "login4".tr,
             iconData: Icons.phone,
             labeltext: "login3".tr, 
             // mycontroller: ,
           ),
-          CustonTextFormAuth(
+          CustomTextFormAuth(
+            valid: (val){
+              
+            },
             mycontroller: controller.password,
             hinttext: "login6".tr,
             iconData: Icons.lock_outlined,
             labeltext: "login5".tr,
             // mycontroller: ,
           ),
-          /*CustonTextFormAuth(
+          /*CustomTextFormAuth(
             mycontroller: controller.confirmPassword,
             hinttext: "signup3".tr,
             iconData: Icons.lock_outline,
