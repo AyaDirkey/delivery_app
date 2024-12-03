@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 abstract class VerifyCodeResetPasswordController extends GetxController {
   checkCode();
-  goResetPassword();
+  goToResetPassword();
 }
 
 class VerifyCodeResetPasswordControllerImp extends VerifyCodeResetPasswordController {  
@@ -14,7 +14,7 @@ class VerifyCodeResetPasswordControllerImp extends VerifyCodeResetPasswordContro
   checkCode() {}
 
     @override
-  goResetPassword() {
+  goToResetPassword() {
     Get.offNamed(AppRoute.resetPassword);
   }
 

@@ -38,9 +38,8 @@ class CustomeSuccesspage extends StatelessWidget{
             width: double.infinity,
             child: CustomButtomAuth(
                 text: "Continue".tr,
-                onPressed: () {
-                  onPressed;
-                }),
+                onPressed: onPressed
+            ),
           ),
           const SizedBox(height: 30)
         ]),

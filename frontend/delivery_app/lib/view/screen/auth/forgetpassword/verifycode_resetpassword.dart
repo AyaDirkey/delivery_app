@@ -13,7 +13,7 @@ class VerfiyCodeResetPassword extends StatelessWidget {
         Get.put(VerifyCodeResetPasswordControllerImp());
     return Scaffold(
       appBar: const CustomAppBar(),
-      body: CustomeVerifypage(onPressed: controller.goResetPassword,)
+      body: CustomeVerifypage(onPressed: controller.goToResetPassword,)
     );
     
   }
