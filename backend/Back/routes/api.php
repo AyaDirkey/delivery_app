@@ -22,6 +22,7 @@ Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::cl
     Route::get('/favourites','favourites');
     Route::post('/favourites/add','addFavourite');
     Route::post('/favourites/remove','removeFavourite');
+    Route::post('/change','change');
 });
 
 

@@ -16,7 +16,7 @@ class ShopController extends Controller
         $shops = Shop::paginate(10);
         
         return response()->json([
-           'message' => 'shops sent',
+           'message' => __('shops sent'),
             'data' => $shops
         ], 200);
 

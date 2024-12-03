@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\BreakTable;
 use Exception;
 use Illuminate\Http\Request;
+use Session;
 
 class UserController extends Controller
 {
@@ -119,5 +120,15 @@ class UserController extends Controller
         ]);
     }
 
-    
+    public function change(Request $request){
+        if(!in_array($request->data['locale'],['en','ar'])){
+            return response()->json([
+                'message' => 'language not supported'
+            ]);
+        }
+        Session::put('locale',$request->data['locale']);
+        return response()->json([
+            'message' => __('language changed successfully')
+        ]);
+    }
 }
