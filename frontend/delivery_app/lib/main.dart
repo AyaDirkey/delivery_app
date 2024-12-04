@@ -3,7 +3,6 @@ import 'package:frontend/binding.dart';
 import 'package:frontend/core/localization/changelocal.dart';
 import 'package:frontend/core/localization/translation.dart';
 import 'package:frontend/core/services/services.dart';
-import 'package:frontend/view/screen/onboarding.dart';
 import 'routes.dart';
 import 'package:get/get.dart';
 
@@ -28,9 +27,8 @@ class MyApp extends StatelessWidget {
       translations: AppTranslation(),
       locale: controller.language,
       theme: controller.appTheme,
-      home:const OnBoarding(),
       initialBinding: AppBinding(),
-      routes: routes,
+      getPages: routes,
     );
   }
 }

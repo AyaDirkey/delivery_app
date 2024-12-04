@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/middleware/appmiddleware.dart';
 import 'package:frontend/view/screen/auth/login.dart';
 import 'package:frontend/view/screen/auth/success_signup.dart';
 import 'package:frontend/view/screen/auth/verifycode_signup.dart';
@@ -10,22 +10,27 @@ import 'package:frontend/view/screen/auth/signup.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/success_resetpassword.dart';
 import 'package:frontend/view/screen/auth/home_page.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/verifycode_resetpassword.dart';
+import 'package:frontend/view/screen/onboarding.dart';
+import 'package:get/get_navigation/src/routes/get_route.dart';
 
-Map<String, Widget Function(BuildContext)> routes = {
-  AppRoute.location: (context) => const ShareLocation(),
-  AppRoute.login: (context) => const Login(),
+List<GetPage<dynamic>>? routes = [
+  GetPage(name: "/", page: () => const OnBoarding(), middlewares: [AppMiddleware()]),
+  GetPage(name: AppRoute.location, page: () => const ShareLocation()),
+  GetPage(name: AppRoute.login, page: () => const Login()),
 
   //signup
-  AppRoute.signUp: (context) => const SignUp(),
-  AppRoute.verfiyCodeSignUp: (context) => const VerfiyCodeSignUp(),
-  AppRoute.successSignup: (context) => const SuccessSignup(),
+  GetPage(name: AppRoute.signUp, page: () => const SignUp()),
+  GetPage(name: AppRoute.verfiyCodeSignUp, page: () => const VerfiyCodeSignUp()),
+  GetPage(name: AppRoute.successSignup, page: () => const SuccessSignup()),
 
   //forget password
-  AppRoute.forgetPassword: (context) => const ForgetPassword(),
-  AppRoute.verfiyCodeResetPassord: (context) => const VerfiyCodeResetPassword(),
-  AppRoute.resetPassword: (context) => const ResetPassword(),
-  AppRoute.successResetpassword: (context) => const SuccessResetPassword(),
+  GetPage(name: AppRoute.forgetPassword, page: () => const ForgetPassword()),
+  GetPage(name: AppRoute.verfiyCodeResetPassord, page: () => const VerfiyCodeResetPassword()),
+  GetPage(name: AppRoute.resetPassword, page: () => const ResetPassword()),
+  GetPage(name: AppRoute.successResetpassword, page: () => const SuccessResetPassword()),
 
   //home page
-  AppRoute.homePage: (context) => const HomePage(),
-};
+  GetPage(name: AppRoute.homePage, page: () => const HomePage()),
+  
+];
+

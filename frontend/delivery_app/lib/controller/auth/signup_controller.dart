@@ -29,7 +29,7 @@ class SignUpControllerImp extends SignUpController {
     var formdata = formsate.currentState;
     if(formdata!.validate()){
       print("valid");
-      Get.toNamed(AppRoute.verfiyCodeSignUp); 
+      Get.offNamed(AppRoute.verfiyCodeSignUp); 
 
     }
     else {

@@ -17,7 +17,7 @@ class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {
 
     @override
   goToSuccessSignUp() {
-    Get.offNamed(AppRoute.successSignup);
+    Get.offAllNamed(AppRoute.successSignup);
   }
 
 }

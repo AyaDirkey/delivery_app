@@ -14,11 +14,11 @@ class Login extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.lazyPut(() => LoginControllerImp());
+    LoginControllerImp controller =
+      Get.put(LoginControllerImp());
     return  Scaffold(
       appBar: const CustomAppBar(),
-      body: GetBuilder<LoginControllerImp>(
-        builder: (controller) => Container(
+      body: Container(
           color: Colors.black,
           padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
           child: Form(
@@ -90,7 +90,6 @@ class Login extends StatelessWidget {
             ]),
           ),
         ),
-      ),
-    );
+      );
   }
 }
