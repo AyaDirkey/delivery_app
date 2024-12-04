@@ -4,20 +4,32 @@ import 'package:get/get.dart';
 
 abstract class ResetPasswordController extends GetxController {
   resetpassword();
-  goToSuccessResetPassword();
 }
 
 class ResetPasswordControllerImp extends ResetPasswordController { 
+  GlobalKey<FormState> formsate = GlobalKey<FormState>();
   
   late TextEditingController password; 
   late TextEditingController repassword; 
 
-  @override
-  resetpassword() {}
+  bool isShowPassword = true;
+
+  showPassword (){
+    isShowPassword = isShowPassword ? false : true;
+    update();
+  }
 
   @override
-  goToSuccessResetPassword() {
-    Get.offNamed(AppRoute.successResetpassword);
+  resetpassword() {
+    var formdata = formsate.currentState;
+    if(formdata!.validate()){
+      print("valid");
+      Get.offNamed(AppRoute.successResetpassword);
+    }
+    else {
+      print("Not Valid");
+    }
+     
   }
 
   @override

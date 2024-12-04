@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/binding.dart';
 import 'package:frontend/core/localization/changelocal.dart';
 import 'package:frontend/core/localization/translation.dart';
 import 'package:frontend/core/services/services.dart';
@@ -18,7 +19,6 @@ void main() async{
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     LocaleController controller = Get.put(LocaleController());
@@ -29,6 +29,7 @@ class MyApp extends StatelessWidget {
       locale: controller.language,
       theme: controller.appTheme,
       home:const OnBoarding(),
+      initialBinding: AppBinding(),
       routes: routes,
     );
   }

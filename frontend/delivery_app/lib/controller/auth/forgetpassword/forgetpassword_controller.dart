@@ -4,18 +4,23 @@ import 'package:get/get.dart';
 
 abstract class ForgetPasswordController extends GetxController {
   checkphone();
-  goToVerfiyCode();
 }
 
 class ForgetPasswordControllerImp extends ForgetPasswordController { 
   late TextEditingController phone; 
+  
+  GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
 
   @override
-  checkphone() {}
-
-  @override
-  goToVerfiyCode() {
-    Get.offNamed(AppRoute.verfiyCodeResetPassord);
+  checkphone() {
+    var formdata = formsate.currentState;
+    if(formdata!.validate()){
+      print("valid");
+      Get.offNamed(AppRoute.verfiyCodeResetPassord);
+    }
+    else {
+      print("Not Valid");
+    }
   }
 
   @override

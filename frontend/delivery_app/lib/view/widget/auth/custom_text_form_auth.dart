@@ -7,23 +7,31 @@ class CustomTextFormAuth extends StatelessWidget {
   final IconData iconData; 
   final TextEditingController? mycontroller;
   final String? Function(String?)? valid;
+  final bool isPhone;
+  final bool? obscureText;
+  final void Function()? onTapIcon;
 
   const CustomTextFormAuth( 
-      {super.key,
-      required this.hinttext,
-      required this.labeltext,
-      required this.iconData,
-      required this.mycontroller,
-      required this.valid,
+      {super.key, 
+      required this.hinttext, 
+      required this.labeltext, 
+      required this.iconData, 
+      required this.mycontroller, 
+      required this.valid, 
+      required this.isPhone, 
+      this.obscureText,
+      this.onTapIcon,
     });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 40),
+      margin: const EdgeInsets.only(bottom: 30),
       child: TextFormField(
         validator: valid,
         controller: mycontroller,
+        keyboardType: isPhone ? TextInputType.phone : TextInputType.text,
+        obscureText: obscureText == null || !obscureText!? false : true,
         style: const TextStyle(
           color: AppColor.gray
         ),
@@ -34,15 +42,21 @@ class CustomTextFormAuth extends StatelessWidget {
           floatingLabelBehavior: FloatingLabelBehavior.always,
           contentPadding:
               const EdgeInsets.symmetric(vertical: 5, horizontal: 30),
-
           label: Container(
               margin: const EdgeInsets.symmetric(horizontal: 9),
               child: Text(
                 labeltext, 
                 style: const TextStyle(color: AppColor.gray),
               )),
-          suffixIcon: Icon(iconData),
+          suffixIcon: InkWell(
+            onTap: onTapIcon,
+            child: obscureText == null? Icon(iconData) : 
+              !obscureText! ?const Icon(Icons.visibility) : 
+              const Icon(Icons.visibility_off),
+          ),
           suffixIconColor: AppColor.gray,
+          border:
+            OutlineInputBorder(borderRadius: BorderRadius.circular(30)),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(30),
             borderSide: const BorderSide(color: AppColor.primaryColor),

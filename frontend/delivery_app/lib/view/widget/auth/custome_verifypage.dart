@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/auth/custom_textbodyauth.dart';
+import 'package:frontend/view/widget/auth/custom_text_body_auth.dart';
 import 'package:frontend/view/widget/auth/custom_text_title_auth.dart';
 import 'package:frontend/view/widget/auth/textsignup.dart';
 import 'package:get/get.dart';

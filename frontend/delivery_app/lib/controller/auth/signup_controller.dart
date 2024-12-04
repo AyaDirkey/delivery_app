@@ -1,8 +1,8 @@
-import 'dart:convert';
+//import 'dart:convert';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
+//import 'package:http/http.dart' as http;
 
 abstract class SignUpController extends GetxController {
   signUp();
@@ -10,14 +10,32 @@ abstract class SignUpController extends GetxController {
 }
 
 class SignUpControllerImp extends SignUpController {
+  GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
+
   late TextEditingController firstName;
   late TextEditingController lastName;
   late TextEditingController phone;
   late TextEditingController password;
 
+  bool isShowPassword = true;
+
+  showPassword (){
+    isShowPassword = isShowPassword ? false : true;
+    update();
+  }
+
   @override 
   Future signUp() async{
-    var response = await http.post(
+    var formdata = formsate.currentState;
+    if(formdata!.validate()){
+      print("valid");
+      Get.toNamed(AppRoute.verfiyCodeSignUp); 
+
+    }
+    else {
+      print("Not Valid");
+    }
+    /*var response = await http.post(
       Uri.parse("http://192.168.1.13:8000/api/register"),
       headers: {
          'Accept': 'application/json',
@@ -36,11 +54,10 @@ class SignUpControllerImp extends SignUpController {
        var jsonResponse = json.decode(response.body);
       String token = jsonResponse['data']['token'];
       print("The token is $token");
-      Get.offNamed(AppRoute.verfiyCodeSignUp); 
     }
     else{
       print("________________________sorry");
-    } 
+    } */
     
   }
 
