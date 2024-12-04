@@ -14,7 +14,7 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\Email;
+use App\Mail\VerificationCodeMail;
 
 class AuthController extends Controller
 {
@@ -38,7 +38,12 @@ class AuthController extends Controller
                 ('API token',
                 $abilities,
                 now()->addMonth()
-                )->plainTextToken
+                )->plainTextToken,
+                'user_id' => $user->id,
+              'first_name'=>  $user->first_name,
+                'last_name' => $user->last_name,
+                'number' => $user->number,
+              'email' =>   $user->email
             ]
         ]);
     }
@@ -56,17 +61,17 @@ class AuthController extends Controller
 
   
     
-    public function sendVerificationCode($user){
-        $toEmail = $user->email;
-        $subject = 'Simple Email Subject';
-        $body = '<p>your verification code is 123456</p>';
-        Mail::raw('your verification code is 123456', function ($message) use ($toEmail, $subject, $body) { 
-            $message->to($toEmail) 
-                    ->subject($subject) 
-                    ->setBody($body, 'text/html'); // Set content type to HTML
-        }); 
-        return response()->json(['message' => 'Email sent successfully']);
-    }
+    // public function sendVerificationCode($user){
+    //     $toEmail = $user->email;
+    //     $subject = 'Simple Email Subject';
+    //     $body = '<p>your verification code is 123456</p>';
+    //     Mail::raw('your verification code is 123456', function ($message) use ($toEmail, $subject, $body) { 
+    //         $message->to($toEmail) 
+    //                 ->subject($subject) 
+    //                 ->setBody($body, 'text/html'); // Set content type to HTML
+    //     }); 
+    //     return response()->json(['message' => 'Email sent successfully']);
+    // }
 
 
     
@@ -83,8 +88,8 @@ class AuthController extends Controller
         $attributes['verification_code_expires_at'] = Carbon::now()->addMinutes(10);
         $user = User::create($attributes);
         
-        //$user->sendVerificationCode();
-        //self::sendVerificationCode($user);
+        // $user->sendVerificationCode();
+        // self::sendVerificationCode($user);
         
         $abilities = Abilities::getAbilities($user);
         return response()->json([
@@ -103,32 +108,32 @@ class AuthController extends Controller
 
 
 
-    public function verifyCode(Request $request) {
-        $user = User::where('verification_code', $request->code)
-                    ->where('verification_code_expires_at', '>', now())
-                    ->first();
+    // public function verifyCode(Request $request) {
+    //     $user = User::where('verification_code', $request->code)
+    //                 ->where('verification_code_expires_at', '>', now())
+    //                 ->first();
                     
-        if (!$user) {
-            return response()->json(['message' => 'Invalid or expired verification code'], 422);
-        }
+    //     if (!$user) {
+    //         return response()->json(['message' => 'Invalid or expired verification code'], 422);
+    //     }
         
-        $user->markEmailAsVerified();
-        return response()->json(['message' => 'Email verified successfully.']);
-    }
+    //     $user->markEmailAsVerified();
+    //     return response()->json(['message' => 'Email verified successfully.']);
+    // }
     
     
     
     
-    public function resendVerificationCode(Request $request) {
-        $user = $request->user();
-        $user->verification_code = Str::random(6);
-        $user->verification_code_expires_at = Carbon::now()->addMinutes(10);
-        $user->save();
+    // public function resendVerificationCode(Request $request) {
+    //     $user = $request->user();
+    //     $user->verification_code = Str::random(6);
+    //     $user->verification_code_expires_at = Carbon::now()->addMinutes(10);
+    //     $user->save();
         
-        $user->sendVerificationCode();
+    //     $user->sendVerificationCode();
         
-        return response()->json(['message' => 'Verification code sent!']);
-    }
+    //     return response()->json(['message' => 'Verification code sent!']);
+    // }
     
 
 
