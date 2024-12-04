@@ -3,5 +3,5 @@ enum StatusRequest {
   success,
   failure,
   serverfaliure,
-  offlinefaliure,
+  offlinefaliure, none,
 }

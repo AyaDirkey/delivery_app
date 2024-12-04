@@ -1,7 +1,10 @@
-//import 'dart:convert';
-
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:frontend/core/functions/handlingdata_controller.dart';
+import 'package:frontend/core/functions/valid_input.dart';
+import 'package:frontend/core/services/services.dart';
+import 'package:frontend/data/datasource/static/remote/auth/login.dart';
 import 'package:get/get.dart';
 
 
@@ -12,12 +15,18 @@ abstract class LoginController extends GetxController {
 }
 
 class LoginControllerImp extends LoginController {
-  GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
+  LoginData loginData = LoginData(Get.find());
 
+  GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
+  
   late TextEditingController phone;
   late TextEditingController password;
 
   bool isShowPassword = true;
+
+  AppServices appServices = Get.find();
+
+  late StatusRequest statusRequest;
 
   showPassword (){
     isShowPassword = isShowPassword ? false : true;
@@ -28,17 +37,26 @@ class LoginControllerImp extends LoginController {
   login() async{
     var formdata = formsate.currentState;
     if(formdata!.validate()){
-      print("valid");
-      /*var response = await http.post(
-      Uri.parse("http://192.168.1.13:8000/api/login"),
-       headers: {
-         'Accept': 'application/json',
-       },
-      body: <String, String> {
-        'number' : "0" + convertNumber(phone.text),
-        'password': password.text,
+      statusRequest = StatusRequest.loading;
+      update();
+      var response = await loginData.postdata(
+        "0${convertNumber(phone.text)}", 
+        password.text
+      );
+      print("=============================== Controller $response ");
+      statusRequest = handlingData(response);
+      if(statusRequest == StatusRequest.success){
+        if (response['status'] == "success") {
+          
+        }
+        Get.offNamed(AppRoute.homePage);
       }
-    );
+      else{
+      print("________________________sorry");
+      }
+      update();
+
+      /*
     print(response.statusCode);
     if(response.statusCode==200){
       var jsonResponse = json.decode(response.body);

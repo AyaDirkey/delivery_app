@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
       translations: AppTranslation(),
       locale: controller.language,
       theme: controller.appTheme,
-      initialBinding: AppBinding(),
+      initialBinding: InitialBinding(),
       getPages: routes,
     );
   }
