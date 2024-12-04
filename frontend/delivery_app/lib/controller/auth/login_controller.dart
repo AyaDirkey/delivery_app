@@ -52,22 +52,10 @@ class LoginControllerImp extends LoginController {
         Get.offNamed(AppRoute.homePage);
       }
       else{
-      print("________________________sorry");
+        print("________________________sorry");
       }
       update();
-
-      /*
-    print(response.statusCode);
-    if(response.statusCode==200){
-      var jsonResponse = json.decode(response.body);
-      String token = jsonResponse['data']['token'];
-      print("The token is $token");
-      Get.offNamed(AppRoute.homePage);
-    }
-    else{
-      print("________________________sorry");
-    } */
-    }
+    }    
     else {
       print("Not Valid");
     }

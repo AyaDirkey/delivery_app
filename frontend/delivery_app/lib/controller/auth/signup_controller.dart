@@ -1,6 +1,10 @@
 //import 'dart:convert';
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:frontend/core/functions/handlingdata_controller.dart';
+import 'package:frontend/core/functions/valid_input.dart';
+import 'package:frontend/data/datasource/static/remote/auth/signup.dart';
 import 'package:get/get.dart';
 //import 'package:http/http.dart' as http;
 
@@ -10,6 +14,8 @@ abstract class SignUpController extends GetxController {
 }
 
 class SignUpControllerImp extends SignUpController {
+  SignupData signupData = SignupData(Get.find()); 
+
   GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
 
   late TextEditingController firstName;
@@ -20,46 +26,42 @@ class SignUpControllerImp extends SignUpController {
 
   bool isShowPassword = true;
 
+   StatusRequest? statusRequest;
+
+  List data = [];
+
   showPassword (){
     isShowPassword = isShowPassword ? false : true;
     update();
   }
 
   @override 
-  Future signUp() async{
+  signUp() async{
     var formdata = formsate.currentState;
     if(formdata!.validate()){
-      print("valid");
-      Get.offNamed(AppRoute.verfiyCodeSignUp); 
-
-    }
-    else {
-      print("Not Valid");
-    }
-    /*var response = await http.post(
-      Uri.parse("http://192.168.1.13:8000/api/register"),
-      headers: {
-         'Accept': 'application/json',
-       },
-      body: <String, String> {
-        'first_name' : firstName.text,
-        'last_name' : lastName.text,
-        'number' : phone.text,
-        'password' : password.text,
+      statusRequest = StatusRequest.loading;
+      update();
+      var response = await signupData.postdata(
+       firstName.text,
+       lastName.text,
+       email.text,
+       "0${convertNumber(phone.text)}", 
+       password.text
+      );
+      print("=============================== Controller $response ");
+      statusRequest = handlingData(response);
+      if(statusRequest == StatusRequest.success){
+        Get.offNamed(AppRoute.verfiyCodeSignUp, 
+        arguments: {
+          "email" : email.text
+        }); 
       }
-    );
-      print(response.statusCode);
-      var js = json.decode(response.body);
-      print(js);
-    if(response.statusCode==200){
-       var jsonResponse = json.decode(response.body);
-      String token = jsonResponse['data']['token'];
-      print("The token is $token");
-    }
-    else{
-      print("________________________sorry");
-    } */
-    
+      else{
+        Get.defaultDialog(title: "warning", middleText: "Phone Number or Email Already Exists");
+        statusRequest = StatusRequest.failure;
+      }
+      update();
+    }    
   }
 
   @override

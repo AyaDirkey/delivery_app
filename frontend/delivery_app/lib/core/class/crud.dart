@@ -17,7 +17,7 @@ class Crud {
           Uri.parse(linkurl),
           body: data
         );
-        //print("+++++++++++++++++${response.statusCode}");
+        print("+++++++++++++++++${response.statusCode}");
         if(response.statusCode == 200 || response.statusCode == 201) {
           
           Map responsebody = jsonDecode(response.body);
@@ -31,7 +31,7 @@ class Crud {
         return const Left(StatusRequest.offlinefaliure);
       }
     }catch(_){
-      return const Left(StatusRequest.serverfaliure);
+      return const Left(StatusRequest.serverException);
     }
   } 
 }

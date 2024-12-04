@@ -12,12 +12,20 @@ class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {
 
   String? nextpage;
 
+  String? email;
+
   @override
   checkCode() {}
 
     @override
   goToSuccessSignUp() {
     Get.offAllNamed(AppRoute.successSignup);
+  }
+
+  @override
+  void onInit() {
+    email = Get.arguments["email"];
+    super.onInit();
   }
 
 }
