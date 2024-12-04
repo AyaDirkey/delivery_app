@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Permissions\Abilities;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+
 class AuthController extends Controller
 {
     public function login(LoginUserRequest $request)
@@ -47,7 +49,9 @@ class AuthController extends Controller
     }
 
 
-    public function register(RegisterUserRequest $request){
+
+
+    public function register(RegisterUserRequest $request) {
         $attributes = $request->validate($request->rules());
         $attributes['password'] = Hash::make($attributes['password']);
         $user = User::firstWhere('number', $attributes['number']);
@@ -57,17 +61,44 @@ class AuthController extends Controller
             ], 409);
         }
         $user = User::create($attributes);
-        $abilites = Abilities::getAbilities($user);
+
+
+        $user->sendEmailVerificationNotification();
+
+
+        $abilities = Abilities::getAbilities($user);
         return response()->json([
             'message' => 'account created successfully',
             'data' => [
                 'token' => $user->createToken(
                     'API token',
-                    $abilites,
+                    $abilities,
                     now()->addMonth()
                 )->plainTextToken
             ]
         ]);
     }
+
+
+
+
+
+    public function verifyEmail(EmailVerificationRequest $request) { 
+        $request->fulfill();
+         return response()->json(['message' => 'Email verified successfully.']); 
+        }
+    
+    
+    
+    public function resendVerificationEmail(Request $request) { 
+
+        $request->user()->sendEmailVerificationNotification(); 
+
+        return response()->json(['message' => 'Verification link sent!']);
+
+     }
+
+
+
 
 }

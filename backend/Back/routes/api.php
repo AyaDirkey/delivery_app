@@ -10,10 +10,20 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\LocationController;
 
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+
 //Auth 
-Route::post('/login',[AuthController::class,'login']);
-Route::middleware('auth:sanctum')->post('/logout',[AuthController::class,'logout']);
-Route::post('/register',[AuthController::class,'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
+Route::post('/register', [AuthController::class, 'register']);
+
+//verify email
+Route::middleware('auth:sanctum')->controller(AuthController::class)->group(function(){
+    Route::get('/email/verify/{id}/{hash}', 'verifyEmail')->name('verification.verify');
+    Route::post('/email/verification-notification', 'resendVerificationEmail')->name('verification.send');
+});
+
+
 
 
 //users 
@@ -62,6 +72,10 @@ Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController:
     Route::put('/update', 'update'); 
  
 });
+
+
+
+
 
 
 
