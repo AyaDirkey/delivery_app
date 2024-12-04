@@ -56,9 +56,17 @@ class AuthController extends Controller
 
   
     
-    public function sendVerificationCode(){
-        Mail::to($this->email)->send( );
-       }
+    public function sendVerificationCode($user){
+        $toEmail = $user->email;
+        $subject = 'Simple Email Subject';
+        $body = '<p>your verification code is 123456</p>';
+        Mail::raw('your verification code is 123456', function ($message) use ($toEmail, $subject, $body) { 
+            $message->to($toEmail) 
+                    ->subject($subject) 
+                    ->setBody($body, 'text/html'); // Set content type to HTML
+        }); 
+        return response()->json(['message' => 'Email sent successfully']);
+    }
 
 
     
@@ -75,7 +83,8 @@ class AuthController extends Controller
         $attributes['verification_code_expires_at'] = Carbon::now()->addMinutes(10);
         $user = User::create($attributes);
         
-        $user->sendVerificationCode();
+        //$user->sendVerificationCode();
+        //self::sendVerificationCode($user);
         
         $abilities = Abilities::getAbilities($user);
         return response()->json([

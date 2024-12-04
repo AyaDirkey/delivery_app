@@ -16,9 +16,9 @@ class Email extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct($content)
     {
-        //
+        $this->content = $content;
     }
 
     /**
@@ -37,7 +37,7 @@ class Email extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            text: 'your verification code is 123456',
         );
     }
 
