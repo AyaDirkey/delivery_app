@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Location;
 
+
 class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable, HasApiTokens;
@@ -23,6 +24,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'last_name',
         'profile_picture',
         'number',
+        'verifucation_code',
         'email',
         'password',
         'location_id'

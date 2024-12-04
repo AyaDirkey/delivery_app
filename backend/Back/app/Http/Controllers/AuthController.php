@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Permissions\Abilities;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Support\Str;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\Email;
 
 class AuthController extends Controller
 {
@@ -50,7 +54,14 @@ class AuthController extends Controller
 
 
 
+  
+    
+    public function sendVerificationCode(){
+        Mail::to($this->email)->send( );
+       }
 
+
+    
     public function register(RegisterUserRequest $request) {
         $attributes = $request->validate($request->rules());
         $attributes['password'] = Hash::make($attributes['password']);
@@ -60,12 +71,12 @@ class AuthController extends Controller
                 'message' => 'there is already an account with this number'
             ], 409);
         }
+        $attributes['verification_code'] = Str::random(6);
+        $attributes['verification_code_expires_at'] = Carbon::now()->addMinutes(10);
         $user = User::create($attributes);
-
-
-        $user->sendEmailVerificationNotification();
-
-
+        
+        $user->sendVerificationCode();
+        
         $abilities = Abilities::getAbilities($user);
         return response()->json([
             'message' => 'account created successfully',
@@ -78,26 +89,38 @@ class AuthController extends Controller
             ]
         ]);
     }
+    
 
 
 
 
-
-    public function verifyEmail(EmailVerificationRequest $request) { 
-        $request->fulfill();
-         return response()->json(['message' => 'Email verified successfully.']); 
+    public function verifyCode(Request $request) {
+        $user = User::where('verification_code', $request->code)
+                    ->where('verification_code_expires_at', '>', now())
+                    ->first();
+                    
+        if (!$user) {
+            return response()->json(['message' => 'Invalid or expired verification code'], 422);
         }
+        
+        $user->markEmailAsVerified();
+        return response()->json(['message' => 'Email verified successfully.']);
+    }
     
     
     
-    public function resendVerificationEmail(Request $request) { 
-
-        $request->user()->sendEmailVerificationNotification(); 
-
-        return response()->json(['message' => 'Verification link sent!']);
-
-     }
-
+    
+    public function resendVerificationCode(Request $request) {
+        $user = $request->user();
+        $user->verification_code = Str::random(6);
+        $user->verification_code_expires_at = Carbon::now()->addMinutes(10);
+        $user->save();
+        
+        $user->sendVerificationCode();
+        
+        return response()->json(['message' => 'Verification code sent!']);
+    }
+    
 
 
 

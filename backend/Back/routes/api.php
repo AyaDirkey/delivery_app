@@ -16,12 +16,8 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
 Route::post('/register', [AuthController::class, 'register']);
-
-//verify email
-Route::middleware('auth:sanctum')->controller(AuthController::class)->group(function(){
-    Route::get('/email/verify/{id}/{hash}', 'verifyEmail')->name('verification.verify');
-    Route::post('/email/verification-notification', 'resendVerificationEmail')->name('verification.send');
-});
+Route::post('/verify-code', [AuthController::class, 'verifyCode']);
+Route::post('/resend_code', [AuthController::class , 'resendVerificationCode']);
 
 
 

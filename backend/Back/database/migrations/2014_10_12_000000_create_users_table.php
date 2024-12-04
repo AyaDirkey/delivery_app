@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('profile_picture')->nullable();     
             $table->string('number')->unique();
             $table->string('email')->unique()->nullable(); 
-            $table->timestamp('email_verified_at')->nullable(); 
+            $table->string('verifucation_code' , 6)->nullable();
+            $table->timestamp('verification_code_expires_at')->nullable(); 
             $table->string('password');
             $table->boolean('is_admin')->default(false);
             $table->foreignIdFor(Location::class, 'location_id')->nullable();
