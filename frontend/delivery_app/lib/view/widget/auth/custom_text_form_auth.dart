@@ -7,7 +7,7 @@ class CustomTextFormAuth extends StatelessWidget {
   final IconData iconData; 
   final TextEditingController? mycontroller;
   final String? Function(String?)? valid;
-  final bool isPhone;
+  final String type;
   final bool? obscureText;
   final void Function()? onTapIcon;
 
@@ -18,7 +18,7 @@ class CustomTextFormAuth extends StatelessWidget {
       required this.iconData, 
       required this.mycontroller, 
       required this.valid, 
-      required this.isPhone, 
+      required this.type, 
       this.obscureText,
       this.onTapIcon,
     });
@@ -30,7 +30,9 @@ class CustomTextFormAuth extends StatelessWidget {
       child: TextFormField(
         validator: valid,
         controller: mycontroller,
-        keyboardType: isPhone ? TextInputType.phone : TextInputType.text,
+        keyboardType: type == "phone" ? TextInputType.phone :
+          type == "email" ?  TextInputType.emailAddress :
+          TextInputType.text,
         obscureText: obscureText == null || !obscureText!? false : true,
         style: const TextStyle(
           color: AppColor.gray
@@ -43,7 +45,7 @@ class CustomTextFormAuth extends StatelessWidget {
           contentPadding:
               const EdgeInsets.symmetric(vertical: 5, horizontal: 30),
           label: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 9),
+              margin: const EdgeInsets.symmetric(horizontal: 10),
               child: Text(
                 labeltext, 
                 style: const TextStyle(color: AppColor.gray),

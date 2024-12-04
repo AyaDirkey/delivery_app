@@ -7,7 +7,7 @@ abstract class ForgetPasswordController extends GetxController {
 }
 
 class ForgetPasswordControllerImp extends ForgetPasswordController { 
-  late TextEditingController phone; 
+  late TextEditingController email;
   
   GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
 
@@ -25,13 +25,13 @@ class ForgetPasswordControllerImp extends ForgetPasswordController {
 
   @override
   void onInit() { 
-    phone = TextEditingController(); 
+    email = TextEditingController(); 
     super.onInit();
   }
 
   @override
   void dispose() { 
-    phone.dispose(); 
+    email.dispose(); 
     super.dispose();
   }
 }

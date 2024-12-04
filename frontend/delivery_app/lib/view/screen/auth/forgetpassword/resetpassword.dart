@@ -36,7 +36,7 @@ class ResetPassword extends StatelessWidget {
                     return validInput(val!, 8, 30, "password");
                   },
                   mycontroller: controller.password,
-                  isPhone: false,
+                  type: "password",
                   obscureText: controller.isShowPassword,
                   onTapIcon: (){
                     controller.showPassword();

@@ -14,6 +14,7 @@ class SignUpControllerImp extends SignUpController {
 
   late TextEditingController firstName;
   late TextEditingController lastName;
+  late TextEditingController email;
   late TextEditingController phone;
   late TextEditingController password;
 
@@ -70,6 +71,7 @@ class SignUpControllerImp extends SignUpController {
   void onInit() {
     firstName = TextEditingController();
     lastName = TextEditingController();
+    email = TextEditingController();
     phone = TextEditingController() ; 
     password = TextEditingController();
     super.onInit();
@@ -77,9 +79,9 @@ class SignUpControllerImp extends SignUpController {
 
   @override
   void dispose() {
-    //username.dispose();
     phone.dispose();
     password.dispose();
+    email.dispose();
     firstName.dispose();
     lastName.dispose();
     super.dispose();

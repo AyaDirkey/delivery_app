@@ -3,7 +3,7 @@
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-//import 'package:http/http.dart' as http;
+
 
 abstract class LoginController extends GetxController {
   login();
@@ -25,7 +25,7 @@ class LoginControllerImp extends LoginController {
   }
 
   @override
-  Future login() async{
+  login() async{
     var formdata = formsate.currentState;
     if(formdata!.validate()){
       print("valid");

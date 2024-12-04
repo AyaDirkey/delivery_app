@@ -30,6 +30,8 @@ class AppTranslation extends Translations {
       "login8" : "FORGOT PASSWORD?",
       "login9" : "New user?",
       "login10" : "SIGN UP",
+      "login11" : "Email",
+      "login12" : "ُEnter your email Adress",
 
       //sign up
       "signup1" : "Let's get started",
@@ -72,6 +74,8 @@ class AppTranslation extends Translations {
       "login8" : "نسيت كلمة السر؟",
       "login9" : "مستخدم جديد؟",
       "login10" : "إنشاء حساب",
+      "login11" : "بالبريد إلكتروني",
+      "login12" : "ُدخل عنوان بريدك الإلكتروني",
 
       //انشاء حساب
       "signup1" : "دعونا نبدأ",

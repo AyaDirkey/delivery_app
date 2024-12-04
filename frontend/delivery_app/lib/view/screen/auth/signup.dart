@@ -35,9 +35,9 @@ class SignUp extends StatelessWidget {
                     return validInput(val!, 2, 30, "first name");
                   },
                   mycontroller: controller.firstName,
-                  isPhone: false,
+                  type: "name",
                   hinttext: "signup8".tr,
-                  iconData: Icons.account_circle,
+                  iconData: Icons.account_circle_outlined,
                   labeltext: "signup9".tr,
                 ),
                 //last name
@@ -46,10 +46,21 @@ class SignUp extends StatelessWidget {
                     return validInput(val!, 2, 30, "last name");
                   },
                   mycontroller: controller.lastName,
-                  isPhone: false,
+                  type: "name",
                   hinttext: "signup10".tr,
-                  iconData: Icons.account_circle,
+                  iconData: Icons.account_circle_outlined,
                   labeltext: "signup11".tr,
+                ),
+                //email
+                CustomTextFormAuth(
+                  valid: (val){
+                    return validInput(val!, 5, 255, "email");
+                  },
+                  mycontroller: controller.email,
+                  type: "email",
+                  hinttext: "login12".tr,
+                  iconData: Icons.email_outlined,
+                  labeltext: "login11".tr, 
                 ),
                 //phone number
                 CustomTextFormAuth(
@@ -57,7 +68,7 @@ class SignUp extends StatelessWidget {
                     return validInput(val!, 7, 12, "phone number");
                   },
                   mycontroller: controller.phone,
-                  isPhone: true,
+                  type: "phone",
                   hinttext: "login4".tr,
                   iconData: Icons.phone,
                   labeltext: "login3".tr, 
@@ -70,7 +81,7 @@ class SignUp extends StatelessWidget {
                         return validInput(val!, 8, 30, "password");
                       },
                       mycontroller: controller.password,
-                      isPhone: false,
+                      type: "password",
                       obscureText: controller.isShowPassword,
                       onTapIcon: (){
                         controller.showPassword();

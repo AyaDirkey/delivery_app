@@ -38,7 +38,7 @@ class Login extends StatelessWidget {
                   return validInput(val!, 7, 15, "phone number");
                 },
                 mycontroller: controller.phone,
-                isPhone: true,
+                type: "phone",
                 hinttext: "login4".trArgs(),
                 iconData: Icons.phone_outlined,
                 labeltext: "login3".trArgs(),
@@ -51,7 +51,7 @@ class Login extends StatelessWidget {
                       return validInput(val!, 8, 30, "password");
                     },
                     mycontroller: controller.password,
-                    isPhone: false,
+                    type: "password",
                     obscureText: controller.isShowPassword,
                     onTapIcon: (){
                       controller.showPassword();

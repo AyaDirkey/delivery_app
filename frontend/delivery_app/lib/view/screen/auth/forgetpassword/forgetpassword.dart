@@ -20,7 +20,7 @@ class ForgetPassword extends StatelessWidget {
       body: Container(
         color: Colors.black,
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
-        child: Form(
+        child: Form(  
           key: controller.formsate,
           child: ListView(children: [
             const SizedBox(height: 20),
@@ -28,17 +28,17 @@ class ForgetPassword extends StatelessWidget {
             const SizedBox(height: 10),
               CustomTextBodyAuth(
                 text:
-                    "please Enter Your Phone Number To Recive A verification code".tr),
+                    "Please Enter Your Email Address To Recive A verification code".tr),
             const SizedBox(height: 15),
             CustomTextFormAuth(
               valid: (val){
-                return validInput(val!, 7, 12, "phone number");
+                return validInput(val!, 5, 255, "email");
               },
-              mycontroller: controller.phone,
-              isPhone: true,
-              hinttext: "Enter your phone number".tr,
-              iconData: Icons.phone_outlined,
-              labeltext: "Phone Number".tr,
+              mycontroller: controller.email,
+              type: "email",
+              hinttext: "login12".tr,
+              iconData: Icons.email_outlined,
+              labeltext: "login11".tr,
               // mycontroller: ,
             ),
             CustomButtomAuth(text: "Send Verification Code".tr, onPressed: () {
