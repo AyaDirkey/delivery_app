@@ -1,16 +1,16 @@
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/data/datasource/static/remote/auth/veriftcode_signup.dart';
 import 'package:get/get.dart';
 
 abstract class VerifyCodeControllerSignup extends GetxController {
   checkCode();
-  goToSuccessSignUp();
+  goToSuccessSignUp(String verificationCode);
 }
 
 class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {  
-
-  late String verifycode  ; 
-
-  String? nextpage;
+  VerfiyCodeSignUpData verfiyCodeSignUpData = VerfiyCodeSignUpData(Get.find());
+  StatusRequest statusRequest= StatusRequest.none;
 
   String? email;
 
@@ -18,7 +18,8 @@ class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {
   checkCode() {}
 
     @override
-  goToSuccessSignUp() {
+  goToSuccessSignUp(String verificationCode) {
+
     Get.offAllNamed(AppRoute.successSignup);
   }
 

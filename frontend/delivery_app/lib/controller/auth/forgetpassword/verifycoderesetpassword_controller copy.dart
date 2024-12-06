@@ -1,20 +1,20 @@
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:get/get.dart';
 
 abstract class VerifyCodeResetPasswordController extends GetxController {
   checkCode();
-  goToResetPassword();
+  goToResetPassword(String verificationCode);
 }
 
 class VerifyCodeResetPasswordControllerImp extends VerifyCodeResetPasswordController {  
-
-  late String verifycode; 
+  StatusRequest statusRequest = StatusRequest.none;
 
   @override
   checkCode() {}
 
     @override
-  goToResetPassword() {
+  goToResetPassword(String verificationCode) {
     Get.offNamed(AppRoute.resetPassword);
   }
 

@@ -18,7 +18,7 @@ class SignUp extends StatelessWidget {
     Get.put(SignUpControllerImp());
     return Scaffold(
       appBar: const CustomAppBar(),
-      body: Container(
+      body: Container( 
         color: Colors.black,
         child: GetBuilder<SignUpControllerImp>(
           builder: (controller) => 

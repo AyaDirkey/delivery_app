@@ -7,7 +7,7 @@ import 'package:frontend/view/widget/auth/textsignup.dart';
 import 'package:get/get.dart';
 
 class CustomeVerifypage extends StatelessWidget{
-  final void Function()? onPressed;
+  final void Function(String verificationCode)? onPressed;
   const CustomeVerifypage({super.key, required this.onPressed});
 
   @override
@@ -40,7 +40,7 @@ class CustomeVerifypage extends StatelessWidget{
                 },
                 //runs when every textfield is filled
                 onSubmit: (String verificationCode) {
-                     onPressed!(); 
+                     onPressed!(verificationCode); 
                 }, // end onSubmit
               ), 
           const SizedBox(height: 50),

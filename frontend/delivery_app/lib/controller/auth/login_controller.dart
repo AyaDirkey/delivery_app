@@ -1,4 +1,5 @@
 import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
@@ -26,7 +27,7 @@ class LoginControllerImp extends LoginController {
 
   AppServices appServices = Get.find();
 
-  late StatusRequest statusRequest;
+  StatusRequest statusRequest = StatusRequest.none;
 
   showPassword (){
     isShowPassword = isShowPassword ? false : true;
@@ -46,15 +47,20 @@ class LoginControllerImp extends LoginController {
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        appServices.sharedPreference.setString("user_id", response['data']['user_id']);
-        appServices.sharedPreference.setString("first_name", response['data']['first_name']);
-        appServices.sharedPreference.setString("last_name", response['data']['last_name']);
+        appServices.sharedPreference.setInt("id", response['data']['user_id']);
+        appServices.sharedPreference.setString("firstName", response['data']['first_name']);
+        appServices.sharedPreference.setString("lastName", response['data']['last_name']);
         appServices.sharedPreference.setString("email", response['data']['email']);
         appServices.sharedPreference.setString("number", response['data']['number']);
         Get.offNamed(AppRoute.homePage);
       }
       else{
-        Get.defaultDialog(title: "warning", middleText: "Phone Number or Email");
+        Get.defaultDialog(
+          backgroundColor: AppColor.black,
+          
+          title: "warning", 
+          middleText: "Email Or Password Not Correct"
+        );
         statusRequest = StatusRequest.failure;
       }
       update();

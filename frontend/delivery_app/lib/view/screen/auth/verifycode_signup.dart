@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/verifycodeSignup_controller.dart';
+import 'package:frontend/core/class/handlingdataview.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
 import 'package:frontend/view/widget/auth/custome_verifypage.dart'; 
 import 'package:get/get.dart';
@@ -9,15 +11,18 @@ class VerfiyCodeSignUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    VerifyCodeControllerSignupImp controller =
-        Get.put(VerifyCodeControllerSignupImp());
+    Get.put(VerifyCodeControllerSignupImp());
     return Scaffold(
       appBar: const CustomAppBar(),
-      body: CustomeVerifypage(
-        onPressed: () {
-          controller.goToSuccessSignUp();
+      body: Container(
+        color: AppColor.black,
+        child: GetBuilder<VerifyCodeControllerSignupImp>(
+          builder: (controller) =>HandlingDataView(statusRequest: controller.statusRequest,
+            widget:CustomeVerifypage(
+        onPressed: (String verificationCode) {
+          controller.goToSuccessSignUp(verificationCode);
         },)
-    );
+    ))));
     
   }
 }

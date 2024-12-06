@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/login_controller.dart';
+import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/functions/valid_input.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
 import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
@@ -14,82 +15,86 @@ class Login extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    LoginControllerImp controller =
-      Get.put(LoginControllerImp());
+    Get.put(LoginControllerImp());
     return  Scaffold(
       appBar: const CustomAppBar(),
       body: Container(
-          color: Colors.black,
-          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
-          child: Form(
-            key: controller.formsate,
-            child: ListView(children: [
-              //const LogoAuth(),
-              const SizedBox(height: 20),
-                CustomTextTitleAuth(text: "login1".tr),
-              const SizedBox(height: 10),
-              //phone number 
-              CustomTextBodyAuth(
-                text:
-                    "login2".trArgs()),
-              const SizedBox(height: 15),
-              CustomTextFormAuth(
-                valid: (val){
-                  return validInput(val!, 7, 15, "phone number");
-                },
-                mycontroller: controller.phone,
-                type: "phone",
-                hinttext: "login4".trArgs(),
-                iconData: Icons.phone_outlined,
-                labeltext: "login3".trArgs(),
-              ),
-              //password
-              GetBuilder<LoginControllerImp>(
-                builder: (controller) =>
+        color: Colors.black,
+        child: GetBuilder<LoginControllerImp>(
+          builder: (controller) => HandlingDataView(statusRequest: controller.statusRequest,
+            widget: Container(
+              padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+              child: Form(
+                key: controller.formsate,
+                child: ListView(children: [
+                  //const LogoAuth(),
+                  const SizedBox(height: 20),
+                    CustomTextTitleAuth(text: "login1".tr),
+                  const SizedBox(height: 10),
+                  //phone number 
+                  CustomTextBodyAuth(
+                    text:
+                        "login2".trArgs()),
+                  const SizedBox(height: 15),
                   CustomTextFormAuth(
                     valid: (val){
-                      return validInput(val!, 8, 30, "password");
+                      return validInput(val!, 7, 15, "phone number");
                     },
-                    mycontroller: controller.password,
-                    type: "password",
-                    obscureText: controller.isShowPassword,
-                    onTapIcon: (){
-                      controller.showPassword();
+                    mycontroller: controller.phone,
+                    type: "phone",
+                    hinttext: "login4".trArgs(),
+                    iconData: Icons.phone_outlined,
+                    labeltext: "login3".trArgs(),
+                  ),
+                  //password
+                  GetBuilder<LoginControllerImp>(
+                    builder: (controller) =>
+                      CustomTextFormAuth(
+                        valid: (val){
+                          return validInput(val!, 8, 30, "password");
+                        },
+                        mycontroller: controller.password,
+                        type: "password",
+                        obscureText: controller.isShowPassword,
+                        onTapIcon: (){
+                          controller.showPassword();
+                        },
+                        hinttext: "login6".trArgs(),
+                        iconData: Icons.lock_outline,
+                        labeltext: "login5".trArgs(),
+                        // mycontroller: ,
+                      )
+                  ),
+                  InkWell(
+                    onTap: () {
+                      controller.goToForgetPassword();
                     },
-                    hinttext: "login6".trArgs(),
-                    iconData: Icons.lock_outline,
-                    labeltext: "login5".trArgs(),
-                    // mycontroller: ,
+                    child: Text(
+                      "login8".trArgs(),
+                      textAlign: TextAlign.right,
+                       style: const TextStyle(
+                      color: Colors.red, 
+                     ),
+                    ),
+                  ),
+                  CustomButtomAuth(
+                    text: "login7".trArgs(), 
+                    onPressed: () {
+                      controller.login();
+                    }),
+                  const SizedBox(height: 40),
+                  CustomTextSignUpOrSignIn(
+                    textone: "login9".trArgs(),
+                    texttwo: "login10".trArgs(),
+                    onTap: () {
+                      controller.goToSignUp();
+                    },
                   )
+                ]),
               ),
-              InkWell(
-                onTap: () {
-                  controller.goToForgetPassword();
-                },
-                child: Text(
-                  "login8".trArgs(),
-                  textAlign: TextAlign.right,
-                   style: const TextStyle(
-                  color: Colors.red, 
-                 ),
-                ),
-              ),
-              CustomButtomAuth(
-                text: "login7".trArgs(), 
-                onPressed: () {
-                  controller.login();
-                }),
-              const SizedBox(height: 40),
-              CustomTextSignUpOrSignIn(
-                textone: "login9".trArgs(),
-                texttwo: "login10".trArgs(),
-                onTap: () {
-                  controller.goToSignUp();
-                },
-              )
-            ]),
-          ),
+            ),
         ),
-      );
+        ),
+      ));
   }
 }
