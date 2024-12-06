@@ -46,13 +46,16 @@ class LoginControllerImp extends LoginController {
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        if (response['status'] == "success") {
-          
-        }
+        appServices.sharedPreference.setString("user_id", response['data']['user_id']);
+        appServices.sharedPreference.setString("first_name", response['data']['first_name']);
+        appServices.sharedPreference.setString("last_name", response['data']['last_name']);
+        appServices.sharedPreference.setString("email", response['data']['email']);
+        appServices.sharedPreference.setString("number", response['data']['number']);
         Get.offNamed(AppRoute.homePage);
       }
       else{
-        print("________________________sorry");
+        Get.defaultDialog(title: "warning", middleText: "Phone Number or Email");
+        statusRequest = StatusRequest.failure;
       }
       update();
     }    

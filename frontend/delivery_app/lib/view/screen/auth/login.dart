@@ -28,7 +28,7 @@ class Login extends StatelessWidget {
               const SizedBox(height: 20),
                 CustomTextTitleAuth(text: "login1".tr),
               const SizedBox(height: 10),
-              //phone number
+              //phone number 
               CustomTextBodyAuth(
                 text:
                     "login2".trArgs()),

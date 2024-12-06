@@ -2,7 +2,7 @@ enum StatusRequest {
   loading,
   success,
   failure,
-  serverfaliure,
+  serverfailure,
   serverException,
   offlinefaliure, none,
 }

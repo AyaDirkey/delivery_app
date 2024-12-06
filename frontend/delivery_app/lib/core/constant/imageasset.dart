@@ -9,6 +9,8 @@ class AppImageAsset {
   static const String topbar = "$rootImages/topbar.png" ;   
 
   static const String loading = "$rootLottie/loading.json" ;   
+  static const String offlinefaliure= "$rootLottie/offlinefaliure.json" ;   
+  static const String serverfailure= "$rootLottie/serverfailure.json" ;   
   
   
 }

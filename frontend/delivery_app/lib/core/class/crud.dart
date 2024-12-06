@@ -24,7 +24,7 @@ class Crud {
           return Right(responsebody);
         }
         else {
-          return const Left(StatusRequest.serverfaliure);
+          return const Left(StatusRequest.serverfailure);
         }
       }
       else {

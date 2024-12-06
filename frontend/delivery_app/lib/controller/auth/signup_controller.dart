@@ -26,7 +26,7 @@ class SignUpControllerImp extends SignUpController {
 
   bool isShowPassword = true;
 
-   StatusRequest? statusRequest;
+  StatusRequest statusRequest= StatusRequest.none;
 
   List data = [];
 

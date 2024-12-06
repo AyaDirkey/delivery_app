@@ -19,16 +19,16 @@ class HandlingDataView extends StatelessWidget {
       )
       : statusRequest == StatusRequest.offlinefaliure
       ? Center (
-        child: Lottie.asset(AppImageAsset.loading),
+        child: Lottie.asset(AppImageAsset.offlinefaliure),
       )
-      : statusRequest == StatusRequest.serverfaliure
+      : statusRequest == StatusRequest.serverfailure
+      ? Center (
+        child: Lottie.asset(AppImageAsset.serverfailure),
+      )
+      /*: statusRequest == StatusRequest.failure
       ? Center (
         child: Lottie.asset(AppImageAsset.loading),
-      )
-      : statusRequest == StatusRequest.failure
-      ? Center (
-        child: Lottie.asset(AppImageAsset.loading),
-      ): widget;
+      )*/: widget;
   }
 
 }
