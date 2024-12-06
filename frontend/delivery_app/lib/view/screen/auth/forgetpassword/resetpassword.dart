@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/forgetpassword/resetpassword_controller.dart';
+import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/functions/valid_input.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
 import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
@@ -13,49 +14,52 @@ class ResetPassword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ResetPasswordControllerImp controller =
-        Get.put(ResetPasswordControllerImp());
+      Get.put(ResetPasswordControllerImp());
     return Scaffold(
       appBar: const CustomAppBar(),
       body: Container(
         color: Colors.black,
-        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
-        child: Form(
-          key: controller.formsate,
-          child: ListView(children: [
-            const SizedBox(height: 20),
-            CustomTextTitleAuth(text: "Reset Password".tr),
-            const SizedBox(height: 10),
-            CustomTextBodyAuth(text: "Please Enter Your New Password".tr),
-            const SizedBox(height: 15),
-            //password
-            GetBuilder<ResetPasswordControllerImp>(
-              builder: (controller) =>
-                CustomTextFormAuth(
-                  valid: (val){
-                    return validInput(val!, 8, 30, "password");
-                  },
-                  mycontroller: controller.password,
-                  type: "password",
-                  obscureText: controller.isShowPassword,
-                  onTapIcon: (){
-                    controller.showPassword();
-                  },
-                  hinttext: "login6".trArgs(),
-                  iconData: Icons.lock_outline,
-                  labeltext: "login5".trArgs(),
-                  // mycontroller: ,
-                )
-            ),
-            CustomButtomAuth(
-                text: "Confirm".tr,
-                onPressed: () {
-                  controller.resetpassword();
-                }),
-            const SizedBox(height: 40),
-          ]),
-        ),
-      ),
+        child: GetBuilder<ResetPasswordControllerImp>(
+          builder: (controller) =>HandlingDataRequest(statusRequest: controller.statusRequest,
+            widget: Container(
+              padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+              child: Form(
+                key: controller.formsate,
+                child: ListView(children: [
+                  const SizedBox(height: 20),
+                  CustomTextTitleAuth(text: "Reset Password".tr),
+                  const SizedBox(height: 10),
+                  CustomTextBodyAuth(text: "Please Enter Your New Password".tr),
+                  const SizedBox(height: 15),
+                  //password
+                  GetBuilder<ResetPasswordControllerImp>(
+                    builder: (controller) =>
+                      CustomTextFormAuth(
+                        valid: (val){
+                          return validInput(val!, 8, 30, "password");
+                        },
+                        mycontroller: controller.password,
+                        type: "password",
+                        obscureText: controller.isShowPassword,
+                        onTapIcon: (){
+                          controller.showPassword();
+                        },
+                        hinttext: "login6".trArgs(),
+                        iconData: Icons.lock_outline,
+                        labeltext: "login5".trArgs(),
+                        // mycontroller: ,
+                      )
+                  ),
+                  CustomButtomAuth(
+                      text: "Confirm".tr,
+                      onPressed: () {
+                        controller.resetpassword();
+                      }),
+                  const SizedBox(height: 40),
+                ]),
+              ),
+        ))),
+      )
     );
   }
 }

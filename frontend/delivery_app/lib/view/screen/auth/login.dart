@@ -21,7 +21,7 @@ class Login extends StatelessWidget {
       body: Container(
         color: Colors.black,
         child: GetBuilder<LoginControllerImp>(
-          builder: (controller) => HandlingDataView(statusRequest: controller.statusRequest,
+          builder: (controller) => HandlingDataRequest(statusRequest: controller.statusRequest,
             widget: Container(
               padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
               child: Form(

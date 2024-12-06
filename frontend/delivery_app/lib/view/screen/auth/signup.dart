@@ -22,7 +22,7 @@ class SignUp extends StatelessWidget {
         color: Colors.black,
         child: GetBuilder<SignUpControllerImp>(
           builder: (controller) => 
-            HandlingDataView(statusRequest: controller.statusRequest, 
+            HandlingDataRequest(statusRequest: controller.statusRequest, 
               widget: Container(
                 padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                 child: Form(

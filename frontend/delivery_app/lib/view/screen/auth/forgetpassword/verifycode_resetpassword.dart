@@ -17,7 +17,7 @@ class VerfiyCodeResetPassword extends StatelessWidget {
       body: Container(
         color: AppColor.black,
         child: GetBuilder<VerifyCodeResetPasswordControllerImp>(
-          builder: (controller) =>HandlingDataView(statusRequest: controller.statusRequest,
+          builder: (controller) =>HandlingDataRequest(statusRequest: controller.statusRequest,
             widget: CustomeVerifypage(
               onPressed: (String verificationCode) {
                 controller.goToResetPassword(verificationCode);

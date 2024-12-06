@@ -1,3 +1,5 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/constant/routes.dart';
@@ -56,10 +58,36 @@ class LoginControllerImp extends LoginController {
       }
       else{
         Get.defaultDialog(
-          backgroundColor: AppColor.black,
-          
+          backgroundColor: const Color.fromARGB(255, 20, 20, 20),
+          titleStyle: const TextStyle(color: AppColor.primaryColor, fontWeight: FontWeight.bold),
+          middleTextStyle: const TextStyle(color: AppColor.gray),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+          confirm: Container(
+            height: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.center,
+                colors: [
+                  AppColor.redColor,
+                  AppColor.primaryColor,
+              ]) 
+            ),
+            margin: EdgeInsets.only(bottom: 20),
+            child: MaterialButton(
+              child: const Text(
+                "Confirm", 
+                style: TextStyle(
+                  color: AppColor.white,
+                  fontSize: 20
+                ),),
+              onPressed: (){
+                Get.back();
+            }),
+          ),
           title: "warning", 
-          middleText: "Email Or Password Not Correct"
+          middleText: "Incorrect Email Or Password"
         );
         statusRequest = StatusRequest.failure;
       }
@@ -78,6 +106,11 @@ class LoginControllerImp extends LoginController {
 
   @override
   void onInit() {
+    FirebaseMessaging.instance.getToken().then(
+      (value){
+      print("token is -----------$value");
+      String? token = value;
+    });
     phone = TextEditingController();
     password = TextEditingController();
     super.onInit();

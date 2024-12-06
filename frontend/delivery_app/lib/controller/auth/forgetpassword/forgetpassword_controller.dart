@@ -1,3 +1,4 @@
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,8 @@ abstract class ForgetPasswordController extends GetxController {
 }
 
 class ForgetPasswordControllerImp extends ForgetPasswordController { 
+  StatusRequest statusRequest= StatusRequest.none;
+
   late TextEditingController email;
   
   GlobalKey<FormState> formsate = GlobalKey<FormState>(); 

@@ -17,7 +17,7 @@ class VerfiyCodeSignUp extends StatelessWidget {
       body: Container(
         color: AppColor.black,
         child: GetBuilder<VerifyCodeControllerSignupImp>(
-          builder: (controller) =>HandlingDataView(statusRequest: controller.statusRequest,
+          builder: (controller) =>HandlingDataRequest(statusRequest: controller.statusRequest,
             widget:CustomeVerifypage(
         onPressed: (String verificationCode) {
           controller.goToSuccessSignUp(verificationCode);
