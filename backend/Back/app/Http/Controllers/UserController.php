@@ -55,7 +55,7 @@ class UserController extends Controller
 
         $user->save();
         return response()->json([
-            'message' => 'profile updated successfully',
+            'message' => __('profile updated successfully'),
             'data' => $user
         ]);
     }
@@ -72,12 +72,12 @@ class UserController extends Controller
 
         if(is_null($products)){
             return response()->json([
-                'message'=>'there is no products in this user favourite list'
+                'message' => __('there is no products in this user favourite list'),
             ]);
         }
 
         return response()->json([
-            'message'=>'user favourite products sent successfully',
+            'message' => __('user favourite products sent successfully'),
             'data'=>$products
         ]);
     }
@@ -90,7 +90,7 @@ class UserController extends Controller
         $check = BreakTable::where('user_id', $user_id) ->whereNull('order_id') ->where('product_id', $product_id) ->first();
         if(!is_null($check)){
             return response()->json([
-                'message'=> 'producte already in favourites'
+                'message' => __('producte already in favourites'),
             ]);
         }
         $attributes=self::DEFAULTS;
@@ -98,7 +98,8 @@ class UserController extends Controller
         $attributes['product_id']=$product_id;
         BreakTable::create($attributes);
         return response()->json([
-            'message'=> 'product added to favourites'
+            'message' => __('product added to favourites'),
+
         ]);
     }
 
@@ -111,24 +112,25 @@ class UserController extends Controller
 
         if(is_null($check)){
             return response()->json([
-                'message'=> 'producte is not in favourites'
+                'message' => __('producte is not in favourites'),
             ]);
         }
         $check->delete();
         return response()->json([
-            'message'=> 'product removed from favourites'
+            'message' => __('product removed from favourites'),
+
         ]);
     }
 
     public function change(Request $request){
         if(!in_array($request->data['locale'],['en','ar'])){
             return response()->json([
-                'message' => 'language not supported'
+                'message' => __('language not supported'),
             ]);
         }
         Session::put('locale',$request->data['locale']);
         return response()->json([
-            'message' => __('language changed successfully')
+            'message' => __('language changed successfully'),
         ]);
     }
 }

@@ -238,8 +238,9 @@ class OrderController extends Controller
             ]);
         }
     }
-
     
+
+//need to check price
     public function update(Request $request) {
 
         $totalPrice = 0; 
@@ -254,34 +255,25 @@ class OrderController extends Controller
         $order = Order::firstWhere('id', $request->input('data.id'));
     
         // Update location
-        if ($request->has('data.location_id')) {
-            $order->location_id = $request->input('data.location_id');
-        } else {
-            $location = Location::find($order->location_id);
-    
-            if ($location) {
-                if ($request->has('data.location.longitude')) {
-                    $location->longitude = $request->input('data.location.longitude');
-                }
-                if ($request->has('data.location.langitude')) {
-                    $location->langitude = $request->input('data.location.langitude');
-                }
-                if ($request->has('data.location.city')) {
-                    $location->city = $request->input('data.location.city');
-                }
-                if ($request->has('data.location.street')) {
-                    $location->street = $request->input('data.location.street');
-                }
-                
-                $location->save();
-            } else {
-                return response()->json([
-                    'message' => "Location not found"
-                ], 404);
+        $location = Location::find($order->location_id);
+        if ($location) {
+            if ($request->has('data.location.longitude')) {
+                $location->longitude = $request->input('data.location.longitude');
             }
+            if ($request->has('data.location.langitude')) {
+                $location->langitude = $request->input('data.location.langitude');
+            }
+            if ($request->has('data.location.city')) {
+                $location->city = $request->input('data.location.city');
+            }
+            if ($request->has('data.location.street')) {
+                $location->street = $request->input('data.location.street');
+            }
+            
+            $location->save();
         }
     
-        // Update product quantities
+        // Update product quantity
         if ($request->has('data.products')) {
             foreach ($request->input('data.products') as $product_quantity) {
                 $product = Product::firstWhere('id', $product_quantity['product_id']);
@@ -294,12 +286,14 @@ class OrderController extends Controller
                                         ->first();
     
                 if ($breakEntry) {
+                    // Update existing product quantity
                     $originalQuantity = $breakEntry->quantity;
                     $quantityChange = $product_quantity['quantity'] - $originalQuantity;
     
                     if ($quantityChange > 0 && $quantityChange > $product->quantity) {
                         return response()->json(['message' => "You're ordering more quantity than exists"], 400);
                     }
+    
                     if ($quantityChange > 0) {
                         $product->quantity -= $quantityChange;
                     } else {
@@ -315,14 +309,76 @@ class OrderController extends Controller
     
                     $breakEntry->quantity = $product_quantity['quantity'];
                     $breakEntry->save();
+                } else {
+                    // Add new product to order
+                    if ($product_quantity['quantity'] > $product->quantity) {
+                        return response()->json(['message' => "You're ordering more quantity than exists"], 400);
+                    }
+                    $product->quantity -= $product_quantity['quantity'];
+                    $product->save();
+    
+                    $discountedAmount = $product->price * ($product->discount / 100);
+                    $discountedPrice = $product->price - $discountedAmount;
+                    $totalProductPrice = $product_quantity['quantity'] * $discountedPrice;
+                    $totalPrice += $totalProductPrice;
+                    $totalDiscount += $product_quantity['quantity'] * $discountedAmount;
+    
+                    BreakTable::create([
+                        'order_id' => $request->input('data.id'),
+                        'product_id' => $product_quantity['product_id'],
+                        'quantity' => $product_quantity['quantity']
+                    ]);
                 }
             }
         }
     
+        // Remove product from order
+        if ($request->has('data.remove_products')) {
+            foreach ($request->input('data.remove_products') as $remove_product) {
+                $product = Product::firstWhere('id', $remove_product['product_id']);
+                if ($product === null) {
+                    return response()->json(['message' => "Product not found"], 404);
+                }
+    
+                $breakEntry = BreakTable::where('order_id', $request->input('data.id'))
+                                        ->where('product_id', $remove_product['product_id'])
+                                        ->first();
+                if ($breakEntry) {
+                    // Adjust product quantity back to stock
+                    $product->quantity += $breakEntry->quantity;
+                    $product->save();
+    
+                    $discountedAmount = $product->price * ($product->discount / 100);
+                    $discountedPrice = $product->price - $discountedAmount;
+                    $totalProductPrice = $breakEntry->quantity * $discountedPrice;
+                    $totalPrice -= $totalProductPrice;
+                    $totalDiscount -= $breakEntry->quantity * $discountedAmount;
+    
+                    // Delete entry from BreakTable
+                    $breakEntry->delete();
+                }
+            }
+        }
+    
+        // Delete entire order
+        if ($request->has('data.delete_order') && $request->input('data.delete_order')) {
+            foreach (BreakTable::where('order_id', $request->input('data.id'))->get() as $breakEntry) {
+                $product = Product::firstWhere('id', $breakEntry->product_id);
+                if ($product) {
+                    $product->quantity += $breakEntry->quantity;
+                    $product->save();
+                }
+                $breakEntry->delete();
+            }
+            $order->delete();
+            return response()->json([
+                'message' => 'Order deleted successfully'
+            ], 200);
+        }
+    
         $order->total_price = $totalPrice;
-
-
         $order->save();
+    
         return response()->json([
             'message' => 'Order updated successfully',
             'data' => $order,
@@ -330,11 +386,10 @@ class OrderController extends Controller
             'totalDiscount' => $totalDiscount,
         ], 200);
     }
-    
-    
-    
 
-
+ 
+    
+    
 }
 
 

@@ -21,14 +21,14 @@ class AuthController extends Controller
         if(!Auth::attempt($attributes))
         {
             return response()->json([
-                'message' => 'Invalid credentials'
+                'message' => __("Invalid credentials"),
             ], 422);
         }
 
         $user = User::firstWhere('number',$attributes['number']);
         $abilities=Abilities::getAbilities($user);
         return response()->json([
-            'message' => 'login succesfully',
+            'message' => __("login succesfully"),
             'data' => [
                 'token' => $user->createToken
                 ('API token',
@@ -49,7 +49,7 @@ class AuthController extends Controller
     {
         $request->user()->currentAccessToken()->delete();
         return response()->json([
-            'message' => 'logout successfully'
+            'message' => __("logout succesfully"),
         ]);
     }
 
@@ -61,14 +61,14 @@ class AuthController extends Controller
         $user = User::firstWhere('number', $attributes['number']);
         if ($user != null) {
             return response()->json([
-                'message' => 'there is already an account with this number'
+                'message' => __("there is already an account with this number"),
             ], 409);
         }
         $user = User::create($attributes);
 
         $abilities = Abilities::getAbilities($user);
         return response()->json([
-            'message' => 'account created successfully',
+            'message' => __("account created successfully"),
             'data' => [
                 'token' => $user->createToken(
                     'API token',
