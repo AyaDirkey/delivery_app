@@ -15,7 +15,7 @@ class CategoryController extends Controller
         $categories = Category::paginate(10);
 
         return response()->json([
-            'message' => 'categories sent',
+            'message' => __('categories sent'),
             'data' => $categories
         ], 200);
     }
@@ -28,7 +28,8 @@ class CategoryController extends Controller
         $products = Product::where('category_id', $request->data['id'])->get();
 
             return response()->json([
-                'message' => 'category details sent',
+                'message' => __('category details sent'),
+
                 'data' => [
                     'name' => $category->name,
                     'products' => $products,
@@ -45,7 +46,7 @@ class CategoryController extends Controller
     {
         if ($request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
-                'message' => "you're not authorized"
+                'message' => __("you're not authorized"),
             ], 403);
         }
         
@@ -56,7 +57,7 @@ class CategoryController extends Controller
             ]);
             if ($validator->fails()) {
                 return response()->json([
-                    'message' => 'validation failed',
+                    'message' => __("Validation failed"),
                     'errors' => $validator->errors()
                 ], 400);
             }
@@ -73,7 +74,7 @@ class CategoryController extends Controller
             $category->save();
 
             return response()->json([
-                'message' => 'category added',
+                'message' => __("category added"),
                 'data' => [
                     'name' => $category->name,
                 ]
@@ -81,7 +82,7 @@ class CategoryController extends Controller
 
         } catch (Exception $e) {
             return response()->json([
-                'message' => 'an error occurred while creating category',
+                'message' => __('an error occurred while creating category'),
                 'details' => $e->getMessage()
             ], 500);
         }

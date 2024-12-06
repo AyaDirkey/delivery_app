@@ -10,11 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Permissions\Abilities;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
-use Illuminate\Support\Str;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\VerificationCodeMail;
+
 
 class AuthController extends Controller
 {
@@ -26,7 +22,7 @@ class AuthController extends Controller
         {
             return response()->json([
                 'message' => 'Invalid credentials'
-            ]);
+            ], 422);
         }
 
         $user = User::firstWhere('number',$attributes['number']);
@@ -59,23 +55,7 @@ class AuthController extends Controller
 
 
 
-  
-    
-    // public function sendVerificationCode($user){
-    //     $toEmail = $user->email;
-    //     $subject = 'Simple Email Subject';
-    //     $body = '<p>your verification code is 123456</p>';
-    //     Mail::raw('your verification code is 123456', function ($message) use ($toEmail, $subject, $body) { 
-    //         $message->to($toEmail) 
-    //                 ->subject($subject) 
-    //                 ->setBody($body, 'text/html'); // Set content type to HTML
-    //     }); 
-    //     return response()->json(['message' => 'Email sent successfully']);
-    // }
-
-
-    
-    public function register(RegisterUserRequest $request) {
+    public function register(RegisterUserRequest $request){
         $attributes = $request->validate($request->rules());
         $attributes['password'] = Hash::make($attributes['password']);
         $user = User::firstWhere('number', $attributes['number']);
@@ -84,13 +64,8 @@ class AuthController extends Controller
                 'message' => 'there is already an account with this number'
             ], 409);
         }
-        $attributes['verification_code'] = Str::random(6);
-        $attributes['verification_code_expires_at'] = Carbon::now()->addMinutes(10);
         $user = User::create($attributes);
-        
-        // $user->sendVerificationCode();
-        // self::sendVerificationCode($user);
-        
+
         $abilities = Abilities::getAbilities($user);
         return response()->json([
             'message' => 'account created successfully',
@@ -102,13 +77,61 @@ class AuthController extends Controller
                 )->plainTextToken
             ]
         ]);
-    }
+    }  
+
+
+}
+
+
+
+
+
+
+
+
+
+ // public function sendVerificationCode($user){
+    //     $toEmail = $user->email;
+    //     $subject = 'Simple Email Subject';
+    //     $body = '<p>your verification code is 123456</p>';
+    //     Mail::raw('your verification code is 123456', function ($message) use ($toEmail, $subject, $body) { 
+    //         $message->to($toEmail) 
+    //                 ->subject($subject) 
+    //                 ->setBody($body, 'text/html'); // Set content type to HTML
+    //     }); 
+    //     return response()->json(['message' => 'Email sent successfully']);
+    // }
     
+    // public function register(RegisterUserRequest $request) {
+    //     $attributes = $request->validate($request->rules());
+    //     $attributes['password'] = Hash::make($attributes['password']);
+    //     $user = User::firstWhere('number', $attributes['number']);
+    //     if ($user != null) {
+    //         return response()->json([
+    //             'message' => 'there is already an account with this number'
+    //         ], 409);
+    //     }
+    //     // $attributes['verification_code'] = Str::random(6);
+    //     // $attributes['verification_code_expires_at'] = Carbon::now()->addMinutes(10);
+    //     $user = User::create($attributes);
+        
+    //     // $user->sendVerificationCode();
+    //     // self::sendVerificationCode($user);
+        
+    //     $abilities = Abilities::getAbilities($user);
+    //     return response()->json([
+    //         'message' => 'account created successfully',
+    //         'data' => [
+    //             'token' => $user->createToken(
+    //                 'API token',
+    //                 $abilities,
+    //                 now()->addMonth()
+    //             )->plainTextToken
+    //         ]
+    //     ]);
+    // }
 
-
-
-
-    // public function verifyCode(Request $request) {
+    //     public function verifyCode(Request $request) {
     //     $user = User::where('verification_code', $request->code)
     //                 ->where('verification_code_expires_at', '>', now())
     //                 ->first();
@@ -135,7 +158,3 @@ class AuthController extends Controller
     //     return response()->json(['message' => 'Verification code sent!']);
     // }
     
-
-
-
-}

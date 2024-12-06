@@ -29,17 +29,13 @@ class ShopController extends Controller
         if ($shop) {
             $products = Product::where('shop_id', $request->data['id'])->get();
             return response()->json([
-                'message' => 'shop details sent ',
+                'message' => __('shop details sent'),
                 'data' => [
                     'shop_name' => $shop->name,
                     'products' => $products,
                     'image_url' => $shop->image
                 ]
             ], 200);
-        } else {
-            return response()->json([
-                'message' => 'shop not found'
-            ]);
         }
     }
 
@@ -48,7 +44,7 @@ class ShopController extends Controller
     {
         if ($request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
-                'message' => "you're not authorized"
+                'message' => __("you're not authorized"),
             ], 403);
         }
     
@@ -59,7 +55,7 @@ class ShopController extends Controller
             ]);
             if ($validator->fails()) {
                 return response()->json([
-                    'message' => 'Validation failed',
+                    'message' => __("Validation failed"),
                     'errors' => $validator->errors()
                 ], 400);
             }
@@ -76,7 +72,7 @@ class ShopController extends Controller
             $shop->save();
     
             return response()->json([
-                'message' => 'shop added',
+                'message' => __('shop added'),
                 'data' => [
                     'name' => $shop->name,
                     'image' => $shop->image, 
@@ -85,7 +81,7 @@ class ShopController extends Controller
     
         } catch (Exception $e) {
             return response()->json([
-                'message' => 'an error occurred while creating shop',
+                'message' => __('an error occurred while creating shop'),
                 'data' => $e->getMessage()
             ], 500);
         }

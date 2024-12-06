@@ -40,9 +40,9 @@ class OrderController extends Controller
      
     public function store(Request $request)
     {
-        if (!$request->user()->tokenCan(Abilities::USER)) {
+        if ($request->user()->tokenCan(Abilities::ADMIN)) {
             return response()->json([
-                'message' => "you're not authorized"
+                'message' => __("you're not authorized"),
             ], 403);
         }
 
@@ -56,7 +56,7 @@ class OrderController extends Controller
             $product = Product::firstWhere('id', $product_quantity['product_id']);
 
             if ($product->quantity < $product_quantity['quantity']) {
-                return response()->json(['message' => "you're ordering more quantity than exists"], 400);
+                return response()->json([ 'message' => __("you're ordering more quantity than exists"),], 400);
             }
 
             $discountedAmount = $product->price * ($product->discount / 100);
@@ -106,7 +106,7 @@ class OrderController extends Controller
         }
 
         return response()->json([
-            'message' => 'order added',
+            'message' => __('order added'),
             'data' => [
                 'user_name' => $user->first_name,
                 'product' => $productsDetails,
@@ -125,16 +125,11 @@ class OrderController extends Controller
     {
 
         $order = Order::firstWhere('id', $request->input('data.id'));
-        if (is_null($order)) {
-            return response()->json([
-                'message' => 'order not found'
-            ], 404);
-        }
 
         if ($request->user()->tokenCan(Abilities::USER)) {
             if ($order->user_id != $request->user()->id) {
                 return response()->json([
-                    'message' => "you're not authorized"
+                   'message' => __("you're not authorized"),
                 ], 403);
             }
         }
@@ -159,7 +154,7 @@ class OrderController extends Controller
                 ];
             } else {
                 return response()->json([
-                    'message' => 'product not found'
+                    'message' => __("product not found"),
                 ], 404);
             }
         }
@@ -168,7 +163,7 @@ class OrderController extends Controller
         $location = Location::firstWhere('id', $order->location_id);
 
         return response()->json([
-            'message' => 'order details sent successfully',
+            'message' => __('order details sent'),
             'data' => [
                 'status' => $order->status,
                 'totalPrice' => $totalPrice,
@@ -185,16 +180,11 @@ class OrderController extends Controller
     {
 
         $order = Order::firstWhere('id', $request->input('data.id'));
-        if (is_null($order)) {
-            return response()->json([
-                'message' => 'order not found'
-            ], 404);
-        }
 
         if ($request->user()->tokenCan(Abilities::USER)) {
             if ($order->user_id != $request->user()->id) {
                 return response()->json([
-                    'message' => "you're not authorized"
+                    'message' => __("you're not authorized"),
                 ], 403);
             }
         }
@@ -215,7 +205,7 @@ class OrderController extends Controller
         $order->delete();
 
         return response()->json([
-            'message' => 'order canceled'
+            'message' => __("order canceled"),
         ]);
     }
 
@@ -224,40 +214,38 @@ class OrderController extends Controller
     public function updateOrderStatus(Request $request)
     {
 
-        if (!$request->user()->tokenCan(Abilities::ADMIN)) {
+        if ($request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
-                'message' => "you're not authorized"
+                'message' => __("you're not authorized"),
             ], 403);
         }
 
         $order = Order::firstWhere('id', $request->input('data.order_id'));
-
-        if (is_null($order)) {
-            return response()->json([
-                'message' => 'order not found'
-            ]);
-        }
 
         try {
             $order->status = $request->data['status'];
             $order->save();
 
             return response()->json([
-                'message' => "order status updated successfully",
+                'message' => __("order status updated successfully"),
                 'data' => $order
             ]);
 
         } catch (Exception $e) {
             return response()->json([
-                'message' => 'status value is not one of these values [Pending,Canceled,delivering,deliverd]'
+                'message' => __("status value is not one of these values [Pending,Canceled,delivering,deliverd]"),
+
             ]);
         }
     }
 
-
+    
     public function update(Request $request) {
 
-          if (!$request->user()->tokenCan(Abilities::USER)) {
+        $totalPrice = 0; 
+        $totalDiscount = 0;
+    
+        if (!$request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
                 'message' => "You're not authorized"
             ], 403);
@@ -265,24 +253,81 @@ class OrderController extends Controller
     
         $order = Order::firstWhere('id', $request->input('data.id'));
     
-        $locationAttributes = [
-            'longitude' => $request->input('data.location.longitude'),
-            'langitude' => $request->input('data.location.langitude'), // Corrected
-            'city' => $request->input('data.location.city'),
-            'street' => $request->input('data.location.street')
-        ];
-    
+        // Update location
         if ($request->has('data.location_id')) {
             $order->location_id = $request->input('data.location_id');
-        } 
-            $location = Location::firstOrCreate($locationAttributes);
-            $order->location_id = $location->id;
+        } else {
+            $location = Location::find($order->location_id);
     
+            if ($location) {
+                if ($request->has('data.location.longitude')) {
+                    $location->longitude = $request->input('data.location.longitude');
+                }
+                if ($request->has('data.location.langitude')) {
+                    $location->langitude = $request->input('data.location.langitude');
+                }
+                if ($request->has('data.location.city')) {
+                    $location->city = $request->input('data.location.city');
+                }
+                if ($request->has('data.location.street')) {
+                    $location->street = $request->input('data.location.street');
+                }
+                
+                $location->save();
+            } else {
+                return response()->json([
+                    'message' => "Location not found"
+                ], 404);
+            }
+        }
+    
+        // Update product quantities
+        if ($request->has('data.products')) {
+            foreach ($request->input('data.products') as $product_quantity) {
+                $product = Product::firstWhere('id', $product_quantity['product_id']);
+                if ($product === null) {
+                    return response()->json(['message' => "Product not found"], 404);
+                }
+    
+                $breakEntry = BreakTable::where('order_id', $request->input('data.id'))
+                                        ->where('product_id', $product_quantity['product_id'])
+                                        ->first();
+    
+                if ($breakEntry) {
+                    $originalQuantity = $breakEntry->quantity;
+                    $quantityChange = $product_quantity['quantity'] - $originalQuantity;
+    
+                    if ($quantityChange > 0 && $quantityChange > $product->quantity) {
+                        return response()->json(['message' => "You're ordering more quantity than exists"], 400);
+                    }
+                    if ($quantityChange > 0) {
+                        $product->quantity -= $quantityChange;
+                    } else {
+                        $product->quantity += abs($quantityChange);
+                    }
+                    $product->save();
+    
+                    $discountedAmount = $product->price * ($product->discount / 100);
+                    $discountedPrice = $product->price - $discountedAmount;
+                    $totalProductPrice = $product_quantity['quantity'] * $discountedPrice;
+                    $totalPrice += $totalProductPrice;
+                    $totalDiscount += $product_quantity['quantity'] * $discountedAmount;
+    
+                    $breakEntry->quantity = $product_quantity['quantity'];
+                    $breakEntry->save();
+                }
+            }
+        }
+    
+        $order->total_price = $totalPrice;
+
+
         $order->save();
-    
         return response()->json([
             'message' => 'Order updated successfully',
-            'data' => $order
+            'data' => $order,
+            'totalPrice' => $totalPrice,
+            'totalDiscount' => $totalDiscount,
         ], 200);
     }
     

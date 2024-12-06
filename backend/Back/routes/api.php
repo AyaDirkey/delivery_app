@@ -10,14 +10,15 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\LocationController;
 
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
-
 //Auth 
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/verify-code', [AuthController::class, 'verifyCode']);
-Route::post('/resend_code', [AuthController::class , 'resendVerificationCode']);
+
+
+
+
+
 
 
 

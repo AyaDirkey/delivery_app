@@ -18,7 +18,7 @@ class ProductController extends Controller
         $products = Product::paginate(10);
 
             return response()->json([
-                'message' => 'products sent',
+                'message' => __('products sent'),
                 'data' => $products
             ], 200);
     }
@@ -33,7 +33,7 @@ class ProductController extends Controller
             $category = Category::find($product->category_id);
 
             return response()->json([
-                'message' => 'product details sent',
+                'message' => __('product details sent'),
                 'data' => [
                     'product_name' => $product->name,
                     'shop_name' => $shop->name,
@@ -45,9 +45,6 @@ class ProductController extends Controller
                 ]
             ], 200);
 
-            return response()->json([
-                'message' => 'product not found'
-            ], 400);
      }
 
 
@@ -57,7 +54,7 @@ class ProductController extends Controller
     {
         if ($request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
-                'message' => "you're not authorized"
+                'message' => __("you're not authorized"),
             ], 403);
         }
 
@@ -73,7 +70,7 @@ class ProductController extends Controller
         ]);
         if ($validator->fails()) {
             return response()->json([
-                'message' => 'Validation failed',
+                'message' => __("Validation failed"),
                 'errors' => $validator->errors()
             ], 400);
         }
@@ -82,12 +79,12 @@ class ProductController extends Controller
         $category = Category::where('name', $request->input('category_name'))->first();
         if (is_null($shop)) {
             return response()->json([
-                'message' => 'shop not found'
+                'message' => __("shop not found"),
             ], 404);
         }
         if (is_null($category)) {
             return response()->json([
-                'message' => 'category not found'
+                'message' => __("category not found"),
             ], 404);
         }
 
@@ -107,7 +104,7 @@ class ProductController extends Controller
 
         $product->save();
         return response()->json([
-            'message' => 'product added successfully',
+            'message' => __('product added'),
             'data' => [
                 'product' => $product,
                 'shop_name' => $shop->name,
@@ -116,7 +113,7 @@ class ProductController extends Controller
         ], 200);
     } catch (Exception $e) {
         return response()->json([
-            'message' => 'an error occurred while creating product',
+           'message' => __('an error occurred while creating product'),
             'data' => $e->getMessage()
         ], 500);
     }
@@ -128,7 +125,7 @@ public function update(Request $request)
 {
     if ($request->user()->tokenCan(Abilities::USER)) {
         return response()->json([
-            'message' => "you're not authorized"
+            'message' => __("you're not authorized"),
         ], 403);
     }
 
@@ -144,7 +141,7 @@ public function update(Request $request)
     ]);
     if ($validator->fails()) {
         return response()->json([
-            'message' => 'Validation failed',
+           'message' => __("Validation failed"),
             'errors' => $validator->errors()
         ], 400);
     }
@@ -180,12 +177,12 @@ public function update(Request $request)
 
         $product->save();
         return response()->json([
-            'message' => 'product updated',
+            'message' => __('product updated'),
             'data' => $product
         ], 200);
     } catch (Exception $e) {
         return response()->json([
-            'message' => 'an error occurred while updating product',
+            'message' => __('an error occurred while updating product'),
             'data' => $e->getMessage()
         ], 500);
     }
@@ -198,7 +195,7 @@ public function update(Request $request)
     {
         if ($request->user()->tokenCan(Abilities::USER)) {
             return response()->json([
-                'message' => "you're not authorized"
+                'message' => __("you're not authorized"),
             ], 403);
         }
 
@@ -212,7 +209,7 @@ public function update(Request $request)
         $product->delete();
 
         return response()->json([
-            'message' => 'product deleted'
+            'message' => __('product deleted'),
         ]);
     }
 

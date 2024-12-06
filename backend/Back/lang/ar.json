@@ -1,4 +1,66 @@
 {
+    "shops": "المتاجر",
+    "categories": "الأقسام",
+    "products": "المنتجات",
+    "orders": "الطلبات",
+
+
+    "name": "الاسم",
+    "image": "الصورة",   
+
+    "shops sent": "تم إرسال المتاجر",
+    "categories sent": "تم إرسال الأقسام",
+    "products sent": "تم إرسال معلومات المنتجات",
+
+
+    "shop not found": "لم نجد المتجر",
+    "category not found": "لم نجد القسم",
+    "product not found": "لم نجد المنتج",
+
+
+    "An error occurred while creating shop": "حدث خطأ أثناء إنشاء المتجر",
+    "an error occured while creating category": "حدث خطأ أثناء إنشاء القسم",
+    "an error occured while creating product": "حدث خطأ أثناء إنشاء المنتج",
+    "an error occured while updating product": "حدث خطأ أثناء تحديث المنتج",
+
+
+    "shop added" : "تم إضافة المتجر",
+    "category added": "تم إضافة القسم ",
+    "product added": "تم إضافة المنتج ",
+    "order added": "تم إضافة الطلب ",
+
+
+    "shop details sent": "تم إرسال تفاصيل المتجر",
+    "category details sent": "تم إرسال تفاصيل القسم",
+    "product details sent": "تم إرسال تفاصيل المنتج",
+    "order details sent": "تم إرسال تفاصيل الطلب",
+
+
+    "product deleted": "تم حذف المنتج",
+    "product updated": "تم تعديل المنتج",
+    "order canceled": "تم إلغاء الطلب",
+
+
+
+    "you're not authorized": "غير مسموح لك القيام بهذا الإجراء",
+    "Validation failed" : "فشل التحقق",
+
+
+    "you're ordering more quantity than exists": "أنت تطلب كمية أكبر من الموجودة",
+    "order status updated successfully": "تم تحديث حالة الطلب بنجاح",
+    "status value is not one of these values [Pending,Canceled,delivering,deliverd]": "قيمة الحالة ليست واحدة من هذه القيم [معلق، ملغى، جاري التسليم، تم التسليم]",
+
+
+    
+  
+
+ "language changed successfully": "تم تغيير اللغة بنجاح",
+
+
+
+
+
+
     "profile": "الملف الشخصي",
         "first name": "الاسم",
         "last name": "الكنية",
@@ -7,7 +69,6 @@
         "email": "الإيميل",
         "password": "كلمة المرور",
     
-    "orders": "الطلبات",
         "total price": "سعر المنتجات",
         "delivery cost": "سعر التوصيل",
         "total delivery cost": "سعر الطلب كامل",
@@ -17,15 +78,10 @@
             "delivered": "تم التوصيل",
             "delivering": "في الطريق",
 
-    "products": "المنتجات",
-        "name": "الاسم",
         "price": "السعر",
-        "image": "الصورة",
         "quantity": "الكمية",
         "discount": "الخصم",
     
-    "shops": "المتاجر",
-    "categories": "الأقسام",
     
     "location": "الموقع",
         "longitude": "خط الطول",
@@ -43,41 +99,27 @@
     "account created successfully": "تم إنشاء الحساب بنجاح",
     "logout successfully": "تم تسجيل الخروج بنجاح",
     "invalid credintials": "البيانات غير متطابقة",
-    "you're not authorized": "غير مسموح لك القيام بهذا الإجراء",
     "there's already an account with this number": "يوجد بالفعل حساب بهذا الرقم",
     
-    "order added successfully": "تم إضافة الطلب بنجاح",
-    "category added successfully": "تم إضافة القسم بنجاح",
-    "product added successfully": "تم إضافة المنتج بنجاح",
     "location added successfully": "تم إضافة الموقع بنجاح",
     
     "profile updated successfully": "تم التعديل على الملف الشخصي بنجاح",
     "password changed successfully": "تم تعديل كلمة المرور بنجاح",
     "product updated successfully": "تم تعديل المنتج بنجاح",
     "order updated successfully": "تم تعديل الطلب بنجاح",
-    "order status updated successfully": "",
 
     "order delivered": "تم توصيل الطلب",
-    "order canceled": "تم إلغاء الطلب",
     "confirm order": "تأكيد الطلب",
     "add to favourites": "إضافة إلى المفضلة",
     "remove from favourites": "إزالة من المفضلة",
     "product already in favourites": "المنتج موجود بالفعل في المفضلة",
     "product is not in favourites": "المنتج غير موجود بالمفضلة",
-    "categories sent": "تم إرسال الأقسام",
-    "category details sent": "تم إرسال تفاصيل القسم",
-    "category not found": "لم نجد القسم",
-    "something happened while uploading image": "حدث خطأ أثناء رفع الصورة",
-    "an error occured while creating category": "حدث خطأ أثناء إنشاء القسم",
-    "you're ordering more quantity than exists": "أنت تطلب كمية أكبر من الموجودة",
-    "order not found": "لم نجد الطلب",
-    "product not found": "لم نجد المنتج",
-    "product deleted": "تم حذف المنتج",
-    "product updated": "تم تعديل المنتج",
-    "shop not found": "لم نجد المتجر",
-    "product details sent": "تم إرسال تفاصيل المنتج",
-    "products sent": "تم إرسال معلومات المنتجات",
-    "shops sent": "تم إرسال معلومات المتاجر",
-    "An error occurred while creating shop": "حدث خطأ أثناء إنشاء المتجر",
-    "language changed successfully": "تم تغيير اللغة بنجاح"
+    "something happened while uploading image": "حدث خطأ أثناء رفع الصورة"
+
+   
+
+
+
+
+    
 }
