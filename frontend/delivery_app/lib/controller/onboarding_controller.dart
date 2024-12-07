@@ -21,7 +21,7 @@ class OnBoardingControllerImp extends OnBoardingController {
     currentPage++;
 
     if (currentPage > onBoardingList.length - 1) {
-      appServices.sharedPreference.setBool("onboarding", true);
+      appServices.sharedPreference.setString("step", "1");
       Get.offAllNamed(AppRoute.location);
     } else {
       pageController.animateToPage(currentPage.value,

@@ -11,7 +11,10 @@ class AppMiddleware extends GetMiddleware{
 
   @override
   RouteSettings? redirect(String? route) {
-    if (appServices.sharedPreference.getBool("onboarding")!) {
+    if (appServices.sharedPreference.getString("step") == "2") {
+      return const RouteSettings(name: AppRoute.homePage);
+    }
+    if (appServices.sharedPreference.getString("step") == "1") {
       return const RouteSettings(name: AppRoute.login);
     }
     return null;

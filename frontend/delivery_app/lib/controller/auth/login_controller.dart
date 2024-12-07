@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/constant/routes.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/functions/valid_input.dart';
 import 'package:frontend/core/services/services.dart';
@@ -49,11 +48,12 @@ class LoginControllerImp extends LoginController {
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        appServices.sharedPreference.setInt("id", response['data']['user_id']);
+        appServices.sharedPreference.setInt("userId", response['data']['user_id']);
         appServices.sharedPreference.setString("firstName", response['data']['first_name']);
         appServices.sharedPreference.setString("lastName", response['data']['last_name']);
         appServices.sharedPreference.setString("email", response['data']['email']);
         appServices.sharedPreference.setString("number", response['data']['number']);
+        appServices.sharedPreference.setString("step", "2");
         Get.offNamed(AppRoute.homePage);
       }
       else{
@@ -106,10 +106,12 @@ class LoginControllerImp extends LoginController {
 
   @override
   void onInit() {
+    
     FirebaseMessaging.instance.getToken().then(
       (value){
-      print("token is -----------$value");
       String? token = value;
+      print("token is -----------$token");
+      
     });
     phone = TextEditingController();
     password = TextEditingController();

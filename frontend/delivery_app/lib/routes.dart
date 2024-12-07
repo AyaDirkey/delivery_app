@@ -8,7 +8,7 @@ import 'package:frontend/view/screen/auth/forgetpassword/forgetpassword.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/resetpassword.dart';
 import 'package:frontend/view/screen/auth/signup.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/success_resetpassword.dart';
-import 'package:frontend/view/screen/auth/home_page.dart';
+import 'package:frontend/view/screen/home_page.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/verifycode_resetpassword.dart';
 import 'package:frontend/view/screen/onboarding.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
