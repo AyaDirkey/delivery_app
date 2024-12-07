@@ -3,12 +3,12 @@ import 'package:frontend/core/middleware/appmiddleware.dart';
 import 'package:frontend/view/screen/auth/login.dart';
 import 'package:frontend/view/screen/auth/success_signup.dart';
 import 'package:frontend/view/screen/auth/verifycode_signup.dart';
+import 'package:frontend/view/screen/homscreen.dart';
 import 'package:frontend/view/screen/location.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/forgetpassword.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/resetpassword.dart';
 import 'package:frontend/view/screen/auth/signup.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/success_resetpassword.dart';
-import 'package:frontend/view/screen/home_page.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/verifycode_resetpassword.dart';
 import 'package:frontend/view/screen/onboarding.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
@@ -30,7 +30,7 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: AppRoute.successResetpassword, page: () => const SuccessResetPassword()),
 
   //home page
-  GetPage(name: AppRoute.homePage, page: () => const HomePage()),
+  GetPage(name: AppRoute.homePage, page: () => const Homscreen()),
   
 ];
 

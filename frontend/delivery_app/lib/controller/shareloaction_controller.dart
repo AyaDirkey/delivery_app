@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
-import 'package:frontend/data/model/marker_data_model.dart';
+//import 'package:frontend/data/model/marker_data_model.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
@@ -20,7 +20,7 @@ class ShareloactionControllerImp extends ShareloactionController {
   
   AppServices myServices = Get.find();
   
-  var markersDataList = <MarkerDataModel>[].obs;
+  //var markersDataList = <MarkerDataModel>[].obs;
   var markerList = <Marker>[].obs;
   List<dynamic> searchResultsList = [].obs;
 

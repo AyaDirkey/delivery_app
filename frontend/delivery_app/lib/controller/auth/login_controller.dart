@@ -1,4 +1,3 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/color.dart';
@@ -107,12 +106,12 @@ class LoginControllerImp extends LoginController {
   @override
   void onInit() {
     
-    FirebaseMessaging.instance.getToken().then(
+    /*FirebaseMessaging.instance.getToken().then(
       (value){
       String? token = value;
       print("token is -----------$token");
       
-    });
+    });*/
     phone = TextEditingController();
     password = TextEditingController();
     super.onInit();
