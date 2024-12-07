@@ -14,8 +14,8 @@ class SuccessResetPassword extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: CustomeSuccesspage(
-        textone: "Your password has been successfully modified".tr,
-        texttwo: "You are ready to go".tr,
+        textone: "forgotpass7".tr,
+        texttwo: "successpage1".tr,
         onPressed: (){
           controller.goToLogin();
         },),

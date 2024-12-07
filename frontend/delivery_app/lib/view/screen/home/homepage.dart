@@ -11,14 +11,13 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(HomePageControllerImp());
     return  Scaffold(
-      
-      backgroundColor: AppColor.background,
       body: Container(
+        color: AppColor.background,
+        padding: const EdgeInsets.symmetric(horizontal: 15),
         child: ListView(
           children: [
             Container(
               margin: const EdgeInsets.only(top: 20),
-              padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Row(
                 children: [
                   Expanded(

@@ -45,6 +45,24 @@ class AppTranslation extends Translations {
       "signup9" : "Enter your first name",
       "signup10" : "Last name",
       "signup11" : "Enter your last name",
+      "signup12" : "Your account has successfully been created",
+
+      //forgot password
+      "forgotpass1" : "Recover Your Account",
+      "forgotpass2" :"Please Enter Your Email Address To Recive A verification code",
+      "forgotpass3" : "Send Verification Code",
+      "forgotpass4" : "Reset Password",
+      "forgotpass5" : "Please Enter Your New Password",
+      "forgotpass6" : "Confirm",
+      "forgotpass7" : "Your password has been successfully modified",
+      "successpage1" : "You are ready to go!",
+      "successpage2" : "Continue",
+
+      //otp veri,fication 
+      "otp1" : "OTP Verification",
+      "otp2" : "Enter the OTP sent to your email",
+      "otp3" : "Didn't recieve code?",
+      "otp4" : "RESEND",
 
       //homepage
       "hp1" : "Search for a Product or Shope...",
@@ -58,6 +76,11 @@ class AppTranslation extends Translations {
       "hp9" : "",
       "hp10" : "",
 
+      //bottom app bar
+      "ba1" : "Home",
+      "ba2" : "Fav",
+      "ba3" : "Order",
+      "ba4" : "Account",
 
     },
     "ar" : {
@@ -87,7 +110,7 @@ class AppTranslation extends Translations {
       "login8" : "نسيت كلمة السر؟",
       "login9" : "مستخدم جديد؟",
       "login10" : "إنشاء حساب",
-      "login11" : "بالبريد إلكتروني",
+      "login11" : "البريد إلكتروني",
       "login12" : "ُدخل عنوان بريدك الإلكتروني",
 
       //انشاء حساب
@@ -102,9 +125,28 @@ class AppTranslation extends Translations {
       "signup9": "أدخل اسمك الأول",
       "signup10": "اسم العائلة",
       "signup11": "أدخل اسم عائلتك",
+      "signup12" : "تم إنشاء حسابك بنجاح",
+
+      //forgot password
+      "forgotpass1" : "استرجاع حسابك",
+      "forgotpass2" : "يرجى إدخال عنوان بريدك الإلكتروني لاستلام رمز التحقق",
+      "forgotpass3" : "إرسال رمز التحقق",
+      "forgotpass4" : "إعادة تعيين كلمة المرور",
+      "forgotpass5" : "يرجى إدخال كلمة المرور الجديدة",
+      "forgotpass6" : "تأكيد",
+      "forgotpass7" : "تم تعديل كلمة مرورك بنجاح",
+      "successpage1" : "أنت مستعد للبدء!",
+      "successpage2" : "متابعة",
+
+      //otp verification
+      "otp1" : "رمز التحقق",
+      "otp2" : "أدخل رمز التحقق المرسل إلى بريدك الالكتروني",
+      "otp3" : "لم تستلم الرمز؟",
+      "otp4" : "إعادة الإرسال",
+
 
       //homepage
-      "hp1" : "",
+      "hp1" : "ابحث عن منتج او متجر...",
       "hp2" : "",
       "hp3" : "",
       "hp4" : "",
@@ -114,6 +156,12 @@ class AppTranslation extends Translations {
       "hp8" : "",
       "hp9" : "",
       "hp10" : "",
+
+      //bottom app bar
+      "ba1" : "رئيسية",
+      "ba2" : "مفضلة",
+      "ba3" : "طلبات",
+      "ba4" : "حسابك",
     }
   };
 

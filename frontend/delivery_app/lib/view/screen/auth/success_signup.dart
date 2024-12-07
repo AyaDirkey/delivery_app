@@ -14,8 +14,8 @@ class SuccessSignup extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: CustomeSuccesspage(
-        textone: "Your account has successfully been created".tr,
-        texttwo: "You are ready to go!".tr,
+        textone: "".tr,
+        texttwo: "successpage1".tr,
         onPressed: (){
           controller.goToHomePage();
         },),

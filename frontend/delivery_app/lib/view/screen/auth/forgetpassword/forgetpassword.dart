@@ -27,11 +27,11 @@ class ForgetPassword extends StatelessWidget {
                 key: controller.formsate,
                 child: ListView(children: [
                   const SizedBox(height: 20),
-                    CustomTextTitleAuth(text: "Recover Your Account".tr),
+                    CustomTextTitleAuth(text: "forgotpass1".tr),
                   const SizedBox(height: 10),
                     CustomTextBodyAuth(
                       text:
-                          "Please Enter Your Email Address To Recive A verification code".tr),
+                          "forgotpass2".tr),
                   const SizedBox(height: 15),
                   CustomTextFormAuth(
                     valid: (val){
@@ -44,7 +44,7 @@ class ForgetPassword extends StatelessWidget {
                     labeltext: "login11".tr,
                     // mycontroller: ,
                   ),
-                  CustomButtomAuth(text: "Send Verification Code".tr, onPressed: () {
+                  CustomButtomAuth(text: "forgotpass3".tr, onPressed: () {
                     controller.checkphone() ; 
                   }),
                   const SizedBox(height: 40),

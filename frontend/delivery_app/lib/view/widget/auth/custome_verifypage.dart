@@ -17,11 +17,11 @@ class CustomeVerifypage extends StatelessWidget{
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
         child: ListView(children: [
           const SizedBox(height: 20),
-            CustomTextTitleAuth(text: "OTP Verification".tr),
+            CustomTextTitleAuth(text: "otp1".tr),
           const SizedBox(height: 10),
             CustomTextBodyAuth(
               text:
-                  "Enter the OTP sent to your phone number".tr),
+                  "otp2".tr),
           const SizedBox(height: 15),
             OtpTextField(
                 fieldWidth: 50.0,
@@ -45,8 +45,8 @@ class CustomeVerifypage extends StatelessWidget{
               ), 
           const SizedBox(height: 50),
           CustomTextSignUpOrSignIn(
-            textone: "Didn't recieve code?", 
-            texttwo: "RESEND", 
+            textone: "otp3".tr, 
+            texttwo: "otp4".tr, 
             onTap: (){},
           ),
           /*CustomButtomAuth(text: "ReSend".tr, onPressed: () {

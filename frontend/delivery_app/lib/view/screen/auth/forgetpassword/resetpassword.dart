@@ -27,9 +27,9 @@ class ResetPassword extends StatelessWidget {
                 key: controller.formsate,
                 child: ListView(children: [
                   const SizedBox(height: 20),
-                  CustomTextTitleAuth(text: "Reset Password".tr),
+                  CustomTextTitleAuth(text: "forgotpass4".tr),
                   const SizedBox(height: 10),
-                  CustomTextBodyAuth(text: "Please Enter Your New Password".tr),
+                  CustomTextBodyAuth(text: "forgotpass5".tr),
                   const SizedBox(height: 15),
                   //password
                   GetBuilder<ResetPasswordControllerImp>(
@@ -51,7 +51,7 @@ class ResetPassword extends StatelessWidget {
                       )
                   ),
                   CustomButtomAuth(
-                      text: "Confirm".tr,
+                      text: "forgotpass6".tr,
                       onPressed: () {
                         controller.resetpassword();
                       }),
