@@ -1,7 +1,15 @@
 class AppLink {
-  static const String server = "http://192.168.1.13:8000/api";
+  static const String host = "http://192.168.1.13:8000";
+  static const String server = "$host/api";
+  
+  static const String images = "$host/storage";
 
   static const String login = "$server/login";
 
   static const String signup = "$server/register";
+
+  //Home
+  static const String categories = "$server/categories";
+  static const String imageCategories = "$images/categories";
+
 }

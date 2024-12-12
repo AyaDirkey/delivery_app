@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
 
 ThemeData themeEnglish = ThemeData(
-  fontFamily: "Ariel",
+  fontFamily: "Ariel", 
   textTheme: const TextTheme(
     headlineLarge: TextStyle(
             color: AppColor.white,
@@ -11,6 +11,16 @@ ThemeData themeEnglish = ThemeData(
     bodyMedium: TextStyle(
               color: AppColor.gray,
               fontSize: 18),
+    bodySmall: TextStyle(
+              color: AppColor.gray,
+              fontSize: 12),
+    labelMedium: TextStyle(
+              color: AppColor.lightGray,
+              fontSize: 16),
+    titleMedium: TextStyle(
+            color: AppColor.gray,
+            fontWeight: FontWeight.bold, 
+            fontSize: 25),
   )
 );
 

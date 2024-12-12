@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/home_controller.dart';
+import 'package:frontend/controller/homepage_controller.dart';
+import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/widget/home/homepage/custom_appbar.dart';
+import 'package:frontend/view/widget/home/homepage/list_categories_home.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage ({super.key});
@@ -11,45 +13,28 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(HomePageControllerImp());
     return  Scaffold(
-      body: Container(
-        color: AppColor.background,
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: ListView(
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.search,
-                          color: AppColor.primaryColor,),
-                          hintText: "hp1".tr,
-                          hintStyle: const TextStyle(
-                            color: AppColor.lightGray,
-                          ),
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide.none,
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        filled: true,
-                        fillColor: AppColor.darkGray,
-                      ),
-                    )
+      backgroundColor: AppColor.background,
+      body: GetBuilder<HomePageControllerImp>(
+        builder: (controller) =>
+        HandlingDataView(
+          statusRequest: controller.statusRequest, 
+          widget: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: ListView(
+              children: [
+                CustomHomePageAppbBar(
+                  searchHintText: "hp1".tr,
+                  onPressedSearch: (){},
+                  onPressedNotification: (){},
                   ),
-                  IconButton(
-                    onPressed: (){}, 
-                    icon: const Icon(
-                      Icons.notifications_active_outlined, 
-                      color: AppColor.primaryColor,
-                      size: 30,
-                    ))
-                ],
-              ),),
-              Container()
-          ],
+                  const ListCategoriesHome(),
+                  Text("Order from 123 places",
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+              ],
+          ),
         ),
+        )
       ),
     );
   }

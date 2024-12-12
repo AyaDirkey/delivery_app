@@ -34,4 +34,31 @@ class Crud {
       return const Left(StatusRequest.serverException);
     }
   } 
+
+  Future<Either<StatusRequest, Map>> getData(String linkurl) async {
+    try{
+      if(await checkInternet()){
+        var response = await http.get(
+          headers: {
+          'Accept': 'application/json',
+          },
+          Uri.parse(linkurl),
+        );
+        print("+++++++++++++++++${response.statusCode}");
+        if(response.statusCode == 200 || response.statusCode == 201) {
+          
+          Map responsebody = jsonDecode(response.body);
+          return Right(responsebody);
+        }
+        else {
+          return const Left(StatusRequest.serverfailure);
+        }
+      }
+      else {
+        return const Left(StatusRequest.offlinefaliure);
+      }
+    }catch(_){
+      return const Left(StatusRequest.serverException);
+    }
+  } 
 }

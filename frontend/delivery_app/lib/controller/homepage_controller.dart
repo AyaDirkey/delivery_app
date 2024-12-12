@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/functions/handlingdata_controller.dart';
+import 'package:frontend/core/services/services.dart';
+import 'package:frontend/data/datasource/static/remote/home/categories.dart';
+import 'package:get/get.dart';
+
+abstract class HomePageController extends GetxController {
+  initialData();
+  getCategories();
+}
+
+class HomePageControllerImp extends HomePageController {
+  CategoriesData categoriesData = CategoriesData(Get.find()); 
+
+  AppServices appServices = Get.find();
+
+  StatusRequest statusRequest= StatusRequest.none;
+
+  TextEditingController? searchController;
+
+  List categoriesList = [];
+  
+
+  @override
+  initialData(){
+  }
+
+    @override
+  getCategories() async{
+    statusRequest = StatusRequest.loading;
+    update();
+    var response = await categoriesData.getData();
+    print("=============================== Controller categories $response ");
+    statusRequest = handlingData(response);
+      if(statusRequest == StatusRequest.success){
+        categoriesList.addAll(response["data"]["data"]);
+        print(categoriesList);
+      }
+      else {
+        statusRequest = StatusRequest.failure;
+      }
+      update();
+  }
+
+  @override
+  void onInit() {
+    getCategories();
+    searchController = TextEditingController();
+    initialData();
+    super.onInit();
+  }
+  
+
+
+}

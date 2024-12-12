@@ -65,7 +65,7 @@ class AppTranslation extends Translations {
       "otp4" : "RESEND",
 
       //homepage
-      "hp1" : "Search for a Product or Shope...",
+      "hp1" : "Search for a Product or Shop...",
       "hp2" : "",
       "hp3" : "",
       "hp4" : "",
