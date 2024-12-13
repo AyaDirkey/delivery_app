@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/homepage_controller.dart';
+import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:get/get.dart';
 

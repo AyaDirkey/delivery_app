@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/homepage_controller.dart';
+import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/screen/home/homepage/shops_homepage_widget.dart';
 import 'package:frontend/view/widget/home/homepage/custom_appbar.dart';
 import 'package:frontend/view/widget/home/homepage/list_categories_home.dart';
 import 'package:get/get.dart';
@@ -28,9 +29,7 @@ class HomePage extends StatelessWidget {
                   onPressedNotification: (){},
                   ),
                   const ListCategoriesHome(),
-                  Text("Order from 123 places",
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  const ShopsHomePageWidget(),
               ],
           ),
         ),
@@ -39,3 +38,4 @@ class HomePage extends StatelessWidget {
     );
   }
 }
+

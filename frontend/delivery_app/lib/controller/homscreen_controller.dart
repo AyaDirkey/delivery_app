@@ -10,7 +10,6 @@ class HomeScreenControllerImp extends HomeScreenController {
 
   @override
   changePage(int curr) {
-
     currentPage = curr;
     update();
   }

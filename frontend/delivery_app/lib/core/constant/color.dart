@@ -10,4 +10,6 @@ class AppColor {
   static const Color darkGray = Color(0xFF272727);
   static const Color black = Color(0xFF000000);
   static const Color background = Color(0xFF101010);
+  static const Color blackTransparent = Color(0x56000000);
+
 }

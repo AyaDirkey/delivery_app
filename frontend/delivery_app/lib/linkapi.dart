@@ -10,6 +10,8 @@ class AppLink {
 
   //Home
   static const String categories = "$server/categories";
+  static const String shops = "$server/shops";
   static const String imageCategories = "$images/categories";
+  static const String imageShops = "$images/shops";
 
 }

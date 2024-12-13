@@ -3,21 +3,25 @@ import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/categories.dart';
+import 'package:frontend/data/datasource/static/remote/home/shops.dart';
 import 'package:get/get.dart';
 
 abstract class HomePageController extends GetxController {
   initialData();
   getCategories();
+
 }
 
 class HomePageControllerImp extends HomePageController {
   CategoriesData categoriesData = CategoriesData(Get.find()); 
+  ShopsData shopsData = ShopsData(Get.find()); 
 
   AppServices appServices = Get.find();
 
   StatusRequest statusRequest= StatusRequest.none;
 
   TextEditingController? searchController;
+
 
   List categoriesList = [];
   
@@ -26,12 +30,13 @@ class HomePageControllerImp extends HomePageController {
   initialData(){
   }
 
-    @override
+
+  @override
   getCategories() async{
     statusRequest = StatusRequest.loading;
     update();
     var response = await categoriesData.getData();
-    print("=============================== Controller categories $response ");
+    //print("=============================== Controller categories $response ");
     statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
         categoriesList.addAll(response["data"]["data"]);

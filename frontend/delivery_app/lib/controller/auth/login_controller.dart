@@ -73,7 +73,7 @@ class LoginControllerImp extends LoginController {
                   AppColor.primaryColor,
               ]) 
             ),
-            margin: EdgeInsets.only(bottom: 20),
+            margin: const EdgeInsets.only(bottom: 20),
             child: MaterialButton(
               child: const Text(
                 "Confirm", 
