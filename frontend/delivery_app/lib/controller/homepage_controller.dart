@@ -38,7 +38,6 @@ class HomePageControllerImp extends HomePageController {
         print(categoriesList);
       }
       else {
-        statusRequest = StatusRequest.failure;
       }
       update();
   }
