@@ -14,7 +14,7 @@ class CategoriesList extends StatelessWidget{
     return GetBuilder<HomePageControllerImp>(
       builder: (controller) =>
       Container(
-        margin: const EdgeInsets.symmetric(vertical: 20),
+        margin: const EdgeInsets.only(top: 20),
         height: 100,
         child: ListView.separated(
           separatorBuilder: (context, index) => const SizedBox(width: 20,),

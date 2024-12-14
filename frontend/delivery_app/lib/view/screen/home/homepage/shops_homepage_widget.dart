@@ -23,8 +23,8 @@ class ShopsHomePageWidget extends StatelessWidget {
             CustomeTitle(title: "Order from ${controller.shopsList.length} places",),
             ...List.generate(controller.shopsList.length, (index) {
                 return ShopTile(
-                  title: "${AppLink.imageShops}/${controller.shopsList[index]["image"]}", 
-                  image: "${controller.shopsList[index]["name"]}",
+                  image: "${AppLink.imageShops}/${controller.shopsList[index]["image"]}", 
+                  title: "${controller.shopsList[index]["name"]}",
                   onTap: (){
                     controller.goToShopProductsPage(index);
                   },

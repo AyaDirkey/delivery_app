@@ -17,6 +17,10 @@ ThemeData themeEnglish = ThemeData(
     labelMedium: TextStyle(
               color: AppColor.lightGray,
               fontSize: 16),
+    titleLarge: TextStyle(
+            color: AppColor.white,
+            fontWeight: FontWeight.bold, 
+            fontSize: 25),
     titleMedium: TextStyle(
             color: AppColor.gray,
             fontWeight: FontWeight.bold, 

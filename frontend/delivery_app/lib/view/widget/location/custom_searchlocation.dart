@@ -16,6 +16,9 @@ class CustomSearchlocation extends StatelessWidget{
                 controller: controller.searchController,
                 decoration: InputDecoration(
                   hintText: "map1".tr,
+                  hintStyle: const TextStyle(
+                    fontSize: 15
+                  ),
                   fillColor: Colors.white,
                   filled: true,
                   border: OutlineInputBorder(

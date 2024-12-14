@@ -6,9 +6,12 @@ class CustomeTitle extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return Text(title,
-            style: Theme.of(context).textTheme.titleMedium,
-          );
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 20),
+      child: Text(title,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+    );
   }
 
 }

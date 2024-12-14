@@ -10,7 +10,7 @@ class ShopTile extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(top: 20),
+      margin: const EdgeInsets.only(bottom: 20),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: Stack(
@@ -29,14 +29,14 @@ class ShopTile extends StatelessWidget{
                     topRight: Radius.circular(20)
                   ),
                   child: Image.network(
-                    title,
+                    image,
                     fit: BoxFit.cover,
                     height: 200,
                   ),
                   ),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
-                    child: Text(image,
+                    child: Text(title,
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                   )

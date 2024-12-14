@@ -8,6 +8,6 @@ abstract class SuccessSignupController extends GetxController{
 class SuccessSignupControllerImp extends SuccessSignupController{
   @override
   goToHomePage() {
-    Get.offAllNamed(AppRoute.homePage);
+    Get.offAllNamed(AppRoute.login);
   }
 }

@@ -14,7 +14,7 @@ class SuccessSignup extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: CustomeSuccesspage(
-        textone: "".tr,
+        textone: "signup12".tr, 
         texttwo: "successpage1".tr,
         onPressed: (){
           controller.goToHomePage();

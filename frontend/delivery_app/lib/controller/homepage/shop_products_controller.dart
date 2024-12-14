@@ -1,3 +1,4 @@
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:get/get.dart';
 
 abstract class ShopProductsController extends GetxController{
@@ -7,9 +8,10 @@ abstract class ShopProductsController extends GetxController{
 }
 
 class ShopProductsControllerImp extends ShopProductsController {
+  StatusRequest statusRequest = StatusRequest.none;
 
   Map? shopDetails;
-  List products = [];
+  List productsList = [];
 
   @override
   getProducts() async{
