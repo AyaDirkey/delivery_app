@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/screen/home/homepage/category_products_homepage_widget.dart';
 import 'package:frontend/view/screen/home/homepage/shops_homepage_widget.dart';
 import 'package:frontend/view/widget/home/homepage/custom_appbar.dart';
-import 'package:frontend/view/widget/home/homepage/list_categories_home.dart';
+import 'package:frontend/view/widget/home/homepage/categories_list.dart';
 import 'package:get/get.dart';
 
 class HomePage extends StatelessWidget {
@@ -28,8 +29,9 @@ class HomePage extends StatelessWidget {
                   onPressedSearch: (){},
                   onPressedNotification: (){},
                   ),
-                  const ListCategoriesHome(),
-                  const ShopsHomePageWidget(),
+                  const CategoriesList(),
+                  controller.selectedCategory == -1 ? const ShopsHomePageWidget()
+                  : const CategoryProductsHomepageWidget()
               ],
           ),
         ),

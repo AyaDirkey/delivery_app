@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 abstract class HomePageController extends GetxController {
   initialData();
   getCategories();
+  setSelectedCategory(int index);
 
 }
 
@@ -24,12 +25,20 @@ class HomePageControllerImp extends HomePageController {
 
 
   List categoriesList = [];
-  
+  int? selectedCategory;
 
   @override
   initialData(){
+    getCategories();
+    selectedCategory = -1;
+    searchController = TextEditingController();
   }
 
+   @override
+  setSelectedCategory(int index) {
+    selectedCategory = index;
+    update();
+  }
 
   @override
   getCategories() async{
@@ -49,11 +58,12 @@ class HomePageControllerImp extends HomePageController {
 
   @override
   void onInit() {
-    getCategories();
-    searchController = TextEditingController();
+    
     initialData();
     super.onInit();
   }
+  
+ 
   
 
 

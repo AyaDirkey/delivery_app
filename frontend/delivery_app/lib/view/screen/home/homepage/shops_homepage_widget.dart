@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/linkapi.dart';
+import 'package:frontend/view/widget/home/custome_title.dart';
 import 'package:frontend/view/widget/home/homepage/shop_tile.dart';
 import 'package:get/get.dart';
 
@@ -19,9 +20,7 @@ class ShopsHomePageWidget extends StatelessWidget {
          widget: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Order from ${controller.shopsList.length} places",
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            CustomeTitle(title: "Order from ${controller.shopsList.length} places",),
             ...List.generate(controller.shopsList.length, (index) {
                 return ShopTile(
                   title: "${AppLink.imageShops}/${controller.shopsList[index]["image"]}", 

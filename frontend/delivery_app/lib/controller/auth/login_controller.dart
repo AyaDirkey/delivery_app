@@ -56,6 +56,7 @@ class LoginControllerImp extends LoginController {
         Get.offNamed(AppRoute.homePage);
       }
       else{
+        //want to put it in a widget alone and edit it
         Get.defaultDialog(
           backgroundColor: const Color.fromARGB(255, 20, 20, 20),
           titleStyle: const TextStyle(color: AppColor.primaryColor, fontWeight: FontWeight.bold),
