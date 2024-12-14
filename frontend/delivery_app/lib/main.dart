@@ -1,4 +1,3 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/binding.dart';
 import 'package:frontend/core/localization/changelocal.dart';
@@ -8,11 +7,11 @@ import 'routes.dart';
 import 'package:get/get.dart';
 
 
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // Handle background message
+// Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+//   // Handle background message
   
-  print('Handling a background message: ${message.messageId}');
-}
+//   print('Handling a background message: ${message.messageId}');
+// }
 
 
 
