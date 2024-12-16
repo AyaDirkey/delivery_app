@@ -12,15 +12,17 @@ class CutomeProductPrice extends StatelessWidget {
     return discount != 0
       ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-            "$price SYP",
+            "${price.round()} SYP",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontSize: 16,
                 decoration: TextDecoration.lineThrough,
                 decorationColor: AppColor.gray,
                 decorationThickness: 2),
           ),
           Text(
-            "${price * discount} SYP",
+            "${(price * discount).round()} SYP",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: AppColor.primaryColor,
                 ),
@@ -29,8 +31,11 @@ class CutomeProductPrice extends StatelessWidget {
       : Container(
           margin: const EdgeInsets.only(top: 10),
           child: Text(
-            "$price SYP",
-            style: Theme.of(context).textTheme.bodyMedium,
+            "${price.round()} SYP",
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
           ),
         );
   }

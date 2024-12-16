@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/homepage/shop_products_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/core/constant/imageasset.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:frontend/view/widget/home/custom_floating_action_button.dart';
 import 'package:frontend/view/widget/home/custome_title.dart';
-import 'package:frontend/view/widget/home/homepage/product_tile.dart';
+import 'package:frontend/view/widget/home/homepage/products/products_list.dart';
 import 'package:get/get.dart';
 
 class ShopProductsPage extends StatelessWidget {
@@ -46,27 +45,9 @@ class ShopProductsPage extends StatelessWidget {
                   ),
                   const CustomeTitle(title: "For You"),
                   
-                  GridView.count(
-                    physics: const NeverScrollableScrollPhysics(),
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    mainAxisSpacing: 20,
-                    crossAxisSpacing: 10,
-                    childAspectRatio: 0.55,
-                    children: List.generate(
-                      5,
-                      (index) {
-                        return ProductTile(
-                          name: 'Hello',
-                          price: 20000,
-                          discount: 0.2,
-                          image: AppImageAsset.onboarding1,
-                          onTap: (){},
-                        );
-                      },
-                    ))
-                    ],
-                  )
+                  ProductsList(productsList: controller.productsList),
+                ],
+              )
             ),
           )
       ),

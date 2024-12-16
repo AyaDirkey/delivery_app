@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/view/widget/home/homepage/shop_tile.dart';
+import 'package:frontend/view/widget/home/homepage/shops/shop_tile.dart';
 
 class ShopsList extends StatelessWidget{
   final List shops;

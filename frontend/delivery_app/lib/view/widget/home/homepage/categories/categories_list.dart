@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/homepage/category_products_controller.dart';
 import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/linkapi.dart';
-import 'package:frontend/view/widget/home/homepage/category_tile.dart';
+import 'package:frontend/view/widget/home/homepage/categories/category_tile.dart';
 import 'package:get/get.dart';
 
 class CategoriesList extends StatelessWidget{

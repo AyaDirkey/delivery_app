@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/home/homepage/custom_discount_container.dart';
-import 'package:frontend/view/widget/home/homepage/cutome_product_price.dart';
+import 'package:frontend/view/widget/home/homepage/products/custom_discount_container.dart';
+import 'package:frontend/view/widget/home/homepage/products/custome_producttile_fav.dart';
+import 'package:frontend/view/widget/home/homepage/products/custome_producttile_image.dart';
+import 'package:frontend/view/widget/home/homepage/products/custome_producttile_title.dart';
+import 'package:frontend/view/widget/home/homepage/products/cutome_product_price.dart';
 
 class ProductTile extends StatelessWidget {
   final String name;
@@ -29,39 +32,29 @@ class ProductTile extends StatelessWidget {
             child: Column(
               children: [
                 Expanded(
-                  flex: 2,
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: ClipRRect(
-                      borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(20),
-                          topRight: Radius.circular(20)),
-                      child: Image.asset(
-                        image,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
+                  child: CustomeProductTileImage(image: image),
                 ),
                 Expanded(
-                    flex: 1,
                     child: Container(
-                      width: double.infinity,
-                      margin: const EdgeInsets.only(top: 10),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(top: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomeProductTileTitle(name: name),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            name,
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
                           CutomeProductPrice(
                             price: price,
                             discount: discount,
-                          )
+                          ),
+                          const CustomeProductTileFav(),
                         ],
-                      ),
-                    ))
+                      )
+                    ],
+                  ),
+                ))
               ],
             ),
           ),
@@ -74,12 +67,12 @@ class ProductTile extends StatelessWidget {
                     discountText: "%${(discount * 100).toInt()} \n OFF")),
           ),
           Positioned.fill(
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: onTap,
-                ),
-            ))
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onTap,
+            ),
+           ))
         ],
       ),
     );

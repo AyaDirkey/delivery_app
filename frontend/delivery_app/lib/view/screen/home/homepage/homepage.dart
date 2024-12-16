@@ -5,7 +5,7 @@ import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/screen/home/homepage/category_products_homepage_widget.dart';
 import 'package:frontend/view/screen/home/homepage/shops_homepage_widget.dart';
 import 'package:frontend/view/widget/home/homepage/custom_appbar.dart';
-import 'package:frontend/view/widget/home/homepage/categories_list.dart';
+import 'package:frontend/view/widget/home/homepage/categories/categories_list.dart';
 import 'package:get/get.dart';
 
 class HomePage extends StatelessWidget {

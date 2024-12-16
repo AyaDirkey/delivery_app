@@ -42,7 +42,7 @@ class ShopsControllerImp extends ShopsController {
   
   @override
   goToShopProductsPage(int index) {
-    Get.toNamed(AppRoute.shopProductsPage ,arguments: {"shopsList": shopsList[index]});
+    Get.toNamed(AppRoute.shopProductsPage ,arguments: {"shopDetails": shopsList[index]});
   }
 
 }

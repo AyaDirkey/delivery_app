@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:frontend/view/widget/home/custome_title.dart';
-import 'package:frontend/view/widget/home/homepage/shop_tile.dart';
+import 'package:frontend/view/widget/home/homepage/shops/shop_tile.dart';
 import 'package:get/get.dart';
 
 import '../../../../controller/homepage/shops_controller.dart';
