@@ -17,4 +17,10 @@ class AppLink {
   static const String products = "$server/products";
   static const String imageProduct = "$images/products";
 
+  static const String favorite = "$server/user/favourites";
+  static const String addFavorite = "$favorite/add";
+  static const String removeFavorite = "$favorite/remove";
+
+
+
 }

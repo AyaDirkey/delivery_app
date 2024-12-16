@@ -52,6 +52,7 @@ class LoginControllerImp extends LoginController {
         appServices.sharedPreference.setString("lastName", response['data']['last_name']);
         appServices.sharedPreference.setString("email", response['data']['email']);
         appServices.sharedPreference.setString("number", response['data']['number']);
+        await appServices.saveToken(response['data']['token']);
         appServices.sharedPreference.setString("step", "2");
         Get.offNamed(AppRoute.homePage);
       }

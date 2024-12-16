@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/data/model/shop_model.dart';
+import 'package:frontend/linkapi.dart';
 
 class ShopTile extends StatelessWidget{
-  final String title;
-  final String image;
+  final ShopModel shopModel;
   final void Function() onTap;
-  const ShopTile({super.key, required this.title, required this.image, required this.onTap});
+  const ShopTile({super.key, required this.onTap, required this.shopModel});
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +30,14 @@ class ShopTile extends StatelessWidget{
                     topRight: Radius.circular(20)
                   ),
                   child: Image.network(
-                    image,
+                    "${AppLink.imageShops}/${shopModel.image}",
                     fit: BoxFit.cover,
                     height: 200,
                   ),
                   ),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
-                    child: Text(title,
+                    child: Text("${shopModel.name}",
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                   )

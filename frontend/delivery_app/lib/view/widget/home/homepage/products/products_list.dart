@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:frontend/linkapi.dart';
+import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/view/widget/home/homepage/products/product_tile.dart';
 
 class ProductsList extends StatelessWidget {
@@ -19,11 +19,7 @@ class ProductsList extends StatelessWidget {
           productsList.length,
           (index) {
             return ProductTile(
-              name: productsList[index]["name"],
-              price: productsList[index]["price"].toDouble(),
-              discount: productsList[index]["discount"].toDouble(),
-              image: "${AppLink.imageProduct}/${productsList[index]["image"]}",
-              onTap: () {},
+              productModel: ProductModel.fromJson(productsList[index]),
             );
           },
         ));

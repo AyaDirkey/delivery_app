@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/homepage/category_products_controller.dart';
 import 'package:frontend/controller/homepage/homepage_controller.dart';
-import 'package:frontend/linkapi.dart';
+import 'package:frontend/data/model/categories_model.dart';
 import 'package:frontend/view/widget/home/homepage/categories/category_tile.dart';
 import 'package:get/get.dart';
 
@@ -10,7 +9,6 @@ class CategoriesList extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    CategoryProductsControllerImp categoryController = Get.put(CategoryProductsControllerImp());
     return GetBuilder<HomePageControllerImp>(
       builder: (controller) =>
       Container(
@@ -22,25 +20,9 @@ class CategoriesList extends StatelessWidget{
           itemCount: controller.categoriesList.length,
           itemBuilder: (context, index) {
             return CategoryTile(
-              name: "${controller.categoriesList[index]["name"]}", 
-              image: "${AppLink.imageCategories}/${controller.categoriesList[index]["image"]}", 
-              onTap: (){
-                if(index != controller.selectedCategory){
-                  controller.setSelectedCategory(index);
-                  categoryController.setCategoryDetails(
-                    "${controller.categoriesList[index]["name"]}", 
-                    index
-                  );
-                }
-                else {
-                  controller.setSelectedCategory(-1);
-                  categoryController.setCategoryDetails(
-                    "", 
-                    -1
-                  );
-                }
-              }, 
-              isSelected: index == controller.selectedCategory,);
+              index: index,
+              categoriesModel: CategoriesModel.fromJson(controller.categoriesList[index]),
+            );
           }
         ),
       ),

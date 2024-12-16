@@ -7,13 +7,17 @@ import 'package:http/http.dart' as http;
 
 class Crud {
 
-  Future<Either<StatusRequest, Map>> postData(String linkurl, Map data) async {
+  Future<Either<StatusRequest, Map>> postData(String linkurl, Map data, {String? token}) async {
     try{
       if(await checkInternet()){
-        var response = await http.post(
-          headers: {
+        Map<String, String> headers = {
           'Accept': 'application/json',
-          },
+        };
+        if (token != null && token.isNotEmpty) {
+          headers['Authorization'] = 'Bearer $token';
+        }
+        var response = await http.post(
+          headers: headers,
           Uri.parse(linkurl),
           body: data
         );
@@ -35,13 +39,17 @@ class Crud {
     }
   } 
 
-  Future<Either<StatusRequest, Map>> getData(String linkurl) async {
+  Future<Either<StatusRequest, Map>> getData(String linkurl, {String? token}) async {
     try{
       if(await checkInternet()){
-        var response = await http.get(
-          headers: {
+        Map<String, String> headers = {
           'Accept': 'application/json',
-          },
+        };
+        if (token != null && token.isNotEmpty) {
+          headers['Authorization'] = 'Bearer $token';
+        }
+        var response = await http.get(
+          headers: headers,
           Uri.parse(linkurl),
         );
         print("+++++++++++++++++${response.statusCode}");

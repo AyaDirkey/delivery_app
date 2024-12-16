@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
-import 'package:frontend/linkapi.dart';
+import 'package:frontend/data/model/shop_model.dart';
 import 'package:frontend/view/widget/home/custome_title.dart';
 import 'package:frontend/view/widget/home/homepage/shops/shop_tile.dart';
 import 'package:get/get.dart';
@@ -23,11 +23,10 @@ class ShopsHomePageWidget extends StatelessWidget {
             CustomeTitle(title: "Order from ${controller.shopsList.length} places",),
             ...List.generate(controller.shopsList.length, (index) {
                 return ShopTile(
-                  image: "${AppLink.imageShops}/${controller.shopsList[index]["image"]}", 
-                  title: "${controller.shopsList[index]["name"]}",
+                  shopModel: ShopModel.fromJson(controller.shopsList[index]),
                   onTap: (){
                     controller.goToShopProductsPage(index);
-                  },
+                  }, 
                 );
               }
             ),
