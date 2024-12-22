@@ -3,8 +3,8 @@ import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:get/get.dart';
 
-class CustomeQuantityContainer extends StatelessWidget{
-  const CustomeQuantityContainer({super.key});
+class CustomeQuantityHorizontalContainer extends StatelessWidget{
+  const CustomeQuantityHorizontalContainer({super.key});
   
   @override
   Widget build(BuildContext context) {
@@ -26,9 +26,30 @@ class CustomeQuantityContainer extends StatelessWidget{
                   onPressed: (){
                     controller.removeQuantity();
                   }),
-                Text("${controller.quantity}",
-                  style: Theme.of(context).textTheme.bodyMedium
+                  Container(
+                    width: 30,
+                    height: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: TextFormField(
+                      controller: controller.quantityTextController,
+                      //initialValue: "${controller.quantity}",
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      decoration: const InputDecoration(
+                          border: InputBorder.none, 
+                        ),
+                      onFieldSubmitted: (value) {
+                        int? newValue = int.tryParse(value);
+                        if (newValue != null) {
+                          controller.setQuantity(newValue);
+                        }
+                      }
+                    )
                   ),
+                // Text("${controller.quantity}",
+                //   style: Theme.of(context).textTheme.bodyMedium
+                //   ),
                 CustomQuantityIcon(
                   icon: Icons.add, 
                   onPressed: () {

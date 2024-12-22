@@ -6,6 +6,7 @@ class ProductModel {
   double? discount;
   int? quantity;
   int? demandedQuantity;
+  double? totalPrice;
 
   ProductModel(
     {this.id,
@@ -23,6 +24,8 @@ class ProductModel {
     price = json['price'].toDouble();
     discount = json['discount'].toDouble();
     quantity = json['quantity'];
+    demandedQuantity = json['demandedQuantity'];
+    totalPrice = json['totalPrice'];
   }
 
   Map toJson(){
@@ -34,6 +37,7 @@ class ProductModel {
     data['discount'] = discount;
     data['quantity'] = quantity;
     data['demandedQuantity'] = demandedQuantity;
+    data['totalPrice'] = totalPrice;
     return data;
   }
 

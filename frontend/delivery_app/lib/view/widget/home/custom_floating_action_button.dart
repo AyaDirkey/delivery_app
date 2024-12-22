@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/constant/routes.dart';
+import 'package:get/get.dart';
 
 class CustomFloatingActionButton extends StatelessWidget{
   const CustomFloatingActionButton({super.key});
@@ -13,7 +15,9 @@ class CustomFloatingActionButton extends StatelessWidget{
             borderRadius: BorderRadius.circular(30),
           ),
           backgroundColor: AppColor.primaryColor,
-          onPressed: (){},
+          onPressed: (){
+            Get.toNamed(AppRoute.cartPage);
+          },
           child: const Icon(
             Icons.shopping_basket_outlined, 
             color: AppColor.white,

@@ -5,7 +5,7 @@ import 'package:frontend/data/model/onboardingmodel.dart';
 import 'package:frontend/view/screen/home/accountpage.dart';
 import 'package:frontend/view/screen/home/favoritepage.dart';
 import 'package:frontend/view/screen/home/homepage/homepage.dart';
-import 'package:frontend/view/screen/home/ordersPage.dart';
+import 'package:frontend/view/screen/home/orderspage.dart';
 import 'package:get/get.dart';
 
 List<OnBoardingModel> onBoardingList = [

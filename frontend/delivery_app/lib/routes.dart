@@ -3,6 +3,7 @@ import 'package:frontend/core/middleware/appmiddleware.dart';
 import 'package:frontend/view/screen/auth/login.dart';
 import 'package:frontend/view/screen/auth/success_signup.dart';
 import 'package:frontend/view/screen/auth/verifycode_signup.dart';
+import 'package:frontend/view/screen/cartPage.dart';
 import 'package:frontend/view/screen/home/homepage/shop_details_page.dart';
 import 'package:frontend/view/screen/home/homscreen.dart';
 import 'package:frontend/view/screen/location.dart';
@@ -29,6 +30,8 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: AppRoute.verfiyCodeResetPassord, page: () => const VerfiyCodeResetPassword()),
   GetPage(name: AppRoute.resetPassword, page: () => const ResetPassword()),
   GetPage(name: AppRoute.successResetpassword, page: () => const SuccessResetPassword()),
+
+  GetPage(name: AppRoute.cartPage, page: () => const Cartpage()),
 
   //home page
   GetPage(name: AppRoute.homePage, page: () => const Homscreen()),

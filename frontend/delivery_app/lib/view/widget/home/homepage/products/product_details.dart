@@ -4,7 +4,7 @@ import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:frontend/view/widget/auth/custom_button.dart';
 import 'package:frontend/view/widget/home/homepage/products/custom_discount_container.dart';
-import 'package:frontend/view/widget/home/homepage/products/custome_quantity_container.dart';
+import 'package:frontend/view/widget/home/homepage/products/custome_quantity_hori_container.dart';
 import 'package:frontend/view/widget/home/homepage/products/cutome_product_price.dart';
 import 'package:get/get.dart';
 
@@ -60,7 +60,7 @@ class ProductDetails extends StatelessWidget{
                         child: Container(
                           height: 50,
                           margin:const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
-                          child: const CustomeQuantityContainer(),
+                          child: const CustomeQuantityHorizontalContainer(),
                         ),
                       ),
                       Expanded(
@@ -71,9 +71,13 @@ class ProductDetails extends StatelessWidget{
                           child: CustomButton(
                             onPressed: (){
                               controller.clickAddButton();
+                               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                                content: Text("Your product has been added to the cart successfully!"),
+                              ));
+                              Navigator.pop(context);
                             },
                             text: 
-                            "Add ${controller.fullprice!.toInt()} SYP", 
+                            "Add ${controller.totalprice!.toInt()} SYP", 
                             isDisabled: controller.quantity == 0,
                           ),
                         ),

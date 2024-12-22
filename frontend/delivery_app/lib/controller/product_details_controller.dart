@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
 
 abstract class ProductDetailsController extends GetxController {
   initialData(ProductModel model);
+  setQuantity(int value);
   addQuantity();
   removeQuantity();
   addToCart();
@@ -16,10 +18,12 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   
   AppServices appServices = Get.find();
 
+  late TextEditingController quantityTextController;
+
   ProductModel? productDetails;
   int? quantity;
   double? price;
-  double? fullprice;
+  double? totalprice;
 
   @override
   initialData(ProductModel model) {
@@ -27,26 +31,28 @@ class ProductDetailsControllerImp extends ProductDetailsController {
     quantity = 0;
     if(productDetails!.discount != 0){
       price = productDetails!.price! * productDetails!.discount!;
-      fullprice = 0;
+      totalprice = 0;
     }
     else {
       price = productDetails!.price!;
-      fullprice = 0;
+      totalprice = 0;
     }
-    
+    quantityTextController.text = quantity.toString();
     update();
   }
 
  @override
   void onInit() {
+    quantityTextController = TextEditingController();
     super.onInit();
   }
   
   @override
   addQuantity() {
-     if(quantity! <= productDetails!.quantity!){
+     if(quantity! < productDetails!.quantity!){
       quantity = quantity! + 1;
-      fullprice = price! * quantity!;
+      totalprice = price! * quantity!;
+      quantityTextController.text = quantity.toString();
     }
     update();
   }
@@ -55,20 +61,53 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   removeQuantity() {
     if(quantity != 0){
       quantity = quantity! - 1;
-      fullprice = price! * quantity!;
+      totalprice = price! * quantity!;
+      quantityTextController.text = quantity.toString();
+
     }
+    update();
+  }
+
+  @override
+  setQuantity(int value) {
+    if(value <= 0){
+      quantity = 0;
+
+    }
+    else if(value >= productDetails!.quantity!){
+      quantity = productDetails!.quantity!;
+      
+    }
+    else {
+      quantity = value;
+    }
+    totalprice = price! * quantity!;
+    quantityTextController.text = quantity.toString();
     update();
   }
 
   @override
   Future<void> addToCart() async {
    String? cart = appServices.sharedPreference.getString("cart");
+   if(cart == null){
+    await appServices.sharedPreference.setString('cart', jsonEncode({"data" : []}));
+   }
    Map cartJson = jsonDecode(cart!);
    if(cartJson['data'].length != 0 ){
     for (var product in cartJson['data']) {
       // Here edit instead of name, id
       if (product['name'] == productDetails!.name) {
-        product['demandedQuantity'] = product['demandedQuantity'] + quantity;
+        if(product['demandedQuantity'] + quantity > product['quantity']){
+          product['demandedQuantity'] = product['quantity'];
+           
+        } 
+        else {
+          product['demandedQuantity'] = product['demandedQuantity'] + quantity;
+        }
+        product['totalPrice'] = product['demandedQuantity'] * product["price"];
+        if(product['discount'] != 0){
+          product['totalPrice'] = product['totalPrice'] * product['discount'];
+        }
         await appServices.sharedPreference.setString("cart", jsonEncode(cartJson));
         return;
       }
@@ -81,6 +120,10 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   @override
   clickAddButton() {
     productDetails!.demandedQuantity = quantity;
+    productDetails!.totalPrice = totalprice;
     addToCart();
+   
   }
+  
+  
 }
