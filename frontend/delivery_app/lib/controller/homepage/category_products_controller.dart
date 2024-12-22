@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 
 abstract class CategoryProductsController extends GetxController{
   initialData();
-  getCategoryProducts();
+  getCategoryProducts(); 
   setCategoryDetails(String name, int id);
 }
 
@@ -54,5 +54,5 @@ class CategoryProductsControllerImp extends CategoryProductsController{
     }
     update();
   }
-  
+
 }

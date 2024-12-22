@@ -10,7 +10,7 @@ class CustomDiscountContainer extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(50),
           border: Border.all(color: AppColor.white, width: 1),
           gradient: const LinearGradient(
               begin: Alignment.topLeft,

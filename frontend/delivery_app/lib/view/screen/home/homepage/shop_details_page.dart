@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/homepage/shop_products_controller.dart';
+import 'package:frontend/controller/homepage/shop_details_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/linkapi.dart';
@@ -8,12 +8,12 @@ import 'package:frontend/view/widget/home/custome_title.dart';
 import 'package:frontend/view/widget/home/homepage/products/products_list.dart';
 import 'package:get/get.dart';
 
-class ShopProductsPage extends StatelessWidget {
-  const ShopProductsPage({super.key});
+class ShopDetailsPage extends StatelessWidget {
+  const ShopDetailsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    ShopProductsControllerImp controller = Get.put(ShopProductsControllerImp());
+    ShopDetailsControllerImp controller = Get.put(ShopDetailsControllerImp());
     return Scaffold(
       floatingActionButton: const CustomFloatingActionButton(),
       backgroundColor: AppColor.background,
@@ -21,10 +21,10 @@ class ShopProductsPage extends StatelessWidget {
         backgroundColor: const Color(0xFFCC5E36),
         foregroundColor: AppColor.white,
         centerTitle: true,
-        title: Text("${controller.shopDetails!["name"]}"),
+        title: Text("${controller.shopDetails!.name}"),
         titleTextStyle: Theme.of(context).textTheme.titleLarge
       ),
-      body: GetBuilder<ShopProductsControllerImp>(
+      body: GetBuilder<ShopDetailsControllerImp>(
         builder: (controller) =>
           HandlingDataView(
             statusRequest: controller.statusRequest,
@@ -36,7 +36,7 @@ class ShopProductsPage extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(vertical: 20),
                     width: double.infinity,
                     child: Image.network(
-                      "${AppLink.imageShops}/${controller.shopDetails!["image"]}"
+                      "${AppLink.imageShops}/${controller.shopDetails!.image}"
                     ),
                   ),
                   Text(

@@ -4,8 +4,9 @@ import 'package:frontend/core/constant/color.dart';
 class CutomeProductPrice extends StatelessWidget {
   final double price;
   final double discount;
+  final double fontSize;
   const CutomeProductPrice(
-      {super.key, required this.price, required this.discount});
+      {super.key, required this.price, required this.discount, required this.fontSize});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,7 @@ class CutomeProductPrice extends StatelessWidget {
           Text(
             "${price.round()} SYP",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 16,
+                fontSize: fontSize,
                 decoration: TextDecoration.lineThrough,
                 decorationColor: AppColor.gray,
                 decorationThickness: 2),
@@ -22,7 +23,7 @@ class CutomeProductPrice extends StatelessWidget {
           Text(
             "${(price * discount).round()} SYP",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontSize: 16,
+                  fontSize: fontSize,
                   fontWeight: FontWeight.bold,
                   color: AppColor.primaryColor,
                 ),
@@ -34,7 +35,7 @@ class CutomeProductPrice extends StatelessWidget {
             "${price.round()} SYP",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.bold,
-              fontSize: 16,
+              fontSize: fontSize,
             ),
           ),
         );

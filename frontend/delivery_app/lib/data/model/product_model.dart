@@ -5,6 +5,7 @@ class ProductModel {
   double? price;
   double? discount;
   int? quantity;
+  int? demandedQuantity;
 
   ProductModel(
     {this.id,
@@ -32,6 +33,7 @@ class ProductModel {
     data['price'] = price;
     data['discount'] = discount;
     data['quantity'] = quantity;
+    data['demandedQuantity'] = demandedQuantity;
     return data;
   }
 

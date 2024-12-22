@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/linkapi.dart';
@@ -7,6 +8,9 @@ import 'package:frontend/view/widget/home/homepage/products/custome_producttile_
 import 'package:frontend/view/widget/home/homepage/products/custome_producttile_image.dart';
 import 'package:frontend/view/widget/home/homepage/products/custome_producttile_title.dart';
 import 'package:frontend/view/widget/home/homepage/products/cutome_product_price.dart';
+import 'package:frontend/view/widget/home/homepage/products/product_details.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 class ProductTile extends StatelessWidget {
   final ProductModel productModel;
@@ -44,6 +48,7 @@ class ProductTile extends StatelessWidget {
                       children: [
                         CustomeProductTileTitle(name: "${productModel.name}"),
                         CutomeProductPrice(
+                          fontSize: 16,
                           price: productModel.price!,
                           discount: productModel.discount!,
                         )
@@ -65,7 +70,22 @@ class ProductTile extends StatelessWidget {
             child: Material(
               color: Colors.transparent,
               child: InkWell(
-                onTap: (){},
+                onTap: (){
+                  ProductDetailsControllerImp Controller = Get.put(ProductDetailsControllerImp());
+                  Controller.initialData(productModel);
+                  //Get.toNamed(AppRoute.productDetailsPage, arguments: {"productDetails": productModel});
+                  showModalBottomSheet(
+                    isScrollControlled: true,
+                    backgroundColor: AppColor.background,
+                    shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                    ),
+                    context: context, 
+                    builder: (context) {
+                      return const ProductDetails();
+                    }
+                  );
+                },
               ),
           )),
           const Positioned(

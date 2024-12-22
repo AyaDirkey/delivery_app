@@ -25,7 +25,7 @@ class ShopsHomePageWidget extends StatelessWidget {
                 return ShopTile(
                   shopModel: ShopModel.fromJson(controller.shopsList[index]),
                   onTap: (){
-                    controller.goToShopProductsPage(index);
+                    controller.goToShopDetailsPage(index);
                   }, 
                 );
               }

@@ -1,5 +1,7 @@
 //import 'package:firebase_core/firebase_core.dart';
 //import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'dart:convert';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,6 +42,7 @@ class AppServices extends GetxService {
     ); */
     
     sharedPreference = await SharedPreferences.getInstance();
+    await sharedPreference.setString('cart', jsonEncode({"data" : []}));
     return this;
   }
 }

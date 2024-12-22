@@ -1,21 +1,21 @@
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/data/datasource/static/remote/home/products.dart';
+import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
 
-abstract class ShopProductsController extends GetxController{
+abstract class ShopDetailsController extends GetxController{
   getProducts();
   initialData();
-  
 }
 
-class ShopProductsControllerImp extends ShopProductsController {
+class ShopDetailsControllerImp extends ShopDetailsController {
   StatusRequest statusRequest = StatusRequest.none;
 
   //temporary
   ProductsData productsData = ProductsData(Get.find());
 
-  Map? shopDetails;
+  ShopModel? shopDetails;
   List productsList = [];
 
   @override
