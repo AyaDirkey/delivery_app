@@ -9,8 +9,8 @@ class AppTranslation extends Translations {
       "onboaridng2" : "Order from the best local shops with easy, on-demand delivery.",
       "onboaridng3" : "Get your order on time",
       "onboaridng4" : "Experience hassle-free delivery with precision timing. Track your orders in real-time and trust us to get your items to your doorstep exactly when you need them!",
-      "onboaridng5" : "Where exactly are you?",
-      "onboaridng6" : "By knowing your current location, we can accurately estimate delivery times and ensure that your orders arrive when you need them.",
+      "onboaridng5" : "ٌRight to Your Place!",
+      "onboaridng6" : "We can accurately estimate delivery times and ensure that your orders arrive when you need them.",
       "onboarding7" : "Continue",
       "onboarding8" : "Share Location",
 
@@ -90,8 +90,8 @@ class AppTranslation extends Translations {
       "onboaridng2" : "اطلب من أفضل المتاجر المحلية مع خدمة التوصيل السهلة حسب الطلب.",
       "onboaridng3" : "احصل على طلبك في الوقت المحدد",
       "onboaridng4" : "استمتع بتسليم سلس مع توقيت دقيق. تتبع طلباتك في الوقت الفعلي وثق بنا لتوصيل منتجاتك إلى باب منزلك بالضبط عندما تحتاجها!",
-      "onboaridng5" : "أين أنت بالتحديد؟",
-      "onboaridng6" : "من خلال معرفة موقعك الحالي، يمكننا تقدير أوقات التسليم بدقة والتأكد من وصول طلباتك عندما تحتاجها.",
+      "onboaridng5" : "مباشرة إليك!",
+      "onboaridng6" : "يمكننا تقدير أوقات التسليم بدقة والتأكد من وصول طلباتك عندما تحتاجها.",
       "onboarding7" : "تابع",
       "onboarding8" : "مشاركة الموقع",
 

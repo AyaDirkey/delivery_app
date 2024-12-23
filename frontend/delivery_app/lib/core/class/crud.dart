@@ -22,6 +22,7 @@ class Crud {
           body: data
         );
         print("+++++++++++++++++${response.statusCode}");
+        print("+++++++++++++++++${jsonDecode(response.body)}");
         if(response.statusCode == 200 || response.statusCode == 201) {
           
           Map responsebody = jsonDecode(response.body);

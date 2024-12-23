@@ -5,10 +5,11 @@ class CustomConfirmButton extends StatelessWidget{
   final String label;
   final Color buttonColor;
   final void Function() onPressed;
-  const CustomConfirmButton(this.onPressed, {
+  const CustomConfirmButton({
     super.key, 
     required this.label, 
-    required this.buttonColor
+    required this.buttonColor,
+    required this.onPressed, 
   });
 
   @override

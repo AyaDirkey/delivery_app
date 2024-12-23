@@ -22,7 +22,7 @@ class OnBoardingControllerImp extends OnBoardingController {
 
     if (currentPage > onBoardingList.length - 1) {
       appServices.sharedPreference.setString("step", "1");
-      Get.offAllNamed(AppRoute.location);
+      Get.offAllNamed(AppRoute.login);
     } else {
       pageController.animateToPage(currentPage.value,
           duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
