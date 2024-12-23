@@ -34,7 +34,7 @@ class ProductController extends APIController
                             ->where('break_tables.user_id', '=', $user_id);
                     })
                     ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
-                    ->get();
+                    ->paginate(10);
         //$products = Product::paginate(10);
         return $this->ok(
             __('products sent'),
@@ -54,13 +54,9 @@ class ProductController extends APIController
         return $this->ok(
             __('product details sent'),
             [
-                'product_name' => $product->name,
+                'product' => $product,
                 'shop_name' => $shop->name,
                 'category_name' => $category->name,
-                'price' => $product->price,
-                'quantity' => $product->quantity,
-                'discount' => $product->discount,
-                'image_url' => $product->image
             ]
         );
     }
@@ -93,7 +89,8 @@ class ProductController extends APIController
                     404
                 );
             }
-
+            $attributes['shop_id']=$shop->id;
+            $attributes['category_id']=$category->id;
             $product = Product::create($attributes);
             
             $file = $request->file('image');

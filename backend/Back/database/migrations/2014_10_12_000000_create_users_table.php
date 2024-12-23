@@ -14,8 +14,6 @@ return new class extends Migration
             $table->id();
             $table->string('first_name');
             $table->string('last_name');    
-            $table->string('arabic_first_name');    
-            $table->string('arabic_last_name');    
             $table->string('profile_picture')->nullable();     
             $table->string('number')->unique();
             $table->string('email')->unique(); 
