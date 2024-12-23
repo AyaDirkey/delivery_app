@@ -14,6 +14,7 @@ class Image extends Model
         'product_id',
         'shop_id',
         'category_id',
+        'user_id'
     ];
     protected $hidden = [
 
@@ -26,5 +27,8 @@ class Image extends Model
     }
     public function shop() {
         return $this->belongsTo(Shop::class, 'product_id');
+    }
+    public function user() {
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

@@ -31,7 +31,7 @@ class EmailLoginUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email','exists:user,email'],
+            'email' => ['required', 'string', 'email','exists:users,email'],
             'password' => ['required', 'string', 'min:8']
         ];
     }

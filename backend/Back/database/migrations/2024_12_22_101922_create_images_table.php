@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Shop;
+use App\Models\User;
 
 return new class extends Migration
 {
@@ -20,6 +21,7 @@ return new class extends Migration
             $table->foreignIdFor(Product::class,'product_id')->nullable();
             $table->foreignIdFor(Shop::class,'shop_id')->nullable();
             $table->foreignIdFor(Category::class,'category_id')->nullable();
+            $table->foreignIdFor(User::class,'user_id')->nullable();
         });
     }
 

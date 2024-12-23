@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Http\Requests\ShopStoreRequest;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -43,13 +44,12 @@ class ShopController extends APIController
                             ->where('break_tables.user_id', '=', $user_id);
                     })
                     ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
-                    ->get();
+                    ->paginate(10);
             return $this->ok(
                 __('shop details sent'),
                 [
-                    'shop_name' => $shop->name,
+                    'shop' => $shop,
                     'products' => $products,
-                    'image_url' => $shop->image
                 ]
             );
         }
@@ -60,48 +60,15 @@ class ShopController extends APIController
     }
 
 
-    public function store(Request $request)
+    public function store(ShopStoreRequest $request)
     {
-    
-        try {
-            $validator = Validator::make($request->all(), [
-                'name' => 'required|unique:shops,name',
-                'image' => 'required|image|mimes:jpg,png,jpeg,gif,svg|max:2048',
-            ]);
-            if ($validator->fails()) {
-                return response()->json([
-                    'message' => __("Validation failed"),
-                    'errors' => $validator->errors()
-                ], 400);
-            }
-    
-            $shop = new Shop();
-            $shop->name = $request->input('name');
-    
-            $file = $request->file('image');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
-            $file->storeAs('public/shops', $filename);
-            $shop->image = $filename;
-    
-            $shop->save();
-    
-            return $this->ok(
-                __('shop added'),
-                [
-                    'name' => $shop->name,
-                    'image' => $shop->image, 
-                ]
-            );
-    
-        } catch (Exception $e) {
-            return response()->json([
-                'message' => __('an error occurred while creating shop'),
-                'data' => $e->getMessage()
-            ], 500);
-        }
+        
+        $attributes = $request->validate($request->rules());
+        $shop = Shop::create($attributes);
+        return $this->ok(
+            __("category added"),
+            $shop
+        );
     }
     
-
-
 }

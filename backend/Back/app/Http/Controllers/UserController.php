@@ -7,6 +7,7 @@ use App\Models\Location;
 use App\Models\Product;
 use App\Models\BreakTable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Session;
 
 class UserController extends APIController

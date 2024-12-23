@@ -11,7 +11,7 @@ class ProductStoreRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,13 +24,12 @@ class ProductStoreRequest extends FormRequest
         return [
             'name' => ['required', 'string'],
             'arabic_name' => ['required', 'string'],
-            'image' => ['required', 'image', 'mimes:jpg,png,jpeg,gif,svg', 'max:2048'],
             'description' => ['required', 'string'],
             'arabic_description' => ['required', 'string'],
             'price' => ['required', 'numeric'],
             'quantity' => ['required', 'numeric'],
-            'category_name' => ['required', 'string'],
-            'shop_name' => ['required', 'string'],
+            'category_name' => ['required', 'string','exists:categories,name'],
+            'shop_name' => ['required', 'string','exists:shops,name'],
             'discount' => ['required', 'numeric', 'between:0,100'],
         ];
     }

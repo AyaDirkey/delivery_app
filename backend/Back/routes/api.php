@@ -54,7 +54,7 @@ Route::prefix('categories')->controller(CategoryController::class)->group(functi
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
-    Route::middleware(['auth:sanctum','token.abilities:ADMIN'])->post('/', 'store'); 
+    Route::middleware('auth:sanctum')->post('/', 'store'); 
     Route::middleware(['auth:sanctum','token.abilities:ADMIN'])->put('/update', 'update'); 
     Route::middleware(['auth:sanctum','token.abilities:ADMIN'])->delete('/destroy', 'destroy'); 
     // Route::get('/filter_search' , 'filter_search'); 

@@ -38,4 +38,8 @@ class User extends Authenticatable implements MustVerifyEmail
     public function location() {
         return $this->belongsTo(Location::class, 'location_id');
     }
+
+    public function images() {
+        return $this->hasMany(Image::class,'user_id');
+    }
 }
