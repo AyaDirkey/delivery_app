@@ -34,12 +34,7 @@ class AuthController extends APIController
                     $abilities,
                     now()->addMonth()
                 )->plainTextToken,
-                'user_id' => $user->id,
-                'first_name' => $user->first_name,
-                'last_name' => $user->last_name,
-                'number' => $user->number,
-                'email' => $user->email,
-                'request' => $request->user()
+                'user' => $user
             ]
         );
     }
@@ -62,13 +57,7 @@ class AuthController extends APIController
                     $abilities,
                     now()->addMonth()
                 )->plainTextToken,
-                'user_id' => $user->id,
-                'first_name' => $user->first_name,
-                'last_name' => $user->last_name,
-                'arabic_first_name' => $user->arabic_first_name,
-                'arabic_last_name' => $user->arabic_last_name,
-                'number' => $user->number,
-                'email' => $user->email
+                'user' => $user
             ]
         );
     }
@@ -91,7 +80,7 @@ class AuthController extends APIController
                 'message' => __("there is already an account with this number"),
             ], 409);
         }
-        $otp=Rand(100000,999999);
+        $otp=Rand(10000,99999);
         $attributes['otp']=$otp;
         $user = User::create($attributes);
         
@@ -104,7 +93,8 @@ class AuthController extends APIController
                     'user token',
                     $abilities,
                     now()->addMonth()
-                )->plainTextToken
+                )->plainTextToken,
+                'user' => $user
             ]
         );
     }
@@ -113,7 +103,7 @@ class AuthController extends APIController
         if($request->user()->email_verified_at!=null){
             return $this->message('account already verified');
         }
-        $otp=Rand(100000,999999);
+        $otp=Rand(10000,99999);
         $user=User::firstWhere('id',$request->user()->id);
         $user->otp=$otp;
         $user->save();
@@ -128,11 +118,16 @@ class AuthController extends APIController
             $user=User::firstWhere('id',$request->user()->id);
             $user->email_verified_at=now();
             $user->save();
-            return response()->json(['message' => 'OTP verified successfully']); 
+            return $this->ok(
+                'OTP verified successfully',
+                $user
+            );
         } 
         else { 
             // OTP is invalid 
-            return response()->json(['message' => 'Invalid OTP'], 400);
+            return $this->message(
+                'Invalid OTP'
+            );
         }
     }
 }

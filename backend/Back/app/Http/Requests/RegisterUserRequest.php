@@ -3,15 +3,24 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Sanctum\PersonalAccessToken;
 class RegisterUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
-    public function authorize(): bool
+    public function authorize(Request $request): bool
     {
-        return !auth()->check();
+        if ($request->hasHeader('Authorization')) { 
+            $token = str_replace('Bearer ', '', $request->header('Authorization')); 
+            $accessToken = PersonalAccessToken::findToken($token); 
+            if ($accessToken) { 
+                Auth::setUser($accessToken->tokenable); 
+            }
+        }
+        return !Auth::user();
     }
 
     /**
