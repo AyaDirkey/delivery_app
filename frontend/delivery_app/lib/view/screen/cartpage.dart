@@ -45,9 +45,27 @@ class Cartpage extends StatelessWidget {
         backgroundColor: AppColor.background,
         body: GetBuilder<CartpageControllerImp>(
             builder: (controller) => controller.productsList.isEmpty
-                ? const Center(
-                  child: Text("Cart is empty"),
-                )
+                ? Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 20),
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: AppColor.darkGray,
+                            borderRadius: BorderRadius.circular(50) // Border color
+                          ),
+                          child: const Icon(
+                            Icons.shopping_basket_outlined,
+                            size: 30,
+                            color: AppColor.gray,
+                          ),
+                        ),
+                        const Text("Your Cart is Empty"),
+                      ],
+                    ),
+                  )
                 : Container(
                     padding: const EdgeInsets.all(15),
                     child: Column(
@@ -57,10 +75,44 @@ class Cartpage extends StatelessWidget {
                           child: ListView.builder(
                               itemCount: controller.productsList.length,
                               itemBuilder: (context, index) {
-                                return CartProductList(
-                                  index: index,
-                                  productModel: ProductModel.fromJson(
-                                      controller.productsList[index]),
+                                ProductModel productModel =
+                                    ProductModel.fromJson(
+                                        controller.productsList[index]);
+                                return Container(
+                                  margin: const EdgeInsets.only(bottom: 30),
+                                  child: Dismissible(
+                                    key: Key(productModel.name!),
+                                    direction: DismissDirection.endToStart,
+                                    onDismissed: (direction) {
+                                      controller.removeProduct(index);
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(SnackBar(
+                                        content: Text(
+                                            "${productModel.name} has been deleted"),
+                                        action: SnackBarAction(
+                                          onPressed: () {
+                                            controller.insertProduct(
+                                                index, productModel.toJson());
+                                          },
+                                          label: 'UNDO',
+                                        ),
+                                      ));
+                                    },
+                                    background: Container(
+                                      color: AppColor.primaryColor,
+                                      alignment: Alignment.centerRight,
+                                      padding: const EdgeInsets.all(20),
+                                      child: const Icon(
+                                        Icons.delete,
+                                        color: AppColor.white,
+                                        size: 30,
+                                      ),
+                                    ),
+                                    child: CartProductList(
+                                      index: index,
+                                      productModel: productModel,
+                                    ),
+                                  ),
                                 );
                               }),
                         ),

@@ -71,8 +71,8 @@ class ProductDetails extends StatelessWidget{
                           child: CustomButton(
                             onPressed: (){
                               controller.clickAddButton();
-                               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                                content: Text("Your product has been added to the cart successfully!"),
+                               ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                                content: Text("${controller.productDetails!.name} has been added to the cart successfully!"),
                               ));
                               Navigator.pop(context);
                             },

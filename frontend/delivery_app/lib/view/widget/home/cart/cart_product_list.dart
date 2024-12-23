@@ -13,7 +13,6 @@ class CartProductList extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 30),
       padding: const EdgeInsets.all(7),
       decoration: BoxDecoration(
         color: AppColor.darkGray,

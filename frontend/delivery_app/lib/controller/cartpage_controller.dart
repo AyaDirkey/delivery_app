@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/widgets.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:get/get.dart';
@@ -16,6 +15,8 @@ abstract class CartPageController extends GetxController{
   clearCart();
   double getSubtotal();
   double getTotal();
+  removeProduct(int index);
+  insertProduct(index, removedItem);
 }
 
 class CartpageControllerImp extends CartPageController {
@@ -151,6 +152,18 @@ class CartpageControllerImp extends CartPageController {
   @override
   double getTotal() {
     return deliveryFree! + subTotal!;
+  }
+  
+  @override
+  removeProduct(int index) {
+    productsList.removeAt(index);
+    update();
+  }
+  
+  @override
+  insertProduct(index, removedItem) {
+    productsList.insert(index, removedItem);
+    update();
   }
 
 }
