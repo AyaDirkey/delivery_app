@@ -20,7 +20,7 @@ class VerfiyCodeSignUp extends StatelessWidget {
           builder: (controller) =>HandlingDataRequest(statusRequest: controller.statusRequest,
             widget:CustomeVerifypage(
         onPressed: (String verificationCode) {
-          controller.goToSuccessSignUp(verificationCode);
+          controller.checkCode(verificationCode);
         },)
     ))));
     

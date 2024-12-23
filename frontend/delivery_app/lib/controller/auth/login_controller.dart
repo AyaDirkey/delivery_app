@@ -73,15 +73,24 @@ class LoginControllerImp extends LoginController {
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        if(response["data"] == 200){
-          appServices.sharedPreference.setInt("user_id", response['data']['id']);
-          appServices.sharedPreference.setString("first_name", response['data']['first_name']);
-          appServices.sharedPreference.setString("last_name", response['data']['last_name']);
-          appServices.sharedPreference.setString("email", response['data']['email']);
-          appServices.sharedPreference.setString("number", response['data']['number']);
+        if(response["message"] == "login succesfully"){
+          appServices.sharedPreference.setInt("user_id", response['data']['user']['id']);
+          appServices.sharedPreference.setString("first_name", response['data']['user']['first_name']);
+          appServices.sharedPreference.setString("last_name", response['data']['user']['last_name']);
+          appServices.sharedPreference.setString("email", response['data']['user']['email']);
+          appServices.sharedPreference.setString("number", response['data']['user']['number']);
+          if(response['data']['user']['location_id'] != null){
+            appServices.sharedPreference.setInt("location_id", response['data']['user']['location_id']);
+          }
           await appServices.saveToken(response['data']['token']);
-          appServices.sharedPreference.setString("step", "2");
-          Get.offNamed(AppRoute.homePage);
+          if(response['data']['user']["email_verified_at"] == null){
+            Get.toNamed(AppRoute.verfiyCodeSignUp);
+          }
+          else{
+            appServices.sharedPreference.setString("step", "2");
+            Get.offNamed(AppRoute.homePage);
+          }
+          
         }
       }
       else{

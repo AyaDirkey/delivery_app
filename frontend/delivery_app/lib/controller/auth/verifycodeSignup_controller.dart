@@ -1,31 +1,49 @@
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/functions/handlingdata_controller.dart';
+import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/veriftcode_signup.dart';
 import 'package:get/get.dart';
 
 abstract class VerifyCodeControllerSignup extends GetxController {
-  checkCode();
-  goToSuccessSignUp(String verificationCode);
+  checkCode(String verificationCode);
+  goToSuccessSignUp();
 }
 
 class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {  
   VerfiyCodeSignUpData verfiyCodeSignUpData = VerfiyCodeSignUpData(Get.find());
   StatusRequest statusRequest= StatusRequest.none;
 
-  String? email;
+  AppServices appServices = Get.find();
+
 
   @override
-  checkCode() {}
+  checkCode(String verificationCode) async {
+    statusRequest = StatusRequest.loading;
+     update();
+     var response = await verfiyCodeSignUpData.postdata(
+      verificationCode, 
+      "${await appServices.getToken()}"
+    );
+    print("=============================== Controller $response ");
+      statusRequest = handlingData(response);
+      if(statusRequest == StatusRequest.success){
+        if(response["message"] == "OTP verified successfully"){
+          goToSuccessSignUp();
+        }
+      }
+     update();
+      
+  }
 
     @override
-  goToSuccessSignUp(String verificationCode) {
+  goToSuccessSignUp() {
 
     Get.offAllNamed(AppRoute.successSignup);
   }
 
   @override
   void onInit() {
-    email = Get.arguments["email"];
     super.onInit();
   }
 

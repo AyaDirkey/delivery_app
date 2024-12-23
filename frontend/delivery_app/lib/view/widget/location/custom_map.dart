@@ -24,12 +24,12 @@ class CustomeMap extends StatelessWidget{
             urlTemplate: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
           ),
           //MarkerLayer(markers: controller.markerList),
-          if(controller.currectLocation != null)
+          if(controller.currentLocation != null)
           MarkerLayer(
               markers: [
                 Marker(
                   rotate: true,
-                  point: controller.currectLocation!, 
+                  point: controller.currentLocation!, 
                   child: const Icon(Icons.location_on,
                     color: AppColor.primaryColor,
                     size: 40,

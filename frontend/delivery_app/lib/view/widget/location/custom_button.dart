@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/shareloaction_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:get/get.dart';
 
-class CustomConfirmButton extends GetView<ShareloactionControllerImp>{
+class CustomConfirmButton extends StatelessWidget{
   final String label;
   final Color buttonColor;
-  const CustomConfirmButton({
+  final void Function() onPressed;
+  const CustomConfirmButton(this.onPressed, {
     super.key, 
     required this.label, 
     required this.buttonColor
@@ -21,9 +20,7 @@ class CustomConfirmButton extends GetView<ShareloactionControllerImp>{
           borderRadius: BorderRadius.circular(10)
         )
       ),
-      onPressed: (){
-        controller.next();
-      },
+      onPressed: onPressed,
       child: Text(
         label, 
         style: const TextStyle(

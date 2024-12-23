@@ -24,9 +24,10 @@ class CustomeVerifypage extends StatelessWidget{
                   "otp2".tr),
           const SizedBox(height: 15),
             OtpTextField(
-                fieldWidth: 50.0,
+                fieldWidth: 45.0,
+                fieldHeight: 60,
                 borderRadius: BorderRadius.circular(20),
-                numberOfFields: 4,
+                numberOfFields: 5,
                 borderColor:AppColor.white,
                 cursorColor: AppColor.primaryColor,
                 focusedBorderColor: AppColor.primaryColor,

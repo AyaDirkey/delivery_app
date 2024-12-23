@@ -5,7 +5,7 @@ class LoginData {
   Crud crud;
   LoginData(this.crud);
   postdataPhone(String phone, String password) async{
-    var response = await crud.postData(AppLink.login, {
+    var response = await crud.postData(AppLink.phoneLogin, {
       "number" : phone,
       "password" : password,
     });
@@ -13,7 +13,7 @@ class LoginData {
   }
 
   postdataEmail(String email, String password) async{
-    var response = await crud.postData(AppLink.login, {
+    var response = await crud.postData(AppLink.emailLogin, {
       "email" : email,
       "password" : password,
     });

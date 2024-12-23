@@ -47,6 +47,7 @@ class ShareLocation extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    //skip button
                     Expanded(
                       flex: 2,
                       child: Padding(
@@ -56,6 +57,7 @@ class ShareLocation extends StatelessWidget {
                           buttonColor: AppColor.gray,),
                       ),
                     ),
+                    // confirm button
                     Expanded(
                       flex: 2,
                       child: Padding(

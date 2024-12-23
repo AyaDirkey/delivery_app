@@ -9,17 +9,16 @@ import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:http/http.dart' as http;
 
-
 abstract class ShareloactionController extends GetxController {
   get mapController => null;
 
   next();
+  confirmLocation();
 }
 
 class ShareloactionControllerImp extends ShareloactionController {
-  
   AppServices myServices = Get.find();
-  
+
   //var markersDataList = <MarkerDataModel>[].obs;
   var markerList = <Marker>[].obs;
   List<dynamic> searchResultsList = [].obs;
@@ -31,64 +30,63 @@ class ShareloactionControllerImp extends ShareloactionController {
   RxBool isSearching = false.obs;
 
   LatLng? selectedPosition;
-  LatLng? currectLocation;
+  LatLng? currentLocation;
 
-  void setCurrLocation(LatLng latlng){
-    currectLocation = latlng;
+  void setCurrLocation(LatLng latlng) {
+    currentLocation = latlng;
     update();
   }
-  Future <Position> determinePosition() async {
+
+  Future<Position> determinePosition() async {
     bool serviceEnabled;
     LocationPermission permission;
 
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if(!serviceEnabled){
-      return Future.error("Location serives are disables");
+    if (!serviceEnabled) {
+      return Future.error("Location serives are disabled");
     }
 
     permission = await Geolocator.checkPermission();
-    if(permission == LocationPermission.denied){
+    if (permission == LocationPermission.denied) {
       Geolocator.requestPermission();
-      if(permission == LocationPermission.denied){
+      if (permission == LocationPermission.denied) {
         return Future.error("Location permission are denied");
       }
     }
-    if(permission == LocationPermission.deniedForever){
+    if (permission == LocationPermission.deniedForever) {
       return Future.error("Location permission are permanently denied");
     }
     return await Geolocator.getCurrentPosition();
   }
 
   void showCurrentLocation() async {
-    try{
+    try {
       Position position = await determinePosition();
       LatLng currentLatln = LatLng(position.latitude, position.longitude);
       mapController.move(currentLatln, 15.0);
-      currectLocation = currentLatln;
+      currentLocation = currentLatln;
       update();
-    } 
-    catch(e){
+    } catch (e) {
       print(e);
     }
   }
 
-  Future<void> searchPlaces (String query) async {
-    if(query.isEmpty){
+  Future<void> searchPlaces(String query) async {
+    if (query.isEmpty) {
       searchResultsList = [];
       update();
       return;
     }
 
-    final url = 
+    final url =
         'https://nominatim.openstreetmap.org/search?q=$query&format=json&limit=5';
 
     final response = await http.get(Uri.parse(url));
     final data = json.decode(response.body);
-    
-    if(data.isNotEmpty){
+
+    if (data.isNotEmpty) {
       searchResultsList = data;
-    }
-    else{
+    } else {
       searchResultsList = [];
     }
     update();
@@ -96,30 +94,32 @@ class ShareloactionControllerImp extends ShareloactionController {
 
   //move to specific locations
 
-  void moveToLocation(double lat, double lan){
-  LatLng location = LatLng(lat, lan);
-  currectLocation = location;
-  mapController.move(location, 15.0);
-  selectedPosition = location;
-  searchResultsList = [];
-  isSearching.value = false;
-  searchController.clear();
-  update();
+  void moveToLocation(double lat, double lan) {
+    LatLng location = LatLng(lat, lan);
+    currentLocation = location;
+    mapController.move(location, 15.0);
+    selectedPosition = location;
+    searchResultsList = [];
+    isSearching.value = false;
+    searchController.clear();
+    update();
   }
 
   @override
   next() {
     Get.offAllNamed(AppRoute.login);
-    
   }
 
   @override
   void onInit() {
     mapController = MapController();
     searchController = TextEditingController();
-    searchController.addListener((){
+    searchController.addListener(() {
       searchPlaces(searchController.text);
     });
     super.onInit();
   }
+
+  @override
+  confirmLocation() {}
 }

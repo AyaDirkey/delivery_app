@@ -4,6 +4,7 @@ import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/functions/valid_input.dart';
+import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/signup.dart';
 import 'package:get/get.dart';
 //import 'package:http/http.dart' as http;
@@ -17,6 +18,8 @@ class SignUpControllerImp extends SignUpController {
   SignupData signupData = SignupData(Get.find()); 
 
   GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
+
+  AppServices appServices = Get.find();
 
   late TextEditingController firstName;
   late TextEditingController lastName;
@@ -51,10 +54,15 @@ class SignUpControllerImp extends SignUpController {
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        Get.offNamed(AppRoute.verfiyCodeSignUp, 
-        arguments: {
-          "email" : email.text
-        }); 
+        if(response["message"] == "account created successfully"){
+          appServices.sharedPreference.setInt("user_id", response['data']['user']['id']);
+          appServices.sharedPreference.setString("first_name", response['data']['user']['first_name']);
+          appServices.sharedPreference.setString("last_name", response['data']['user']['last_name']);
+          appServices.sharedPreference.setString("email", response['data']['user']['email']);
+          appServices.sharedPreference.setString("number", response['data']['user']['number']);
+          await appServices.saveToken(response['data']['token']);
+          Get.offNamed(AppRoute.verfiyCodeSignUp); 
+        }
       }
       else{
         Get.defaultDialog(title: "warning", middleText: "Phone Number or Email Already Exists");
