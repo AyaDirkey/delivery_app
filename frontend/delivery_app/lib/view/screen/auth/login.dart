@@ -29,13 +29,30 @@ class Login extends StatelessWidget {
               child: ListView(children: [
                 //const LogoAuth(),
                 const SizedBox(height: 20),
-                  CustomTextTitleAuth(text: "login1".tr),
+                CustomTextTitleAuth(text: "login1".tr),
                 const SizedBox(height: 10),
-                //phone number 
                 CustomTextBodyAuth(
                   text:
                       "login2".trArgs()),
                 const SizedBox(height: 15),
+
+                Container(
+                  color: AppColor.primaryColor,
+                  height: 30,
+                  width: 20,
+                  child: Column(
+                    children: [
+                      TextButton(
+                        onPressed: onPressed, 
+                        child: child
+                      )
+
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 15),
+
+                //phone number 
                 CustomTextFormAuth(
                   valid: (val){
                     return validInput(val!, 7, 15, "phone number");
