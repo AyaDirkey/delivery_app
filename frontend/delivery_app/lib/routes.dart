@@ -17,7 +17,7 @@ import 'package:get/get_navigation/src/routes/get_route.dart';
 
 List<GetPage<dynamic>>? routes = [
   GetPage(name: "/", page: () => const OnBoarding(), 
-    // middlewares: [AppMiddleware()]
+    middlewares: [AppMiddleware()]
   ),
   GetPage(name: AppRoute.location, page: () => const ShareLocation()),
   GetPage(name: AppRoute.login, page: () => const Login()),
