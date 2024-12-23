@@ -13,6 +13,7 @@ abstract class LoginController extends GetxController {
   login();
   goToSignUp();
   goToForgetPassword();
+  changeLoginMethod(String method);
 }
 
 class LoginControllerImp extends LoginController {
@@ -22,6 +23,8 @@ class LoginControllerImp extends LoginController {
   
   late TextEditingController phone;
   late TextEditingController password;
+  late TextEditingController email;
+
 
   bool isShowPassword = true;
 
@@ -29,32 +32,57 @@ class LoginControllerImp extends LoginController {
 
   StatusRequest statusRequest = StatusRequest.none;
 
+  String? loginMethod;
+
   showPassword (){
     isShowPassword = isShowPassword ? false : true;
     update();
   }
 
   @override
+  changeLoginMethod(method) {
+    if(method == "phone"){
+      loginMethod = "phone";
+    }
+    else if(method == "email"){
+      loginMethod = "email";
+    }
+    update();
+  }
+  @override
   login() async{
     var formdata = formsate.currentState;
     if(formdata!.validate()){
       statusRequest = StatusRequest.loading;
       update();
-      var response = await loginData.postdata(
-        "0${convertNumber(phone.text)}", 
-        password.text
-      );
+      // ignore: prefer_typing_uninitialized_variables
+      var response;
+      if(loginMethod == "phone"){
+        response = await loginData.postdataPhone(
+          "0${convertNumber(phone.text)}", 
+          password.text
+        );
+      }
+      else if (loginMethod == "email"){
+        response = await loginData.postdataPhone(
+          "0${convertNumber(phone.text)}", 
+          password.text
+        );
+      }
+      
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        appServices.sharedPreference.setInt("userId", response['data']['user_id']);
-        appServices.sharedPreference.setString("firstName", response['data']['first_name']);
-        appServices.sharedPreference.setString("lastName", response['data']['last_name']);
-        appServices.sharedPreference.setString("email", response['data']['email']);
-        appServices.sharedPreference.setString("number", response['data']['number']);
-        await appServices.saveToken(response['data']['token']);
-        appServices.sharedPreference.setString("step", "2");
-        Get.offNamed(AppRoute.homePage);
+        if(response["data"] == 200){
+          appServices.sharedPreference.setInt("user_id", response['data']['id']);
+          appServices.sharedPreference.setString("first_name", response['data']['first_name']);
+          appServices.sharedPreference.setString("last_name", response['data']['last_name']);
+          appServices.sharedPreference.setString("email", response['data']['email']);
+          appServices.sharedPreference.setString("number", response['data']['number']);
+          await appServices.saveToken(response['data']['token']);
+          appServices.sharedPreference.setString("step", "2");
+          Get.offNamed(AppRoute.homePage);
+        }
       }
       else{
         //want to put it in a widget alone and edit it
@@ -116,6 +144,8 @@ class LoginControllerImp extends LoginController {
     });*/
     phone = TextEditingController();
     password = TextEditingController();
+    email = TextEditingController();
+    loginMethod = "phone";
     super.onInit();
   }
 
@@ -123,6 +153,7 @@ class LoginControllerImp extends LoginController {
   void dispose() {
     phone.dispose();
     password.dispose();
+    email.dispose();
     super.dispose();
   }
 

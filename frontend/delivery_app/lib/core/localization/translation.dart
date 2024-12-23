@@ -31,7 +31,8 @@ class AppTranslation extends Translations {
       "login9" : "New user?",
       "login10" : "SIGN UP",
       "login11" : "Email",
-      "login12" : "ُEnter your email Adress",
+      "login12" : "ُEnter your email address",
+      "login13" : "Phone",
 
       //sign up
       "signup1" : "Let's get started",
@@ -112,6 +113,7 @@ class AppTranslation extends Translations {
       "login10" : "إنشاء حساب",
       "login11" : "البريد إلكتروني",
       "login12" : "ُدخل عنوان بريدك الإلكتروني",
+      "login13" : "رقم الهاتف",
 
       //انشاء حساب
       "signup1" : "دعونا نبدأ",

@@ -36,24 +36,42 @@ class Login extends StatelessWidget {
                       "login2".trArgs()),
                 const SizedBox(height: 15),
 
-                Container(
-                  color: AppColor.primaryColor,
-                  height: 30,
-                  width: 20,
-                  child: Column(
-                    children: [
-                      TextButton(
-                        onPressed: onPressed, 
-                        child: child
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    InkWell(
+                      onTap: (){
+                        controller.changeLoginMethod("phone");
+                      }, 
+                      child: Text(
+                        "login13".tr,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: controller.loginMethod == "phone" 
+                            ? AppColor.primaryColor
+                            : AppColor.gray
+                        ),
                       )
-
-                    ],
-                  ),
+                    ),
+                    const Text(" | "),
+                    InkWell(
+                      onTap: (){
+                        controller.changeLoginMethod("email");
+                      }, 
+                      child: Text(
+                        "login11".tr,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: controller.loginMethod == "email" 
+                            ? AppColor.primaryColor
+                            : AppColor.gray
+                        ),
+                      )
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 15),
-
+                controller.loginMethod == "phone"
                 //phone number 
-                CustomTextFormAuth(
+                ? CustomTextFormAuth(
                   valid: (val){
                     return validInput(val!, 7, 15, "phone number");
                   },
@@ -62,7 +80,17 @@ class Login extends StatelessWidget {
                   hinttext: "login4".trArgs(),
                   iconData: Icons.phone_outlined,
                   labeltext: "login3".trArgs(),
-                ),
+                )
+                : CustomTextFormAuth(
+                    valid: (val){
+                      return validInput(val!, 5, 255, "email");
+                    },
+                    mycontroller: controller.email,
+                    type: "email",
+                    hinttext: "login12".tr,
+                    iconData: Icons.email_outlined,
+                    labeltext: "login11".tr, 
+                  ),
                 //password
                 GetBuilder<LoginControllerImp>(
                   builder: (controller) =>
