@@ -11,7 +11,7 @@ class RegisterUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return !auth()->check();
     }
 
     /**
@@ -22,11 +22,13 @@ class RegisterUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name' =>['required','string'],
-            'last_name' => ['required','string'],
-            'number' => ['required','string','min:10','max:10'],
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => ['required','string','min:8'],
+            'first_name' => ['required', 'string'],
+            'last_name' => ['required', 'string'],
+            'arabic_first_name' => ['required', 'string'],
+            'arabic_last_name' => ['required', 'string'],
+            'number' => ['required', 'string', 'min:10', 'max:10', 'unique:users'],
+            'email' => ['required','string','email','max:255','unique:users'],
+            'password' => ['required', 'string', 'min:8'],
         ];
     }
 

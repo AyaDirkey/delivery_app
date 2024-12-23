@@ -11,10 +11,11 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\LocationController;
 
 //Auth 
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/number_login', [AuthController::class, 'numberLogin']);
+Route::post('/email_login', [AuthController::class, 'emailLogin']);
 Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
 Route::post('/register', [AuthController::class, 'register']);
-
+Route::middleware('auth:sanctum')->post('/verify',[AuthController::class, 'verify']);
 
 
 
@@ -37,15 +38,15 @@ Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::cl
 Route::prefix('shops')->controller(ShopController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
-    Route::middleware('auth:sanctum')->post('/', 'store'); 
+    Route::middleware(['auth:sanctum', 'token.ability:ADMIN'])->post('/', 'store'); 
 });
 
 
 //Categories
 Route::prefix('categories')->controller(CategoryController::class)->group(function () {
-    Route::get('/', 'index'); 
+    Route::get('/', action: 'index'); 
     Route::get('/show', 'show'); 
-    Route::middleware('auth:sanctum')->post('/', 'store'); 
+    Route::middleware(['auth:sanctum', 'token.ability:ADMIN'])->post('/', 'store'); 
 });
 
 
@@ -53,9 +54,9 @@ Route::prefix('categories')->controller(CategoryController::class)->group(functi
 Route::prefix('products')->controller(ProductController::class)->group(function () {
     Route::get('/', 'index'); 
     Route::get('/show', 'show'); 
-    Route::middleware('auth:sanctum')->post('/', 'store'); 
-    Route::middleware('auth:sanctum')->put('/update', 'update'); 
-    Route::middleware('auth:sanctum')->delete('/destroy', 'destroy'); 
+    Route::middleware(['auth:sanctum','token.abilities:ADMIN'])->post('/', 'store'); 
+    Route::middleware(['auth:sanctum','token.abilities:ADMIN'])->put('/update', 'update'); 
+    Route::middleware(['auth:sanctum','token.abilities:ADMIN'])->delete('/destroy', 'destroy'); 
     // Route::get('/filter_search' , 'filter_search'); 
 }); 
 
@@ -65,15 +66,6 @@ Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController:
     Route::post('/','store');
     Route::delete('/remove', 'destroy'); 
     Route::get('/show', 'show');
-    Route::post('/update_order_status', 'updateOrderStatus');   
+    Route::middleware('token.ability:ADMIN')->post('/update_order_status', 'updateOrderStatus');   
     Route::put('/update', 'update'); 
- 
 });
-
-
-
-
-
-
-
-

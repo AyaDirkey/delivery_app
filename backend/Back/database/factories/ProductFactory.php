@@ -17,16 +17,19 @@ class ProductFactory extends Factory
      */
     public function definition(): array
     {
-         $shop_id = Shop::inRandomOrder()->take(1)->pluck('id');
-         $category_id = Category::inRandomOrder()->take(1)->pluck('id');
-         return [
-             'name' => fake()->name,
-             'price' => fake()->numberBetween(1,100),
-             'quantity' => fake()->numberBetween(1,100),
-             'image' => $this->faker->imageUrl(640, 480, 'shops', true, 'Faker'), 
-             'discount' => fake()->numberBetween(10,70),
-             'shop_id' => $shop_id[0],
-             'category_id' => $category_id[0]
-         ];
+        $names = ['خيار', 'بندورة', 'مووووز'];
+        $shop_id = Shop::inRandomOrder()->take(1)->pluck('id');
+        $category_id = Category::inRandomOrder()->take(1)->pluck('id');
+        return [
+            'name' => fake()->name,
+            'arabic_name' => $names[array_rand($names,1)],
+            'description' => fake()->paragraph(),
+            'arabic_description' => 'غير متاحة',
+            'price' => fake()->numberBetween(1, 100),
+            'quantity' => fake()->numberBetween(1, 100),
+            'discount' => fake()->numberBetween(10, 70),
+            'shop_id' => $shop_id[0],
+            'category_id' => $category_id[0]
+        ];
     }
 }

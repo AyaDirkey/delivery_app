@@ -11,7 +11,7 @@ class Category extends Model
 
     protected $fillable = [
         'name',
-        'image',
+        'arabic_name'
     ];
 
     protected $hidden = [
@@ -21,5 +21,8 @@ class Category extends Model
 
     public function products(){
         return $this->hasMany(Product::class,'category_id');
+    }
+    public function images() {
+        return $this->hasMany(Image::class, 'category_id');
     }
 }

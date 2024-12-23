@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-class PageController extends Controller
+class PageController extends APIController
 {
     /**
      * Display all the static pages when authenticated

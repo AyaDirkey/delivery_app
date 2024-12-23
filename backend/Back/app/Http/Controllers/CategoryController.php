@@ -1,23 +1,23 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Laravel\Sanctum\PersonalAccessToken;
 use App\Models\Category;
 use App\Models\Product;
-use App\Permissions\Abilities;
-use Exception;
-class CategoryController extends Controller
+use App\Http\Requests\CategoryStoreRequest;
+class CategoryController extends APIController
 {
-
     public function index()
     {
         $categories = Category::paginate(10);
 
-        return response()->json([
-            'message' => __('categories sent'),
-            'data' => $categories
-        ], 200);
+        return $this->ok(
+            __('categories sent'),
+            $categories
+        );
     }
 
 
@@ -25,69 +25,52 @@ class CategoryController extends Controller
     {
         $category = Category::find($request->data['id']);
 
-        $products = Product::where('category_id', $request->data['id'])->get();
+        if($category){
+            if ($request->hasHeader('Authorization')) { 
+                $token = str_replace('Bearer ', '', $request->header('Authorization')); 
+                $accessToken = PersonalAccessToken::findToken($token); 
+                if ($accessToken) { 
+                    Auth::setUser($accessToken->tokenable); 
+                }
+            }
+            if(!Auth::user())$user_id=0;
+            else $user_id=Auth::user()->id;
+            $products = DB::table('products')
+                    ->where('category_id','=',$request->data['id'])
+                    ->leftjoin('break_tables', function($join) use ($user_id){
+                        $join->on('products.id','=','break_tables.product_id')
+                            ->where('break_tables.user_id', '=', $user_id);
+                    })
+                    ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
+                    ->get();
 
-            return response()->json([
-                'message' => __('category details sent'),
-
-                'data' => [
+            return $this->ok(
+                __('category details sent'),
+                [
                     'name' => $category->name,
                     'products' => $products,
                     'image_url' => $category->image,
                 ]
-            ], 200);
-
+            );
         }
-    
-
-
-
-    public function store(Request $request)
-    {
-        if ($request->user()->tokenCan(Abilities::USER)) {
-            return response()->json([
-                'message' => __("you're not authorized"),
-            ], 403);
-        }
-        
-        try {
-            $validator = Validator::make($request->all(), [
-                'name' => 'required|unique:categories,name',
-            'image' => 'required|image|mimes:jpg,png,jpeg,gif,svg|max:2048',
-            ]);
-            if ($validator->fails()) {
-                return response()->json([
-                    'message' => __("Validation failed"),
-                    'errors' => $validator->errors()
-                ], 400);
-            }
-
-            $category = new Category();
-            $category->name = $request->input('name');
-
-                $file = $request->file('image');
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . '.' . $ext;
-                $file->storeAs('public/categories', $filename);
-                $category->image = $filename;
-            
-            $category->save();
-
-            return response()->json([
-                'message' => __("category added"),
-                'data' => [
-                    'name' => $category->name,
-                ]
-            ], 200);
-
-        } catch (Exception $e) {
-            return response()->json([
-                'message' => __('an error occurred while creating category'),
-                'details' => $e->getMessage()
-            ], 500);
-        }
+        return $this->error(
+            __('category not foung'),
+            404
+        );
     }
 
 
 
+
+    public function store(CategoryStoreRequest $request)
+    {
+        $attributes = $request->validate($request->rules());
+        $category = Category::create($attributes);
+        return $this->ok(
+            __("category added"),
+            [
+                'name' => $category->name,
+            ]
+        );
+    }
 }

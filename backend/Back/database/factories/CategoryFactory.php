@@ -16,9 +16,10 @@ class CategoryFactory extends Factory
      */
     public function definition(): array
     {
+        $names=['خضراوات','إلكترونيات','ملابس'];
          return [
              'name' => fake()->colorName,
-             'image' => $this->faker->imageUrl(640, 480, 'shops', true, 'Faker'), 
+             'arabic_name' => $names[array_rand($names,1)]
          ];
     }
 }

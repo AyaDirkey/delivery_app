@@ -3,15 +3,14 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-
-class LoginUserRequest extends FormRequest
+class EmailLoginUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        return !auth()->check();
     }
 
     /**
@@ -21,7 +20,9 @@ class LoginUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [ 'number' => 'required|string',
-         'password' => 'required|string|min:8', ];
+        return [
+            'email' => ['required', 'string', 'email','exists:user,email'],
+            'password' => ['required', 'string', 'min:8']
+        ];
     }
 }

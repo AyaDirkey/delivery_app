@@ -17,12 +17,18 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $fnames = ['احمد','سمير','جدعان','خزاعي'];
+        $lnames = ['ابو قعقور','ابو مالحة','ابو طاقين','ابن بعجور'];
         return [
             'first_name' => $this->faker->firstName(),
             'last_name' => $this->faker->lastName(),
+            'arabic_first_name' => $fnames[array_rand($fnames,1)],
+            'arabic_last_name' => $lnames[array_rand($lnames,1)],
+            'email' => $this->faker->email(),
             'number' => '093' . $this->faker->numerify('#######'),
             'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             'profile_picture' => $this->faker->imageUrl(640, 480, 'people', true, 'Faker'), 
+            'otp' => null,
         ];
     }
 

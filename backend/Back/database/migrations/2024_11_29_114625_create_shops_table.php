@@ -14,7 +14,9 @@ return new class extends Migration
         Schema::create('shops', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('image')->nullable();
+            $table->text('description');
+            $table->string('arabic_name');
+            $table->text('arabic_description');
             $table->timestamps();
         });
     }

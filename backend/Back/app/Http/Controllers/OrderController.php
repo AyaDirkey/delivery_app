@@ -5,14 +5,12 @@ use App\Models\Location;
 use App\Permissions\Abilities;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\BreakTable;
 use App\Models\User;
-use Illuminate\Support\Facades\Validator;
 
-class OrderController extends Controller
+class OrderController extends APIController
 {
     public const DEFAULTS = [
         'user_id' => null,
@@ -24,17 +22,17 @@ class OrderController extends Controller
     public function index(Request $request){
         if (!$request->user()->tokenCan(Abilities::USER)) {
             $orders=Order::paginate(10);
-            return response()->json([
-                'message'=> 'orders sent successfully',
-                'data'=>$orders
-            ]);
+            return $this->ok(
+                __('orders sent successfully'),
+                $orders
+            );
         }
         $orders=Order::Where('user_id',$request->user()->id)->get();
 
-        return response()->json([
-            'message'=>" User's orders sent successfully",
-            'data'=>$orders
-        ]);
+        return $this->ok(
+            __("User's orders sent successfully"),
+            $orders
+        );
     }
 
      
@@ -105,9 +103,9 @@ class OrderController extends Controller
             BreakTable::create($attributes);
         }
 
-        return response()->json([
-            'message' => __('order added'),
-            'data' => [
+        return $this->ok(
+            __('order added'),
+            [
                 'user_name' => $user->first_name,
                 'product' => $productsDetails,
                 'total_delivery_cost' => $total_delivery_cost ,
@@ -115,7 +113,7 @@ class OrderController extends Controller
                 'total_price' => $totalPrice,
                 'delivery_location' => $location
             ]
-        ], 201);
+        );
     }
 
 
@@ -128,9 +126,10 @@ class OrderController extends Controller
 
         if ($request->user()->tokenCan(Abilities::USER)) {
             if ($order->user_id != $request->user()->id) {
-                return response()->json([
-                   'message' => __("you're not authorized"),
-                ], 403);
+                return $this->error(
+                    __("you're not authorized"),
+                    403
+                );
             }
         }
 
@@ -153,24 +152,25 @@ class OrderController extends Controller
                     'product_price_after_discount' => $discountedPrice
                 ];
             } else {
-                return response()->json([
-                    'message' => __("product not found"),
-                ], 404);
+                return $this->error(
+                    __("product not found"),
+                    404
+                );
             }
         }
 
         $totalPrice = round($totalPrice);
         $location = Location::firstWhere('id', $order->location_id);
 
-        return response()->json([
-            'message' => __('order details sent'),
-            'data' => [
+        return $this->ok(
+            __('order details sent'),
+            [
                 'status' => $order->status,
                 'totalPrice' => $totalPrice,
                 'location' => $location,
                 'products' => $products
             ]
-        ], 200);
+        );
     }
 
 
@@ -183,9 +183,10 @@ class OrderController extends Controller
 
         if ($request->user()->tokenCan(Abilities::USER)) {
             if ($order->user_id != $request->user()->id) {
-                return response()->json([
-                    'message' => __("you're not authorized"),
-                ], 403);
+                return $this->error(
+                    __("you're not authorized"),
+                    403
+                );
             }
         }
 
@@ -204,33 +205,25 @@ class OrderController extends Controller
 
         $order->delete();
 
-        return response()->json([
-            'message' => __("order canceled"),
-        ]);
+        return $this->message(
+            __("order canceled"),
+        );
     }
 
 
 
     public function updateOrderStatus(Request $request)
     {
-
-        if ($request->user()->tokenCan(Abilities::USER)) {
-            return response()->json([
-                'message' => __("you're not authorized"),
-            ], 403);
-        }
-
         $order = Order::firstWhere('id', $request->input('data.order_id'));
 
         try {
             $order->status = $request->data['status'];
             $order->save();
 
-            return response()->json([
-                'message' => __("order status updated successfully"),
-                'data' => $order
-            ]);
-
+            return $this->ok(
+                __("order status updated successfully"),
+                $order
+            );
         } catch (Exception $e) {
             return response()->json([
                 'message' => __("status value is not one of these values [Pending,Canceled,delivering,deliverd]"),

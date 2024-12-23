@@ -17,9 +17,11 @@ class Product extends Model
         'category_id',
         'shop_id',
         'name',
+        'arabic_name',
+        'description',
+        'arabic_description',
         'quantity',
         'price',
-        'image',
         'descount'
     ];
 
@@ -39,4 +41,7 @@ class Product extends Model
         return $this->belongsTo(Shop::class , 'shop_id');
     }
 
+    public function images() {
+        return $this->hasMany(Image::class, 'product_id');
+    }
 }

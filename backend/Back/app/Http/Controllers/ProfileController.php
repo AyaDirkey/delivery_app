@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\ProfileRequest;
 use App\Http\Requests\PasswordRequest;
 
-class ProfileController extends Controller
+class ProfileController extends APIController
 {
     /**
      * Show the form for editing the profile.

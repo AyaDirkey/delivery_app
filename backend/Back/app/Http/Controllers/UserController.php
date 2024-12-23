@@ -6,11 +6,10 @@ use App\Models\User;
 use App\Models\Location;
 use App\Models\Product;
 use App\Models\BreakTable;
-use Exception;
 use Illuminate\Http\Request;
 use Session;
 
-class UserController extends Controller
+class UserController extends APIController
 {
     public const DEFAULTS=[
         'user_id'=>null,
@@ -97,10 +96,7 @@ class UserController extends Controller
         $attributes['user_id']=$user_id;
         $attributes['product_id']=$product_id;
         BreakTable::create($attributes);
-        return response()->json([
-            'message' => __('product added to favourites'),
-
-        ]);
+        return $this->message(__('product added to favourites'),);
     }
 
     

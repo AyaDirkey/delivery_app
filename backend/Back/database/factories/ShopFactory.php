@@ -17,9 +17,12 @@ class ShopFactory extends Factory
      */
     public function definition(): array
     {
-         return [
-             'name' => fake()->name,
-             'image' => $this->faker->imageUrl(640, 480, 'shops', true, 'Faker'), 
-         ];
+        $names = ['الصاحب', 'بكداش', 'سبلاش'];
+        return [
+            'name' => fake()->name,
+            'description' => fake()->paragraph(),
+            'arabic_name' => $names[array_rand($names,1)],
+            'arabic_description' => 'غير متاحة',
+        ];
     }
 }

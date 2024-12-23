@@ -11,7 +11,9 @@ class Shop extends Model
 
     protected $fillable = [
         'name',
-        'image',
+        'description',
+        'arabic_name',
+        'arabic_description',
     ];
 
     protected $hidden = [
@@ -23,4 +25,7 @@ class Shop extends Model
         return $this->hasMany(Product::class,'shop_id');
     }
      
+    public function images() {
+        return $this->hasMany(Image::class,'shop_id');
+    }
 }
