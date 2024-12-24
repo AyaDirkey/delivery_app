@@ -18,7 +18,6 @@ class CustomProfilePicture extends StatelessWidget {
       margin: const EdgeInsets.all(10),
       child: CircleAvatar(
         radius: radius,
-        backgroundColor: AppColor.whitePrimaryColor,
         backgroundImage: image != "" && "${AppLink.images}/$image".isNotEmpty
             ? NetworkImage("${AppLink.images}/$image")
             : null,

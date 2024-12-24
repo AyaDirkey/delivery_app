@@ -20,8 +20,7 @@ class AppRoute {
   static const String homePage = "/homepage" ;
   static const String shopDetailsPage= "/shopDetailsPage" ;
   static const String productDetailsPage= "/productDetailsPage" ;
+  static const String languagePage= "/languagePage" ;
 
 
-   
-      
 }

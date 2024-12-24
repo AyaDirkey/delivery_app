@@ -3,6 +3,7 @@ import 'package:frontend/controller/accountpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/home/homepage/acountpage/custom_profilepic.dart';
 import 'package:frontend/view/widget/home/homepage/acountpage/personalinfo.dart';
+import 'package:frontend/view/widget/home/homepage/acountpage/settings.dart';
 import 'package:get/get.dart';
 
 class AccountPage extends StatelessWidget {
@@ -18,12 +19,29 @@ class AccountPage extends StatelessWidget {
                   padding: const EdgeInsets.all(15),
                   child: ListView(
                     children: [
-                      CustomProfilePicture(
-                        image: controller.profilePicture == null
-                            ? ""
-                            : controller.profilePicture!,
-                        name: controller.firstName!,
-                        radius: 60,
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Positioned(
+                            right: 0,
+                            top: 0,
+                            child: IconButton(
+                              onPressed: (){}, 
+                                icon:  const Icon(
+                                Icons.edit,
+                                color: AppColor.primaryColor,
+                                size: 30,
+                              )
+                            ),
+                          ),
+                          CustomProfilePicture(
+                            image: controller.profilePicture == null
+                                ? ""
+                                : controller.profilePicture!,
+                            name: controller.firstName!,
+                            radius: 60,
+                          ),
+                        ],
                       ),
                       Container(
                         alignment: Alignment.center,
@@ -65,6 +83,7 @@ class AccountPage extends StatelessWidget {
                         decoration: BoxDecoration(
                             color: AppColor.darkGray2,
                             borderRadius: BorderRadius.circular(10)),
+                        child: const Settings()
                     ),
                   ],
                 ),
