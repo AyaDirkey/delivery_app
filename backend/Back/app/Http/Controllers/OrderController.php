@@ -16,13 +16,6 @@ use App\Models\User;
 
 class OrderController extends APIController
 {
-    public const DEFAULTS = [
-        'user_id' => null,
-        'product_id' => null,
-        'order_id' => null,
-        'quantity' => null,
-        'product_price'=> null
-    ];
 
     public function index(Request $request){
         if ($request->user()->tokenCan(Abilities::ADMIN)) {
