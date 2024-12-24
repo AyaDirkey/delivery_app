@@ -15,6 +15,8 @@ class AccountpageControllerImp extends AccountPageController {
   String? profilePicture;
   String? phoneNumber;
   String? email;
+  String? city;
+  String? street;
 
   bool? isLocationExpanded;
 
