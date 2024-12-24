@@ -10,7 +10,7 @@ class Image extends Model
     use HasFactory;
 
     protected $fillable = [
-        'image',
+        'path',
         'product_id',
         'shop_id',
         'category_id',

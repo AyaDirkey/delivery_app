@@ -17,11 +17,12 @@ return new class extends Migration
     {
         Schema::create('images',function(Blueprint $table){
             $table->id();
-            $table->string('image');
+            $table->string('path');
             $table->foreignIdFor(Product::class,'product_id')->nullable();
             $table->foreignIdFor(Shop::class,'shop_id')->nullable();
             $table->foreignIdFor(Category::class,'category_id')->nullable();
             $table->foreignIdFor(User::class,'user_id')->nullable();
+            $table->timestamps();
         });
     }
 

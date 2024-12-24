@@ -20,22 +20,14 @@ class ProductController extends APIController
     public function index(Request $request)
     {
         // Manually check for the Authorization header and set the user context 
-        if ($request->hasHeader('Authorization')) { 
-            $token = str_replace('Bearer ', '', $request->header('Authorization')); 
-            $accessToken = PersonalAccessToken::findToken($token); 
-            if ($accessToken) { 
-                Auth::setUser($accessToken->tokenable); 
-            }
-        }
-        if(!Auth::user())$user_id=0;
-        else $user_id=$request->user()->id;
-        $products = DB::table('products')
-                    ->leftjoin('break_tables', function($join) use ($user_id){
-                        $join->on('products.id','=','break_tables.product_id')
-                            ->where('break_tables.user_id', '=', $user_id);
-                    })
-                    ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
-                    ->paginate(10);
+        $user_id = $this->checkUserID($request);
+        $products = Product::with(['images', 'category', 'shop'])
+            ->leftjoin('break_tables', function ($join) use ($user_id) {
+                $join->on('products.id', '=', 'break_tables.product_id')
+                    ->where('break_tables.user_id', '=', $user_id);
+            })
+            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
+            ->paginate(10);
         //$products = Product::paginate(10);
         return $this->ok(
             __('products sent'),
@@ -48,17 +40,18 @@ class ProductController extends APIController
 
     public function show(Request $request)
     {
-        $product = Product::find($request->input('data.id'));
-        $shop = Shop::find($product->shop_id);
-        $category = Category::find($product->category_id);
-
+        $user_id = $this->checkUserID($request);
+        $product = Product::where('products.id', '=', $request->id)
+            ->with(['images', 'category', 'shop'])
+            ->leftJoin('break_tables', function ($join) use ($user_id) {
+                $join->on('products.id', '=', 'break_tables.product_id')
+                    ->where('break_tables.user_id', '=', $user_id);
+            })
+            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
+            ->first();
         return $this->ok(
             __('product details sent'),
-            [
-                'product' => $product,
-                'shop_name' => $shop->name,
-                'category_name' => $category->name,
-            ]
+            $product
         );
     }
 
@@ -67,36 +60,37 @@ class ProductController extends APIController
 
     public function store(ProductStoreRequest $request)
     {
-        if($request->user()->tokenCan(Abilities::USER)){
-            return $this->error('unauthorized',304);
+        if ($request->user()->tokenCan(Abilities::USER)) {
+            return $this->error('unauthorized', 304);
         }
 
-        $attributes=$request->validate($request->rules());
+        $attributes = $request->validate($request->rules());
         $shop = Shop::where('name', $request->input('shop_name'))->first();
         $category = Category::where('name', $request->input('category_name'))->first();
-        $attributes['shop_id']=$shop->id;
-        $attributes['category_id']=$category->id;
+        $attributes['shop_id'] = $shop->id;
+        $attributes['category_id'] = $category->id;
         $product = Product::create($attributes);
-        $this->addImages($request->images,'product_id',$product->id);
+        $images = $this->addImages($request->images, 'product_id', $product->id, 'products');
         return $this->ok(
             __('product added'),
             [
                 'product' => $product,
-                'shop_name' => $shop,
-                'category_name' => $category
+                'images' => $images,
+                'shop' => $shop,
+                'category' => $category
             ]
         );
-        
+
     }
 
 
 
     public function update(ProductUpdateRequest $request)
     {
-        $attributes=$request->validate($request->rules());
-        $this->removeImages('product_id',$request->id);
-        $this->addImages($request->images,'product_id',$request->id);
-        $product = Product::where('product_id',$request->id)->update($attributes);
+        $attributes = $request->validate($request->rules());
+        $this->removeImages('product_id', $request->id);
+        $this->addImages($request->images, 'product_id', $request->id, 'products');
+        $product = Product::where('product_id', $request->id)->update($attributes);
         return $this->ok(
             __('product updated successfully'),
             $product

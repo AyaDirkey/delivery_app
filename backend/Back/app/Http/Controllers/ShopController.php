@@ -15,7 +15,7 @@ class ShopController extends APIController
 {
     public function index()
     {
-        $shops = Shop::paginate(10);
+        $shops = Shop::with('images')->paginate(10);
         
         return $this->ok(
             __('shops sent'),
@@ -28,23 +28,15 @@ class ShopController extends APIController
     {
         $shop = Shop::find($request->data['id']);
         if ($shop) {
-            if ($request->hasHeader('Authorization')) { 
-                $token = str_replace('Bearer ', '', $request->header('Authorization')); 
-                $accessToken = PersonalAccessToken::findToken($token); 
-                if ($accessToken) { 
-                    Auth::setUser($accessToken->tokenable); 
-                }
-            }
-            if(!Auth::user())$user_id=0;
-            else $user_id=Auth::user()->id;
-            $products = DB::table('products')
-                    ->where('shop_id','=',$request->data['id'])
-                    ->leftjoin('break_tables', function($join) use ($user_id){
-                        $join->on('products.id','=','break_tables.product_id')
-                            ->where('break_tables.user_id', '=', $user_id);
-                    })
-                    ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
-                    ->paginate(10);
+            $user_id = $this->checkUserID($request);
+            $products = Product::where('shop_id', '=', $request->id)
+            ->with(['images','category'])
+            ->leftjoin('break_tables', function ($join) use ($user_id) {
+                $join->on('products.id', '=', 'break_tables.product_id')
+                ->where('break_tables.user_id', '=', $user_id);
+            })
+            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
+            ->paginate(10);
             return $this->ok(
                 __('shop details sent'),
                 [
@@ -65,6 +57,8 @@ class ShopController extends APIController
         
         $attributes = $request->validate($request->rules());
         $shop = Shop::create($attributes);
+        $this->addImages($request->images, 'shop_id', $shop->id,'shops');
+
         return $this->ok(
             __("category added"),
             $shop

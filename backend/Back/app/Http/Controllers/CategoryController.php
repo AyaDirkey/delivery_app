@@ -33,7 +33,7 @@ class CategoryController extends APIController
         if ($category) {
             $user_id = $this->checkUserID($request);
             $products = Product::where('category_id', '=', $request->id)
-            ->with('images')
+            ->with(['images','shop'])
             ->leftjoin('break_tables', function ($join) use ($user_id) {
                 $join->on('products.id', '=', 'break_tables.product_id')
                 ->where('break_tables.user_id', '=', $user_id);
@@ -41,13 +41,11 @@ class CategoryController extends APIController
             ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
             ->paginate(10);
             //return $this->ok('',$category);
-            $images = Image::where('category_id','=', $category->id)->get();
             return $this->ok(
                 __('category details sent'),
                 [
                     'category' => $category,
                     'products' => $products,
-                    'images' => $images,
                 ]
             );
         }
@@ -62,7 +60,7 @@ class CategoryController extends APIController
         $attributes = $request->validate($request->rules());
         $category = Category::create($attributes);
         
-        $this->addImages($request->images, 'category_id', $category->id);
+        $this->addImages($request->images, 'category_id', $category->id,'categories');
         return $this->ok(
             __("category added"),
             $category

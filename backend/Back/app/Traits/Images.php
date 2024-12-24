@@ -2,13 +2,15 @@
 
 namespace App\Traits;
 use App\Models\Image;
+use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\UsesFunction;
 trait Images{
 
-    protected function addImages($images,$key,$value){
+    protected function addImages($images,$key,$value,$pathName){
         if(is_null($images)){
             return;
         }
+        $ret=[];
         foreach($images as $image){
             $attributes=[
                 'path' => null,
@@ -17,17 +19,21 @@ trait Images{
                 'shop_id' => null,
                 'user_id' => null,
             ];
-            $attributes['path']=$image;
+            $fileName=time() . '_' . $image->getClientOriginalName();
+            $path = $image->storeAs($pathName, $fileName, 'public'); 
+            $attributes['path']=$path;
+            $ret[]=$path;
             $attributes[$key]=$value;
             Image::create($attributes);
         }
-        return;
+        return $ret;
     }
     
     protected function removeImages($key, $value){
         while(true){
             $image=Image::firstWhere($key,'=',$value);
             if(is_null($image))break;
+            Storage::disk('public')->delete($image->path);
             $image->delete();
         }
         return;
