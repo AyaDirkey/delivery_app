@@ -4,8 +4,16 @@ import 'package:frontend/linkapi.dart';
 class CategoriesData {
   Crud crud;
   CategoriesData(this.crud);
-  postData() async{
+
+  getCategories() async{
     var response = await crud.postData(AppLink.categories, {});
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
+
+   showCategory(String id) async{
+    var response = await crud.postData(AppLink.showCategories, {
+      "id" : id
+    });
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 }

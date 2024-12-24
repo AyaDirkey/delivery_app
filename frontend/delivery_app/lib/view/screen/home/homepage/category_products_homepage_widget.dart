@@ -15,16 +15,19 @@ class CategoryProductsHomepageWidget extends StatelessWidget {
     return GetBuilder<CategoryProductsControllerImp>(builder: (controller) {
       return HandlingDataView(
         statusRequest: controller.statusRequest,
-        widget: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CustomeTitle(
-                title:
-                    "${controller.productsList.length} products match ${controller.categoryName}"),
-            ProductsList(productsList: controller.productsList),
-
-          ],
-        ),
+        widget: controller.productsList.isNotEmpty
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomeTitle(
+                      title:
+                          "${controller.productsList.length} products match ${controller.categoryName}"),
+                  ProductsList(productsList: controller.productsList),
+                ],
+              )
+            : Center(
+              child: Text("no Products fount mayches books")
+            ),
       );
     });
   }

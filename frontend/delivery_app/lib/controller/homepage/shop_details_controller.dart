@@ -1,6 +1,6 @@
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
-import 'package:frontend/data/datasource/static/remote/home/products.dart';
+import 'package:frontend/data/datasource/static/remote/home/categories.dart';
 import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
 
@@ -13,7 +13,7 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   StatusRequest statusRequest = StatusRequest.none;
 
   //temporary
-  ProductsData productsData = ProductsData(Get.find());
+  CategoriesData categoriesData = CategoriesData(Get.find());
 
   ShopModel? shopDetails;
   List productsList = [];
@@ -22,11 +22,11 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   getProducts() async{
     statusRequest = StatusRequest.loading;
     update();
-    var response = await productsData.postData();
+    var response = await categoriesData.showCategory("${shopDetails!.id!}");
     print("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
-      productsList.addAll(response["data"]["data"]);
+      productsList.addAll(response["data"]["products"]["data"]);
       print(productsList);
     }
     update();  

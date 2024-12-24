@@ -35,7 +35,8 @@ class Crud {
       else {
         return const Left(StatusRequest.offlinefaliure);
       }
-    }catch(_){
+    }catch(e){
+      print(e);
       return const Left(StatusRequest.serverException);
     }
   } 

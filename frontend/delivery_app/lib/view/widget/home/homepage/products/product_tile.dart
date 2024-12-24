@@ -37,7 +37,7 @@ class ProductTile extends StatelessWidget {
                 Expanded(
                   child: CustomeProductTileImage(
                       image:
-                          "${AppLink.images}/${productModel.images?[0]["path"]}"),
+                        "${AppLink.images}/${productModel.images?[0]["path"]}") 
                 ),
                 Expanded(
                     child: Container(

@@ -30,7 +30,7 @@ class CategoryTile extends GetView<HomePageControllerImp> {
                   controller.setSelectedCategory(index);
                   categoryController.setCategoryDetails(
                     "${categoriesModel.name}", 
-                    index
+                    categoriesModel.id!
                   );
                 }
                 else {
