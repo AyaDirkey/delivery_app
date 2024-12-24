@@ -12,14 +12,14 @@ class CategoriesModel {
   CategoriesModel.fromJson(Map json) {
     id = json['id'];
     name = json['name'];
-    image = json['image'];
+    image = json['images'][0]["path"];
   }
 
   Map toJson(){
     final Map data = {};
     data['id'] = id;
     data['name'] = name;
-    data['image'] = image;
+    data['images'] = {image};
     return data;
   }
 

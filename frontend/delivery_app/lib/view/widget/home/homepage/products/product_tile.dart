@@ -14,18 +14,16 @@ import 'package:get/get_core/src/get_main.dart';
 
 class ProductTile extends StatelessWidget {
   final ProductModel productModel;
-   
-  const ProductTile(
-      {super.key, 
-      required this.productModel,
-    });
+
+  const ProductTile({
+    super.key,
+    required this.productModel,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20)
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       elevation: 2,
       shadowColor: AppColor.gray,
       clipBehavior: Clip.antiAlias,
@@ -37,22 +35,24 @@ class ProductTile extends StatelessWidget {
             child: Column(
               children: [
                 Expanded(
-                  child: CustomeProductTileImage(image: "${AppLink.imageProduct}/${productModel.image}"),
+                  child: CustomeProductTileImage(
+                      image:
+                          "${AppLink.images}/${productModel.images?[0]["path"]}"),
                 ),
                 Expanded(
-                  child: Container(
-                    width: double.infinity,
-                    margin: const EdgeInsets.only(top: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomeProductTileTitle(name: "${productModel.name}"),
-                        CutomeProductPrice(
-                          fontSize: 16,
-                          price: productModel.price!,
-                          discount: productModel.discount!,
-                        )
-                      ],
+                    child: Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(top: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomeProductTileTitle(name: "${productModel.name}"),
+                      CutomeProductPrice(
+                        fontSize: 16,
+                        price: productModel.price!,
+                        discount: productModel.discount!,
+                      )
+                    ],
                   ),
                 ))
               ],
@@ -64,36 +64,38 @@ class ProductTile extends StatelessWidget {
                 width: 60,
                 height: 60,
                 child: CustomDiscountContainer(
-                    discountText: "%${(productModel.discount! * 100).toInt()} \n OFF")),
+                    discountText:
+                        "%${(productModel.discount! * 100).toInt()} \n OFF")),
           ),
           Positioned.fill(
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: (){
-                  ProductDetailsControllerImp Controller = Get.put(ProductDetailsControllerImp());
-                  Controller.initialData(productModel);
-                  //Get.toNamed(AppRoute.productDetailsPage, arguments: {"productDetails": productModel});
-                  showModalBottomSheet(
+              child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: () {
+                ProductDetailsControllerImp Controller =
+                    Get.put(ProductDetailsControllerImp());
+                Controller.initialData(productModel);
+                //Get.toNamed(AppRoute.productDetailsPage, arguments: {"productDetails": productModel});
+                showModalBottomSheet(
                     isScrollControlled: true,
                     backgroundColor: AppColor.background,
                     shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                      borderRadius:
+                          BorderRadius.vertical(top: Radius.circular(20)),
                     ),
-                    context: context, 
+                    context: context,
                     builder: (context) {
                       return const ProductDetails();
-                    }
-                  );
-                },
-              ),
+                    });
+              },
+            ),
           )),
           const Positioned(
               bottom: 35,
               right: 5,
               child: CustomeProductTileFav(
-                // productid: productModel.id!,
-              ))
+                  // productid: productModel.id!,
+                  ))
         ],
       ),
     );

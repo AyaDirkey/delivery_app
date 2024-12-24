@@ -36,7 +36,7 @@ class CartProductList extends StatelessWidget{
             height: 120,
             width: 120,
             child: Image.network(
-              "${AppLink.imageProduct}/${productModel.image}",
+              "${AppLink.images}/${productModel.images?[0]["path"]}",
               fit: BoxFit.contain,
             ),
           ),

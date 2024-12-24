@@ -1,25 +1,37 @@
 class ShopModel {
   int? id;
   String? name;
-  String? image;
+  String? nameAr;
+  String? description;
+  String? descriptionAr;
+  List? images;
 
   ShopModel(
     {this.id,
     this.name,
-    this.image}
+    this.images,
+    this.nameAr,
+    this.description,
+    this.descriptionAr}
   );
 
   ShopModel.fromJson(Map json) {
     id = json['id'];
     name = json['name'];
-    image = json['image'];
+    nameAr = json['arabic_name'];
+    description = json['description'];
+    descriptionAr = json['arabic_description'];
+    images = json['images'];
   }
 
   Map toJson(){
     final Map data = {};
     data['id'] = id;
     data['name'] = name;
-    data['image'] = image;
+    data['arabic_name'] = nameAr;
+    data['description'] = description;
+    data['arabic_description'] = descriptionAr;
+    data['images'] = images;
     return data;
   }
 

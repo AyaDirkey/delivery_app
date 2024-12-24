@@ -20,9 +20,9 @@ class ShopTile extends StatelessWidget{
              padding: const EdgeInsets.all(10),
               color: AppColor.darkGray,
               width: double.infinity,
-              height: 300,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   ClipRRect(
                   borderRadius: const BorderRadius.only(
@@ -30,15 +30,33 @@ class ShopTile extends StatelessWidget{
                     topRight: Radius.circular(20)
                   ),
                   child: Image.network(
-                    "${AppLink.imageShops}/${shopModel.image}",
+                    "${AppLink.images}/${shopModel.images?[0]["path"]}",
                     fit: BoxFit.cover,
                     height: 200,
                   ),
                   ),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
-                    child: Text("${shopModel.name}",
-                      style: Theme.of(context).textTheme.titleSmall,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          margin: const EdgeInsets.only(bottom: 10),
+                          child: Text("${shopModel.name}",
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          child: Text("${shopModel.description}",
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: AppColor.lightGray,
+                              fontSize: 15
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   )
                 ],

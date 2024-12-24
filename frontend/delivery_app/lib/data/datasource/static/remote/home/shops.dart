@@ -4,8 +4,8 @@ import 'package:frontend/linkapi.dart';
 class ShopsData {
   Crud crud;
   ShopsData(this.crud);
-  getData() async{
-    var response = await crud.getData(AppLink.shops);
+  postData() async{
+    var response = await crud.postData(AppLink.shops, {});
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 }

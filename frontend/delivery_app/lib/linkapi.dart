@@ -14,11 +14,7 @@ class AppLink {
   //Home
   static const String categories = "$server/categories";
   static const String shops = "$server/shops";
-  static const String imageCategories = "$images/categories";
-  static const String imageShops = "$images/shops";
-
   static const String products = "$server/products";
-  static const String imageProduct = "$images/products";
 
   static const String favorite = "$server/user/favourites";
   static const String addFavorite = "$favorite/add";

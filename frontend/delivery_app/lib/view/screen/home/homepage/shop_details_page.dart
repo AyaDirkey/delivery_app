@@ -18,11 +18,13 @@ class ShopDetailsPage extends StatelessWidget {
       floatingActionButton: const CustomFloatingActionButton(),
       backgroundColor: AppColor.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFCC5E36),
-        foregroundColor: AppColor.white,
+        backgroundColor: AppColor.background,
+        foregroundColor: AppColor.primaryColor,
         centerTitle: true,
         title: Text("${controller.shopDetails!.name}"),
-        titleTextStyle: Theme.of(context).textTheme.titleLarge
+        titleTextStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
+          color: AppColor.primaryColor
+        )
       ),
       body: GetBuilder<ShopDetailsControllerImp>(
         builder: (controller) =>
@@ -36,7 +38,8 @@ class ShopDetailsPage extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(vertical: 20),
                     width: double.infinity,
                     child: Image.network(
-                      "${AppLink.imageShops}/${controller.shopDetails!.image}"
+                      "${AppLink.images}/${controller.shopDetails!.images?[0]["path"]}",
+                      fit: BoxFit.cover,
                     ),
                   ),
                   Text(

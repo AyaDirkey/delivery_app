@@ -23,7 +23,7 @@ class ShopsControllerImp extends ShopsController {
   getShops() async{
     statusRequest = StatusRequest.loading;
     update();
-    var response = await shopsData.getData();
+    var response = await shopsData.postData();
     print("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){

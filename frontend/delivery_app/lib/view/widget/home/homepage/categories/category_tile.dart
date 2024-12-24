@@ -50,7 +50,7 @@ class CategoryTile extends GetView<HomePageControllerImp> {
                     color:
                         index == controller.selectedCategory ? AppColor.primaryColor : AppColor.darkGray),
                 child: SvgPicture.network(
-                  "${AppLink.imageCategories}/${categoriesModel.image}",
+                  "${AppLink.images}/${categoriesModel.image}",
                   // ignore: deprecated_member_use
                   color: index == controller.selectedCategory ? AppColor.white : AppColor.gray,
                 )),

@@ -44,7 +44,7 @@ class HomePageControllerImp extends HomePageController {
   getCategories() async{
     statusRequest = StatusRequest.loading;
     update();
-    var response = await categoriesData.getData();
+    var response = await categoriesData.postData();
     //print("=============================== Controller categories $response ");
     statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){

@@ -1,7 +1,10 @@
 class ProductModel {
   int? id;
   String? name;
-  String? image;
+  String? nameAr;
+  String? description;
+  String? descriptionAr;
+  List? images;
   double? price;
   double? discount;
   int? quantity;
@@ -11,7 +14,10 @@ class ProductModel {
   ProductModel(
     {this.id,
     this.name,
-    this.image,
+    this.images,
+    this.nameAr,
+    this.description,
+    this.descriptionAr,
     this.price,
     this.discount,
     this.quantity}
@@ -20,7 +26,10 @@ class ProductModel {
   ProductModel.fromJson(Map json) {
     id = json['id'];
     name = json['name'];
-    image = json['image'];
+    nameAr = json['arabic_name'];
+    description = json['description'];
+    descriptionAr = json['arabic_description'];
+    images = json['images'];
     price = json['price'].toDouble();
     discount = json['discount'].toDouble();
     quantity = json['quantity'];
@@ -32,7 +41,10 @@ class ProductModel {
     final Map data = {};
     data['id'] = id;
     data['name'] = name;
-    data['image'] = image;
+    data['arabic_name'] = nameAr;
+    data['description'] = description;
+    data['arabic_description'] = descriptionAr;
+    data['images'] = images;
     data['price'] = price;
     data['discount'] = discount;
     data['quantity'] = quantity;
