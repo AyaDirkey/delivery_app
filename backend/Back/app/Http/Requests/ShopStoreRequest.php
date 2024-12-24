@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use App\Permissions\Abilities;
 class ShopStoreRequest extends FormRequest
 {
     /**
@@ -11,7 +11,7 @@ class ShopStoreRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->tokenCan(Abilities::ADMIN);
     }
 
     /**

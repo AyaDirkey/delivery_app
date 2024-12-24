@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Products;
 
 use Illuminate\Foundation\Http\FormRequest;
-
-class ProductStoreRequest extends FormRequest
+use App\Permissions\Abilities;
+class ProductUpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->tokenCan(Abilities::ADMIN);
     }
 
     /**
@@ -22,6 +22,7 @@ class ProductStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'id' => ['required', 'exists:products,id'],
             'name' => ['required', 'string'],
             'arabic_name' => ['required', 'string'],
             'description' => ['required', 'string'],

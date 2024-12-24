@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\NumberLoginUserRequest;
-use App\Http\Requests\EmailLoginUserRequest;
-use App\Http\Requests\RegisterUserRequest;
+use App\Http\Requests\Auth\EmailLoginUserRequest;
+use App\Http\Requests\Auth\RegisterUserRequest;
+use App\Http\Requests\Auth\NumberLoginUserRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Permissions\Abilities;
 use App\Notifications\EmailVerificationNotification;
-use Session;
 
 class AuthController extends APIController
 {
@@ -30,7 +29,7 @@ class AuthController extends APIController
             [
                 'token' => $user->createToken
                 (
-                    'user token',
+                    'user token for ' . $user->first_name,
                     $abilities,
                     now()->addMonth()
                 )->plainTextToken,
@@ -53,7 +52,7 @@ class AuthController extends APIController
             [
                 'token' => $user->createToken
                 (
-                    'user token',
+                    'user token for ' . $user->first_name,
                     $abilities,
                     now()->addMonth()
                 )->plainTextToken,
@@ -91,7 +90,7 @@ class AuthController extends APIController
             __("account created successfully"),
             [
                 'token' => $user->createToken(
-                    'user token',
+                    'user token for ' . $user->first_name,
                     $abilities,
                     now()->addMonth()
                 )->plainTextToken,

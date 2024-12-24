@@ -7,8 +7,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Illuminate\Http\Request;
-use App\Http\Requests\ProductStoreRequest;
-use App\Http\Requests\ProductUpdateRequest;
+use App\Http\Requests\Products\ProductStoreRequest;
+use App\Http\Requests\Products\ProductUpdateRequest;
+use App\Http\Requests\Products\ProductDeleteRequest;
 use App\Models\Product;
 use App\Models\Shop;
 use App\Models\Category;
@@ -19,7 +20,6 @@ class ProductController extends APIController
 {
     public function index(Request $request)
     {
-        // Manually check for the Authorization header and set the user context 
         $user_id = $this->checkUserID($request);
         $products = Product::with(['images', 'category', 'shop'])
             ->leftjoin('break_tables', function ($join) use ($user_id) {
@@ -60,9 +60,6 @@ class ProductController extends APIController
 
     public function store(ProductStoreRequest $request)
     {
-        if ($request->user()->tokenCan(Abilities::USER)) {
-            return $this->error('unauthorized', 304);
-        }
 
         $attributes = $request->validate($request->rules());
         $shop = Shop::where('name', $request->input('shop_name'))->first();
@@ -88,9 +85,15 @@ class ProductController extends APIController
     public function update(ProductUpdateRequest $request)
     {
         $attributes = $request->validate($request->rules());
+        $shop = Shop::where('name', $request->input('shop_name'))->first();
+        $category = Category::where('name', $request->input('category_name'))->first();
+        $attributes['shop_id'] = $shop->id;
+        $attributes['category_id'] = $category->id;
+        $attributes = collect($attributes)->forget(['shop_name', 'category_name'])->toArray();
         $this->removeImages('product_id', $request->id);
         $this->addImages($request->images, 'product_id', $request->id, 'products');
-        $product = Product::where('product_id', $request->id)->update($attributes);
+        Product::where('id', $request->id)->update($attributes);
+        $product = Product::firstWhere('id', '=', $request->id);
         return $this->ok(
             __('product updated successfully'),
             $product
@@ -100,9 +103,9 @@ class ProductController extends APIController
 
 
 
-    public function destroy(Request $request)
+    public function destroy(ProductDeleteRequest $request)
     {
-        $product = Product::firstWhere('id', $request->product_id);
+        $product = Product::firstWhere('id', $request->id);
 
         $this->removeImages('product_id', $product->id);
         $product->delete();

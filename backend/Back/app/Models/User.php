@@ -42,4 +42,8 @@ class User extends Authenticatable implements MustVerifyEmail
     public function images() {
         return $this->hasMany(Image::class,'user_id');
     }
+
+    public function favourites(){
+        return $this->belongsToMany(Product::class, 'break_tables', 'user_id', 'product_id')->with('images');
+    }
 }

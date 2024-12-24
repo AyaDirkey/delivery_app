@@ -1,21 +1,20 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\PersonalAccessToken;
-use Illuminate\Http\Request;
 
 class NumberLoginUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
-    public function authorize(Request $request): bool
+    public function authorize(): bool
     {
-        if ($request->hasHeader('Authorization')) { 
-            $token = str_replace('Bearer ', '', $request->header('Authorization')); 
+        if ($this->hasHeader('Authorization')) { 
+            $token = str_replace('Bearer ', '', $this->header('Authorization')); 
             $accessToken = PersonalAccessToken::findToken($token); 
             if ($accessToken) { 
                 Auth::setUser($accessToken->tokenable); 

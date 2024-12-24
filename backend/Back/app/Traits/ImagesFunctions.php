@@ -4,7 +4,7 @@ namespace App\Traits;
 use App\Models\Image;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\UsesFunction;
-trait Images{
+trait ImagesFunctions{
 
     protected function addImages($images,$key,$value,$pathName){
         if(is_null($images)){

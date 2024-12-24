@@ -3,14 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Services\ImagesService;
+use App\Traits\ImagesFunctions;
+use App\Traits\LocationFunctions;
+use App\Traits\Responses;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\PersonalAccessToken;
-use App\Traits\Responses;
-use App\Traits\Images;
 class APIController extends Controller
 {
     use Responses;
-    use Images;
+    use ImagesFunctions;
+    use LocationFunctions;
     /*protected $imagesService;
 
     public function __construct(ImagesService $imagesService){

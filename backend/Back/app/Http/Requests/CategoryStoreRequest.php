@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use App\Rules\Language;
 use Illuminate\Foundation\Http\FormRequest;
-
+use App\Permissions\Abilities;
 class CategoryStoreRequest extends FormRequest
 {
     /**
@@ -12,7 +12,7 @@ class CategoryStoreRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->tokenCan(Abilities::ADMIN);
     }
 
     /**
@@ -23,8 +23,8 @@ class CategoryStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', new Language('en')],
-            'arabic_name' => ['required', 'string', new Language('ar')],
+            'name' => ['required', 'string'],
+            'arabic_name' => ['required', 'string'],
         ];
     }
 }

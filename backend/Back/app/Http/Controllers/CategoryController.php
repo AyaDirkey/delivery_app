@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Category;
 use App\Models\Image;
+use App\Permissions\Abilities;
 use App\Models\Product;
 use Exception;
 use App\Http\Requests\CategoryStoreRequest;
@@ -30,25 +31,25 @@ class CategoryController extends APIController
                 404
             );
         }
-        if ($category) {
-            $user_id = $this->checkUserID($request);
-            $products = Product::where('category_id', '=', $request->id)
-            ->with(['images','shop'])
-            ->leftjoin('break_tables', function ($join) use ($user_id) {
-                $join->on('products.id', '=', 'break_tables.product_id')
-                ->where('break_tables.user_id', '=', $user_id);
-            })
-            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
-            ->paginate(10);
-            //return $this->ok('',$category);
-            return $this->ok(
-                __('category details sent'),
-                [
-                    'category' => $category,
-                    'products' => $products,
-                ]
-            );
-        }
+        
+        $user_id = $this->checkUserID($request);
+        $products = Product::where('category_id', '=', $request->id)
+        ->with(['images','shop'])
+        ->leftjoin('break_tables', function ($join) use ($user_id) {
+            $join->on('products.id', '=', 'break_tables.product_id')
+            ->where('break_tables.user_id', '=', $user_id);
+        })
+        ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
+        ->paginate(10);
+        //return $this->ok('',$category);
+        return $this->ok(
+            __('category details sent'),
+            [
+                'category' => $category,
+                'products' => $products,
+            ]
+        );
+    
         
     }
 
@@ -57,6 +58,9 @@ class CategoryController extends APIController
 
     public function store(CategoryStoreRequest $request)
     {
+        if ($request->user()->tokenCan(Abilities::USER)) {
+            return $this->error('unauthorized', 304);
+        }
         $attributes = $request->validate($request->rules());
         $category = Category::create($attributes);
         

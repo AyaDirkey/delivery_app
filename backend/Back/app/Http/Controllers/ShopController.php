@@ -54,7 +54,9 @@ class ShopController extends APIController
 
     public function store(ShopStoreRequest $request)
     {
-        
+        if ($request->user()->tokenCan(Abilities::USER)) {
+            return $this->error('unauthorized', 304);
+        }
         $attributes = $request->validate($request->rules());
         $shop = Shop::create($attributes);
         $this->addImages($request->images, 'shop_id', $shop->id,'shops');
