@@ -18,6 +18,7 @@ class UserController extends APIController
         'product_id'=>null,
         'order_id'=>null,
         'quantity'=>null,
+        'product_price'=>null
     ];
 
 

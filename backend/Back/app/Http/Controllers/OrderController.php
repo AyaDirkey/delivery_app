@@ -1,6 +1,10 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Orders\CancelOrderRequest;
+use App\Http\Requests\Orders\ShowOrderRequest;
+use App\Http\Requests\Orders\StoreOrderRequest;
+use App\Http\Requests\Orders\UpdateOrderStatusRequest;
 use App\Models\Location;
 use App\Permissions\Abilities;
 use Exception;
@@ -17,10 +21,11 @@ class OrderController extends APIController
         'product_id' => null,
         'order_id' => null,
         'quantity' => null,
+        'product_price'=> null
     ];
 
     public function index(Request $request){
-        if (!$request->user()->tokenCan(Abilities::USER)) {
+        if ($request->user()->tokenCan(Abilities::ADMIN)) {
             $orders=Order::paginate(10);
             return $this->ok(
                 __('orders sent successfully'),
@@ -35,201 +40,85 @@ class OrderController extends APIController
         );
     }
 
-     
-    public function store(Request $request)
-    {
-        if ($request->user()->tokenCan(Abilities::ADMIN)) {
-            return response()->json([
-                'message' => __("you're not authorized"),
-            ], 403);
-        }
-
-        $totalPrice = 0;
-        $totalDiscount = 0;
-        $total_delivery_cost = 0;
-
-
-        foreach ($request->data['products'] as $product_quantity) {
-
-            $product = Product::firstWhere('id', $product_quantity['product_id']);
-
-            if ($product->quantity < $product_quantity['quantity']) {
-                return response()->json([ 'message' => __("you're ordering more quantity than exists"),], 400);
-            }
-
-            $discountedAmount = $product->price * ($product->discount / 100);
-            $discountedPrice = $product->price - $discountedAmount;
-            $totalProductPrice = $product_quantity['quantity'] * $discountedPrice;
-            $totalPrice += $totalProductPrice;
-            $totalDiscount += $product_quantity['quantity'] * $discountedAmount;
-
-
-            $productsDetails[] = [
-                'product_name' => $product->name,
-                'product_price' => $product->price,
-                'discount' => $product->discount . '%'
-            ];
-        }
-        $total_delivery_cost=20;
-
-        $locationAttributes = [
-            'longitude' => $request->data['longitude'],
-            'langitude' => $request->data['langitude'],
-            'city' => $request->data['location']['city'],
-            'street' => $request->data['location']['street']
-        ];
-        $location = Location::firstOrCreate($locationAttributes);
-
-        $user = User::find($request->user()->id);
-
-        $attributes = [
-            'user_id' => $user->id,
-            'total_price' => $totalPrice,
-            'total_delivery_cost' => $total_delivery_cost, 
-            'location_id' => $location->id,
-        ];
-
-
-        $order = Order::create($attributes);
-
-        foreach ($request->data['products'] as $product_quantity) {
-            $attributes = self::DEFAULTS;
-            $attributes['product_id'] = $product_quantity['product_id'];
-            $attributes['quantity'] = $product_quantity['quantity'];
-            $attributes['order_id'] = $order->id;
-            $product = Product::firstWhere('id', $attributes['product_id']);
-            $product->quantity -= $attributes['quantity'];
-            $product->save();
-            BreakTable::create($attributes);
-        }
-
-        return $this->ok(
-            __('order added'),
-            [
-                'user_name' => $user->first_name,
-                'product' => $productsDetails,
-                'total_delivery_cost' => $total_delivery_cost ,
-                'total_discount' => $totalDiscount,
-                'total_price' => $totalPrice,
-                'delivery_location' => $location
-            ]
-        );
-    }
-
-
-
-
-    public function show(Request $request)
+    public function show(ShowOrderRequest $request)
     {
 
-        $order = Order::firstWhere('id', $request->input('data.id'));
+        $order = Order::firstWhere('id', $request->id);
 
-        if ($request->user()->tokenCan(Abilities::USER)) {
-            if ($order->user_id != $request->user()->id) {
-                return $this->error(
-                    __("you're not authorized"),
-                    403
-                );
-            }
-        }
+        $relations = BreakTable::where('order_id', $request->id)->get();
 
-        $breakTable = BreakTable::where('order_id', $request->input('data.id'))->get();
+        $products = $this->orderProducts($relations);
 
-        $products = [];
-        $totalPrice = 0;
-        foreach ($breakTable as $entry) {
-            $product = Product::firstWhere('id', $entry->product_id);
-            if ($product) {
-                $discountedAmount = $product->price * ($product->discount / 100);
-                $discountedPrice = $product->price - $discountedAmount;
-                $totalProductPrice = $entry->quantity * $discountedPrice;
-                $totalPrice += $totalProductPrice;
-                $products[] = [
-                    'name' => $product->name,
-                    'quantity' => $entry->quantity,
-                    'originalPrice' => $product->price,
-                    'discountPrice' => $product->discount . '%',
-                    'product_price_after_discount' => $discountedPrice
-                ];
-            } else {
-                return $this->error(
-                    __("product not found"),
-                    404
-                );
-            }
-        }
-
-        $totalPrice = round($totalPrice);
         $location = Location::firstWhere('id', $order->location_id);
 
         return $this->ok(
             __('order details sent'),
             [
-                'status' => $order->status,
-                'totalPrice' => $totalPrice,
+                'order' => $order,
                 'location' => $location,
                 'products' => $products
             ]
         );
     }
 
+    public function store(StoreOrderRequest $request)
+    {
+        $check=$this->checkQuantity($request->products);
+        if(!$check['available']){
+            return $this->message(
+                __("you're ordering more quantity than available"),
+                0,
+            );
+        }
+        $attributes['pay_method']=$request->pay_method;
+        $attributes['status']='Pending';
+        $attributes['location_id']=$this->location($request->location);
+        $attributes['user_id']=$request->user()->id;
+        $attributes['total_price']=$check['total_price'];
+
+        $order = Order::create($attributes);
+        
+        $this->bookProducts($request->products,$order->id);
+
+        return $this->ok(
+            __('order added'),
+            $order,
+            1
+        );
+    }
 
 
-
-    public function destory(Request $request)
+    public function cancel(CancelOrderRequest $request)
     {
 
-        $order = Order::firstWhere('id', $request->input('data.id'));
+        $order = Order::with('relations')->firstWhere('id', $request->id);
 
-        if ($request->user()->tokenCan(Abilities::USER)) {
-            if ($order->user_id != $request->user()->id) {
-                return $this->error(
-                    __("you're not authorized"),
-                    403
-                );
-            }
-        }
+        $this->cancelBookedProducts($order->relations);
 
-
-        $order_id = $order->id;
-        $order_user_id = $order->user_id;
-
-        $breakTable = BreakTable::where('order_id', $order_id)->get();
-
-        foreach ($breakTable as $entry) {
-            $product = Product::firstWhere('id', $entry->product_id);
-            $product->quantity += $entry->quantity;
-            $product->save();
-            $entry->delete();
-        }
-
+        $message=$order->pay_method=='Cash'? "order canceled" : "order canceled, and money returned back";
         $order->delete();
 
         return $this->message(
-            __("order canceled"),
+            $message,
+            1
         );
     }
 
 
 
-    public function updateOrderStatus(Request $request)
+    public function updateOrderStatus(UpdateOrderStatusRequest $request)
     {
         $order = Order::firstWhere('id', $request->input('data.order_id'));
 
-        try {
-            $order->status = $request->data['status'];
-            $order->save();
+        $order->status = $request->status;
+        /// send notification
+        $order->save();
 
-            return $this->ok(
-                __("order status updated successfully"),
-                $order
-            );
-        } catch (Exception $e) {
-            return response()->json([
-                'message' => __("status value is not one of these values [Pending,Canceled,delivering,deliverd]"),
-
-            ]);
-        }
+        return $this->ok(
+            __("order status updated successfully"),
+            $order,
+            1
+        );
     }
     
 

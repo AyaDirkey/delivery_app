@@ -6,7 +6,7 @@ use PHPUnit\Framework\Attributes\UsesFunction;
 
 trait Responses{
     
-    protected function ok($message, $data){
+    protected function ok($message, $data, $statusCode =200){
         return $this->success($message, $data, 200);
     }
     

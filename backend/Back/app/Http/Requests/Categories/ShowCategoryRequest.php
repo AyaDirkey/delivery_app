@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Categories;
 
 use Illuminate\Foundation\Http\FormRequest;
-use App\Permissions\Abilities;
-class ShopStoreRequest extends FormRequest
+
+class ShowCategoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return $this->user()->tokenCan(Abilities::ADMIN);
+        return true;
     }
 
     /**
@@ -22,10 +22,7 @@ class ShopStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string'],
-            'arabic_name' => ['required', 'string'],
-            'description' => ['required', 'string'],
-            'arabic_description' => ['required', 'string'],
+            'id' => ['required', 'exists:categories,id']
         ];
     }
 }

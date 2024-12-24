@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('break_tables', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable();
-            $table->foreignId('product_id')->nullable();
-            $table->foreignId('order_id')->nullable();
-            $table->double('quantity')->nullable();
+            $table->foreignId('user_id')->nullable()->default(null);
+            $table->foreignId('product_id')->nullable()->default(null);
+            $table->foreignId('order_id')->nullable()->default(null);
+            $table->double('quantity')->nullable()->default(null);
+            $table->double('product_price')->nullable()->default(null);
             $table->timestamps();
         });
     }

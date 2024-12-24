@@ -16,8 +16,8 @@ class Order extends Model
         'status',
         'total_price',
         'location_id', 
-        'total_delivery_cost',
-         'user_id',
+        'user_id',
+        'pay_method'
     ];
 
     protected $hidden = [
@@ -25,7 +25,6 @@ class Order extends Model
         'updated_at',
         'id' ,
         'location_id',
-      
     ];
 
     public function user(){
@@ -36,4 +35,11 @@ class Order extends Model
         return $this->belongsTo(Location::class , 'location_id');
     }
 
+    public function products() {
+        return $this->belongsToMany(Product::class, 'break_tables', 'order_id', 'product_id');
+    }
+
+    public function relations() {
+        return $this->hasMany(BreakTable::class, 'order_id');
+    }
 }

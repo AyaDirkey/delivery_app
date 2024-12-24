@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Auth\EmailLoginUserRequest;
 use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Requests\Auth\NumberLoginUserRequest;
+use App\Http\Requests\Auth\ResendCodeRequest;
+use App\Http\Requests\Auth\VerifyAccountRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -74,12 +76,6 @@ class AuthController extends APIController
     {
         $attributes = $request->validate($request->rules());
         $attributes['password'] = Hash::make($attributes['password']);
-        $user = User::firstWhere('number', $attributes['number']);
-        if ($user != null) {
-            return response()->json([
-                'message' => __("there is already an account with this number"),
-            ], 409);
-        }
         $otp=Rand(10000,99999);
         $attributes['otp']=$otp;
         $user = User::create($attributes);
@@ -99,19 +95,16 @@ class AuthController extends APIController
         );
     }
 
-    public function resendCode(Request $request){
-        if($request->user()->email_verified_at!=null){
-            return $this->message('account already verified');
-        }
+    public function resendCode(ResendCodeRequest $request){
         $otp=Rand(10000,99999);
         $user=User::firstWhere('id',$request->user()->id);
         $user->otp=$otp;
         $user->save();
         $user->notify(new EmailVerificationNotification($otp));
-        return $this->message('verification code sent again');
+        return $this->message('a new verification code is sent');
     }
 
-    public function verify(Request $request){
+    public function verify(VerifyAccountRequest $request){
         // Verify OTP 
         if ($request->otp == $request->user()->otp) { 
             // OTP is valid 
@@ -119,14 +112,16 @@ class AuthController extends APIController
             $user->email_verified_at=now();
             $user->save();
             return $this->ok(
-                'OTP verified successfully',
-                $user
+                'account verified successfully',
+                $user,
+                1
             );
         } 
         else { 
             // OTP is invalid 
             return $this->message(
-                'Invalid OTP'
+                'Invalid OTP',
+                0
             );
         }
     }

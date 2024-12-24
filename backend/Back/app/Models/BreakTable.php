@@ -19,7 +19,8 @@ class BreakTable extends Model
         'user_id',
         'product_id',
         'order_id',
-        'quantity'
+        'quantity',
+        'product_price'
     ];
 
     public function user(){

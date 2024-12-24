@@ -4,7 +4,7 @@ namespace App\Http\Requests\Products;
 
 use Illuminate\Foundation\Http\FormRequest;
 use App\Permissions\Abilities;
-class ProductUpdateRequest extends FormRequest
+class StoreProductRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -22,7 +22,6 @@ class ProductUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => ['required', 'exists:products,id'],
             'name' => ['required', 'string'],
             'arabic_name' => ['required', 'string'],
             'description' => ['required', 'string'],

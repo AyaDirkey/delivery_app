@@ -1,18 +1,17 @@
 <?php
 
-namespace App\Http\Requests\Products;
+namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
-use App\Permissions\Abilities;
 
-class ProductDeleteRequest extends FormRequest
+class VerifyAccountRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return $this->user()->tokenCan(Abilities::ADMIN);
+        return $this->user()->email_verified_at==null;
     }
 
     /**
@@ -23,7 +22,7 @@ class ProductDeleteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => ['required', 'exists:products,id']
+            'otp'=> ['required', 'string', 'min:5', 'max:5']
         ];
     }
 }

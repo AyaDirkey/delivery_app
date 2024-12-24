@@ -1,18 +1,17 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Auth;
 
-use App\Rules\Language;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Permissions\Abilities;
-class CategoryStoreRequest extends FormRequest
+
+class ResendCodeRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return $this->user()->tokenCan(Abilities::ADMIN);
+        return $this->user()->email_verified_at == null;;
     }
 
     /**
@@ -23,8 +22,7 @@ class CategoryStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string'],
-            'arabic_name' => ['required', 'string'],
+            //
         ];
     }
 }

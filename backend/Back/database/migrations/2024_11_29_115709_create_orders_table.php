@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->enum('status',['Pending','canceled','delivering','delivered'])->default('Pending');
+            $table->enum('status',['Pending','delivering','delivered'])->default('Pending');
+            $table->enum('pay_method',['Cash','Credit'])->default('Cash');
             $table->double('total_price');
-            $table->double('total_delivery_cost')->default(0);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('location_id');
             $table->timestamps();

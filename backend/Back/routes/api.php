@@ -16,6 +16,7 @@ Route::post('/email_login', [AuthController::class, 'emailLogin']);
 Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::middleware('auth:sanctum')->post('/verify', [AuthController::class, 'verify']);
+Route::middleware('auth:sanctum')->post('/resend', [AuthController::class, 'resendCode']);
 
 
 
@@ -30,7 +31,6 @@ Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::cl
     Route::post('/favourites', 'favourites');
     Route::post('/favourites/add', 'addFavourite');
     Route::post('/favourites/remove', 'removeFavourite');
-    Route::post('/change', 'change');
 });
 
 
@@ -63,9 +63,9 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 
 //orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
-    Route::post('/', 'store');
-    Route::delete('/remove', 'destroy');
+    Route::post('/store', 'store');
+    Route::post('/cancel', 'cancel');
     Route::post('/show', 'show');
     Route::post('/update_order_status', 'updateOrderStatus');
-    Route::put('/update', 'update');
+    Route::post('/update', 'update');
 });

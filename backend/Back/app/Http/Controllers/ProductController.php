@@ -1,20 +1,14 @@
 <?php
 namespace App\Http\Controllers;
-use App\Permissions\Abilities;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\File;
+use App\Http\Requests\Products\ShowProductRequest;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Illuminate\Http\Request;
-use App\Http\Requests\Products\ProductStoreRequest;
-use App\Http\Requests\Products\ProductUpdateRequest;
-use App\Http\Requests\Products\ProductDeleteRequest;
+use App\Http\Requests\Products\StoreProductRequest;
+use App\Http\Requests\Products\UpdateProductRequest;
+use App\Http\Requests\Products\DeleteProductRequest;
 use App\Models\Product;
 use App\Models\Shop;
 use App\Models\Category;
-use Laravel\Sanctum\PersonalAccessToken;
-use Exception;
 
 class ProductController extends APIController
 {
@@ -28,7 +22,6 @@ class ProductController extends APIController
             })
             ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
             ->paginate(10);
-        //$products = Product::paginate(10);
         return $this->ok(
             __('products sent'),
             $products
@@ -38,7 +31,7 @@ class ProductController extends APIController
 
 
 
-    public function show(Request $request)
+    public function show(ShowProductRequest $request)
     {
         $user_id = $this->checkUserID($request);
         $product = Product::where('products.id', '=', $request->id)
@@ -58,7 +51,7 @@ class ProductController extends APIController
 
 
 
-    public function store(ProductStoreRequest $request)
+    public function store(StoreProductRequest $request)
     {
 
         $attributes = $request->validate($request->rules());
@@ -82,7 +75,7 @@ class ProductController extends APIController
 
 
 
-    public function update(ProductUpdateRequest $request)
+    public function update(UpdateProductRequest $request)
     {
         $attributes = $request->validate($request->rules());
         $shop = Shop::where('name', $request->input('shop_name'))->first();
@@ -103,13 +96,12 @@ class ProductController extends APIController
 
 
 
-    public function destroy(ProductDeleteRequest $request)
+    public function destroy(DeleteProductRequest $request)
     {
         $product = Product::firstWhere('id', $request->id);
 
-        $this->removeImages('product_id', $product->id);
-        $product->delete();
-
+        $product->quantity=-99999;
+        $product->save();
         return $this->message(__('product deleted'));
     }
 

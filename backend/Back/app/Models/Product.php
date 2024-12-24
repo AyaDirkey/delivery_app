@@ -44,4 +44,5 @@ class Product extends Model
     public function images() {
         return $this->hasMany(Image::class, 'product_id');
     }
+
 }

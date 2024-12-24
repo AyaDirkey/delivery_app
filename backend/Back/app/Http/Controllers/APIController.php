@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\ImagesService;
 use App\Traits\ImagesFunctions;
 use App\Traits\LocationFunctions;
+use App\Traits\ProductsFunctions;
 use App\Traits\Responses;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -13,6 +14,7 @@ class APIController extends Controller
     use Responses;
     use ImagesFunctions;
     use LocationFunctions;
+    use ProductsFunctions;
     /*protected $imagesService;
 
     public function __construct(ImagesService $imagesService){
