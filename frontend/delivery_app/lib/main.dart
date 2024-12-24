@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
     LocaleController controller = Get.put(LocaleController());
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'Delivery',
       translations: AppTranslation(),
       locale: controller.language,
       theme: controller.appTheme,
