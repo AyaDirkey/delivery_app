@@ -17,7 +17,8 @@ class CategoryTile extends GetView<HomePageControllerImp> {
   Widget build(BuildContext context) {
     CategoryProductsControllerImp categoryController =
         Get.put(CategoryProductsControllerImp());
-    return SizedBox(
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 5),
       height: 100,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -26,8 +27,7 @@ class CategoryTile extends GetView<HomePageControllerImp> {
             onTap: () {
               if (index != controller.selectedCategory) {
                 controller.setSelectedCategory(index);
-                categoryController.setCategoryDetails(
-                    categoriesModel);
+                categoryController.setCategoryDetails(categoriesModel);
               } else {
                 controller.setSelectedCategory(-1);
                 categoryController.setCategoryDetails(null);
@@ -38,10 +38,16 @@ class CategoryTile extends GetView<HomePageControllerImp> {
                 width: 60,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        blurRadius: 3,
+                        color: AppColor.black.withOpacity(0.4), 
+                        offset: const Offset(0, 4))
+                    ],
                     borderRadius: BorderRadius.circular(30),
                     color: index == controller.selectedCategory
                         ? AppColor.primaryColor
-                        : AppColor.darkGray),
+                        : AppColor.white),
                 child: categoriesModel.images!.isNotEmpty
                     ? SvgPicture.network(
                         "${AppLink.images}/${categoriesModel.images![0]["path"]}",
@@ -50,12 +56,12 @@ class CategoryTile extends GetView<HomePageControllerImp> {
                             ? AppColor.white
                             : AppColor.gray,
                       )
-                    : Center(child: Text(
-              "image not found",
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontStyle: FontStyle.italic
-              )
-            ))),
+                    : Center(
+                        child: Text("image not found",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(fontStyle: FontStyle.italic)))),
           ),
           const SizedBox(
             height: 10,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/signup_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/valid_input.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
 import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
@@ -17,7 +18,7 @@ class SignUp extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(SignUpControllerImp());
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColor.background,
       appBar: const CustomAppBar(),
       body: GetBuilder<SignUpControllerImp>(
         builder: (controller) => 

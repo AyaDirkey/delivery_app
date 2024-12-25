@@ -11,15 +11,39 @@ class ShopTile extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 20),
+      margin: const EdgeInsets.only(bottom: 10, right: 5, left: 5),
+      decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: AppColor.background,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColor.black.withOpacity(0.4), 
+                    offset: const Offset(0, 2), 
+                    blurRadius: 5,
+                    spreadRadius: 2, 
+                  )
+                ]
+      ),
+    
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: Stack(
           children: [
             Container(
              padding: const EdgeInsets.all(10),
-              color: AppColor.darkGray,
               width: double.infinity,
+             decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: AppColor.white,
+                // boxShadow: [
+                //   BoxShadow(
+                //     color: AppColor.black.withOpacity(0.2), 
+                //     offset: const Offset(0, 4), 
+                //     blurRadius: 0.2,
+                //     spreadRadius: 0, 
+                //   )
+                // ]
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,

@@ -9,10 +9,11 @@ class ShopsData {
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-  showShop(String id) async{
+  showShop(int id, String token) async{
     var response = await crud.postData(AppLink.showshop, {
-      "id" : id
-    });
+      "id" : "$id"
+    ,}, token: token);
+    print("token *************** $token");
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 }

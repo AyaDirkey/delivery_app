@@ -18,7 +18,7 @@ class Login extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(LoginControllerImp());
     return  Scaffold(
-      backgroundColor: AppColor.black,
+      backgroundColor: AppColor.background,
       appBar: const CustomAppBar(),
       body: GetBuilder<LoginControllerImp>(
         builder: (controller) => HandlingDataRequest(statusRequest: controller.statusRequest,

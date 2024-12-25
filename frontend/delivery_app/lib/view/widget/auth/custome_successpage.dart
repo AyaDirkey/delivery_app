@@ -17,7 +17,7 @@ class CustomeSuccesspage extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Container(
-        color: Colors.black,
+        color: AppColor.background,
         padding: const EdgeInsets.all(15),
         child: Column(children: [
           const Center(

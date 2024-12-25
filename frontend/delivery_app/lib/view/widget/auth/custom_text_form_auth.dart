@@ -34,13 +34,13 @@ class CustomTextFormAuth extends StatelessWidget {
           type == "email" ?  TextInputType.emailAddress :
           TextInputType.text,
         obscureText: obscureText == null || !obscureText!? false : true,
-        style: const TextStyle(
-          color: AppColor.gray
-        ),
+          style: const TextStyle(
+            color: AppColor.gray
+          ),
         cursorColor: AppColor.primaryColor,
         decoration: InputDecoration(
           hintText: hinttext,
-          hintStyle: const TextStyle(fontSize: 14,),
+          hintStyle: const TextStyle(fontSize: 14, color: AppColor.lightGray),
           floatingLabelBehavior: FloatingLabelBehavior.always,
           contentPadding:
               const EdgeInsets.symmetric(vertical: 5, horizontal: 30),

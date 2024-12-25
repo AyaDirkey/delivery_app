@@ -1,5 +1,6 @@
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
+import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/categories.dart';
 import 'package:frontend/data/model/categories_model.dart';
 import 'package:get/get.dart';
@@ -14,7 +15,8 @@ class CategoryProductsControllerImp extends CategoryProductsController{
   StatusRequest statusRequest= StatusRequest.none;
 
   CategoriesData categoriesData = CategoriesData(Get.find());
-
+  AppServices appServices = Get.find();
+  
   List productsList = [];
   CategoriesModel? categoriesModel;
 
@@ -26,7 +28,7 @@ class CategoryProductsControllerImp extends CategoryProductsController{
   getCategoryProducts() async{
     statusRequest = StatusRequest.loading;
     update();
-    var response = await categoriesData.showCategory("${categoriesModel!.id!}");
+    var response = await categoriesData.showCategory(categoriesModel!.id!,"${await appServices.getToken()}");
     print("=============================== Controller category $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){

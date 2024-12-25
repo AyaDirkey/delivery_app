@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/cartpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/data/model/product_model.dart';
-import 'package:frontend/view/widget/auth/custom_button.dart';
+import 'package:frontend/view/widget/custom_button.dart';
 import 'package:frontend/view/widget/home/cart/cart_product_list.dart';
 import 'package:frontend/view/widget/home/cart/custome_cart_price_container.dart';
 import 'package:get/get.dart';

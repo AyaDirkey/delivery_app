@@ -29,22 +29,26 @@ List<OnBoardingModel> onBoardingList = [
 List<BottomAppBarModel> bottomAppBarList = [
   BottomAppBarModel(
     title: "ba1".tr,
-    icon: Icons.home,
+    icon: Icons.home_outlined,
+    selectedIcon: Icons.home,
     widget: const HomePage(),
   ),
   BottomAppBarModel(
     title: "ba2".tr,
-    icon: Icons.favorite,
+    icon: Icons.favorite_outline,
+    selectedIcon: Icons.favorite,
     widget: const FavoritePage(),
   ),
   BottomAppBarModel(
     title: "ba3".tr,
-    icon: Icons.list_alt,
+    icon: Icons.list_alt_outlined,
+    selectedIcon: Icons.list_alt,
     widget: const OrdersPage(),
   ),
   BottomAppBarModel(
     title: "ba4".tr,
-    icon: Icons.account_circle,
+    icon: Icons.account_circle_outlined,
+    selectedIcon: Icons.account_circle,
     widget: const AccountPage(),
   ),
 ];

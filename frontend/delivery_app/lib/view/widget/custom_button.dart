@@ -20,8 +20,8 @@ class CustomButton extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.center,
               colors: [
-                isDisabled ?AppColor.darkGray: AppColor.redColor ,
-                isDisabled ?AppColor.darkGray:AppColor.primaryColor,
+                isDisabled ?AppColor.lightGray: AppColor.redColor ,
+                isDisabled ?AppColor.lightGray2:AppColor.primaryColor,
               ])),
       child: MaterialButton(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -31,7 +31,7 @@ class CustomButton extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium
-                ?.copyWith(color: isDisabled ? AppColor.lightGray: AppColor.white)),
+                ?.copyWith(color: isDisabled ? AppColor.gray: AppColor.white)),
       ),
     );
   }

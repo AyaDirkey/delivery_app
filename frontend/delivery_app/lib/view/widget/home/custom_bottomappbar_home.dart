@@ -12,7 +12,8 @@ class CustomBottomAppBarHome extends StatelessWidget{
   Widget build(BuildContext context) {
     return GetBuilder<HomeScreenControllerImp>(
       builder: (controller) => BottomAppBar(
-        color: AppColor.black,
+        shadowColor: AppColor.background,
+        color: AppColor.white,
         shape: const CircularNotchedRectangle(),
         notchMargin: 10,
         child: Row (children: [
@@ -22,7 +23,9 @@ class CustomBottomAppBarHome extends StatelessWidget{
               const Spacer() 
               : CustomButtonBottomAppbar(
                 textButton: bottomAppBarList[i].title!,
-                iconButton: bottomAppBarList[i].icon!,
+                iconButton: controller.currentPage == i 
+                  ? bottomAppBarList[i].selectedIcon!
+                  : bottomAppBarList[i].icon!,
                 onPressed: (){
                   controller.changePage(i);
                 },

@@ -3,9 +3,10 @@ import 'package:frontend/core/constant/color.dart';
 
 ThemeData themeEnglish = ThemeData(
   fontFamily: "Ariel", 
+  hintColor: AppColor.lightGray,
   textTheme: const TextTheme(
     headlineLarge: TextStyle(
-            color: AppColor.white,
+            color: AppColor.black,
             fontWeight: FontWeight.bold, 
             fontSize: 32),
     bodyMedium: TextStyle(
@@ -18,15 +19,15 @@ ThemeData themeEnglish = ThemeData(
               color: AppColor.lightGray,
               fontSize: 16),
     titleLarge: TextStyle(
-            color: AppColor.white,
+            color: AppColor.black,
             fontWeight: FontWeight.bold, 
             fontSize: 25),
     titleMedium: TextStyle(
-            color: AppColor.gray,
+            color: AppColor.black,
             fontWeight: FontWeight.bold, 
             fontSize: 25),
     titleSmall: TextStyle(
-            color: AppColor.gray,
+            color: AppColor.black,
             fontWeight: FontWeight.bold, 
             fontSize: 20),
   )

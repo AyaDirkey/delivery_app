@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/forgetpassword/forgetpassword_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/valid_input.dart'; 
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
 import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
@@ -18,7 +19,7 @@ class ForgetPassword extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: Container(
-       color: Colors.black,
+       color: AppColor.background,
         child: GetBuilder<ForgetPasswordControllerImp>(
           builder: (controller) =>HandlingDataRequest(statusRequest: controller.statusRequest,
             widget: Container(

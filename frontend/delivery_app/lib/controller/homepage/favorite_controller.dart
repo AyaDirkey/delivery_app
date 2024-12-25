@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
-import 'package:frontend/data/datasource/static/remote/home/favorite.dart';
+import 'package:frontend/data/datasource/static/remote/home/user.dart';
 import 'package:get/get.dart';
 
 abstract class FavoriteController extends GetxController{
@@ -10,7 +10,7 @@ abstract class FavoriteController extends GetxController{
   removeFavorite(int productid);
 }
 class FavoriteControllerImp extends FavoriteController {
-  FavoriteData favoriteData = FavoriteData(Get.find());
+  UserData userData = UserData(Get.find());
 
   AppServices appServices = Get.find();
 
@@ -27,10 +27,9 @@ class FavoriteControllerImp extends FavoriteController {
   addFavorite(int productid) async {
     statusRequest = StatusRequest.loading;
     update();
-    
-    var response = await favoriteData.addFavorite(
-      appServices.sharedPreference.getInt("user_id")!, productid, "${await appServices.getToken()}");
-    print("=============================== Controller shops $response ");
+    var response = await userData.addFavorite(
+      productid, "${await appServices.getToken()}");
+    print("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
       Get.rawSnackbar(
@@ -45,9 +44,9 @@ class FavoriteControllerImp extends FavoriteController {
     statusRequest = StatusRequest.loading;
     update();
     
-    var response = await favoriteData.removeFavorite(
-      appServices.sharedPreference.getInt("user_id")!, productid, "${await appServices.getToken()}");
-    print("=============================== Controller shops $response ");
+    var response = await userData.removeFavorite(
+      productid, "${await appServices.getToken()}");
+    print("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
       Get.rawSnackbar(

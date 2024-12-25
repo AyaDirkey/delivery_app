@@ -17,28 +17,42 @@ class CustomHomePageAppbBar extends GetView<HomePageControllerImp>{
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(top: 20),
+      margin: const EdgeInsets.only(top: 20, right: 5, left: 5),
       child: Row(
         children: [
           Expanded(
-            child: TextFormField(
-              controller: controller.searchController,
-              style: Theme.of(context).textTheme.labelMedium,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search,
-                  color: AppColor.primaryColor,),
-                hintText: searchHintText,
-                hintStyle: Theme.of(context).textTheme.labelMedium,
-                border: OutlineInputBorder(
-                  borderSide: BorderSide.none,
-                  borderRadius: BorderRadius.circular(30),
+            child: Container(
+              decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColor.black.withOpacity(0.4), 
+                  offset: const Offset(0, 3), 
+                  blurRadius: 4,
+                  spreadRadius: 1, 
                 ),
-                filled: true,
-                fillColor: AppColor.darkGray,
+              ],
               ),
-              onFieldSubmitted: (val){
-                print("*************************$val");
-              },
+              child: TextFormField(
+                controller: controller.searchController,
+                style: Theme.of(context).textTheme.labelMedium,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search,
+                    color: AppColor.primaryColor,),
+                  hintText: searchHintText,
+                  hintStyle: Theme.of(context).textTheme.labelMedium,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  filled: true,
+                  fillColor: AppColor.white,
+                ),
+                onFieldSubmitted: (val){
+                  print("*************************$val");
+                },
+              ),
             )
           ),
           IconButton(

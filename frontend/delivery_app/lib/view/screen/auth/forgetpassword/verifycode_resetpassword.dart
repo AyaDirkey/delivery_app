@@ -15,7 +15,7 @@ class VerfiyCodeResetPassword extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: Container(
-        color: AppColor.black,
+        color: AppColor.background,
         child: GetBuilder<VerifyCodeResetPasswordControllerImp>(
           builder: (controller) =>HandlingDataRequest(statusRequest: controller.statusRequest,
             widget: CustomeVerifypage(

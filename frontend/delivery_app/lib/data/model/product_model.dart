@@ -32,7 +32,7 @@ class ProductModel {
     this.shopModel}
   );
 
-  ProductModel.fromJson(Map json, {CategoriesModel? category, ShopModel? shop}) {
+  ProductModel.fromJson(Map json) {
     id = json['id'];
     name = json['name'];
     nameAr = json['arabic_name'];
@@ -44,20 +44,13 @@ class ProductModel {
     quantity = json['quantity'];
     demandedQuantity = json['demandedQuantity'];
     totalPrice = json['totalPrice'];
-    isFavorite = json['is_favorite'];
+    isFavorite = json['is_favourite'];
     if(json['category'] != null){
       categoriesModel = CategoriesModel.fromJson(json['category']);
-    }
-    else if(category != null){
-      categoriesModel = category;
     }
     if(json['shop'] != null){
       shopModel = ShopModel.fromJson(json['shop']);
     }
-    else if(shop != null){
-      shopModel = shop;
-    }
-
   }
 
   Map toJson(){
@@ -73,6 +66,7 @@ class ProductModel {
     data['quantity'] = quantity;
     data['demandedQuantity'] = demandedQuantity;
     data['totalPrice'] = totalPrice;
+    data['is_favourite'] = isFavorite;
     data['category'] = categoriesModel!.toJson();
     data['shop'] = shopModel!.toJson();
     return data;

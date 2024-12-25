@@ -22,12 +22,12 @@ class CustomButtonBottomAppbar extends StatelessWidget{
         children: [
           Icon(
             iconButton,
-            color: active ? AppColor.primaryColor :AppColor.gray, 
+            color: active ? AppColor.primaryColor :AppColor.lightGray, 
             size: 30,),
           Text(
             textButton, 
             style: TextStyle(
-              color: active ? AppColor.primaryColor :AppColor.gray,
+              color: active ? AppColor.primaryColor :AppColor.lightGray,
             ),)
         ],
       ),

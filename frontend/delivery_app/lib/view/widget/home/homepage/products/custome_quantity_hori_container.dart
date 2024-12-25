@@ -14,7 +14,7 @@ class CustomeQuantityHorizontalContainer extends StatelessWidget{
           builder: (controller) => Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30),
-            color: AppColor.darkGray,
+            color: AppColor.lightGray2,
           ),
           padding:const EdgeInsets.symmetric(vertical: 5),
           child: Center(

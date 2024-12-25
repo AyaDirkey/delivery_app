@@ -9,7 +9,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       centerTitle: true,
-      backgroundColor: AppColor.black,
+      backgroundColor: AppColor.background,
       iconTheme: const IconThemeData(
         color: AppColor.white,
       ),

@@ -13,7 +13,7 @@ class CustomeVerifypage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.black,
+      color: AppColor.background,
       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
       child: ListView(children: [
         const SizedBox(height: 20),

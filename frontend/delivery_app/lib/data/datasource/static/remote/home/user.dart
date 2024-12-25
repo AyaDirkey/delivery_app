@@ -8,4 +8,16 @@ class UserData {
     var response = await crud.postData(AppLink.favorites, {}, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
+  addFavorite(int productid, String token) async{
+    var response = await crud.postData(AppLink.addFavorite, {
+        "id" : productid,
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
+  removeFavorite(int productid, String token) async{
+    var response = await crud.postData(AppLink.removeFavorite, {
+        "id" : "$productid",
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
 }

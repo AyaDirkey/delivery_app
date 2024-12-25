@@ -24,10 +24,10 @@ class ProductTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      elevation: 2,
-      shadowColor: AppColor.gray,
+      elevation: 6,
+      shadowColor: AppColor.black,
       clipBehavior: Clip.antiAlias,
-      color: AppColor.darkGray,
+      color: AppColor.white,
       child: Stack(
         children: [
           Padding(
@@ -92,11 +92,11 @@ class ProductTile extends StatelessWidget {
               },
             ),
           )),
-          const Positioned(
+          Positioned(
               bottom: 35,
               right: 5,
               child: CustomeProductTileFav(
-                  // productid: productModel.id!,
+                  productModel: productModel,
                   ))
         ],
       ),

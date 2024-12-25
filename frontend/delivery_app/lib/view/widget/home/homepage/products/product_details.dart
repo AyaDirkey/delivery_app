@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/linkapi.dart';
-import 'package:frontend/view/widget/auth/custom_button.dart';
+import 'package:frontend/view/widget/custom_button.dart';
 import 'package:frontend/view/widget/home/homepage/products/custom_discount_container.dart';
 import 'package:frontend/view/widget/home/homepage/products/custome_quantity_hori_container.dart';
 import 'package:frontend/view/widget/home/homepage/products/cutome_product_price.dart';
@@ -45,7 +45,7 @@ class ProductDetails extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 10),
                     child: Text(
-                      "this is the description of the product blah blah this is just temporary till it is added ",
+                      "${controller.productDetails!.description}",
                       style: Theme.of(context).textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
@@ -107,11 +107,11 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
             decoration: const BoxDecoration(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                 gradient: LinearGradient(
-                    begin: Alignment.topLeft,
+                    begin: Alignment.centerLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      AppColor.darkGray,
                       AppColor.lightGray,
+                      AppColor.white,
                     ])),
           ),
         ),
@@ -119,8 +119,11 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
           bottom: 1,
           right: 20,
           left: 20,
-          child: Image.network(
-              "${AppLink.images}/${controller.productDetails!.images?[0]["path"]}"),
+          child: controller.productDetails!.images != null && controller.productDetails!.images!.isNotEmpty
+          ? Image.network(
+              "${AppLink.images}/${controller.productDetails!.images?[1]["path"]}"
+            )
+            : const Center(child: Text("image not found")),
         ),
         Visibility(
           visible: controller.productDetails!.discount != 0,

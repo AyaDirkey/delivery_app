@@ -15,7 +15,7 @@ class VerfiyCodeSignUp extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(),
       body: Container(
-        color: AppColor.black,
+        color: AppColor.background,
         child: GetBuilder<VerifyCodeControllerSignupImp>(
           builder: (controller) =>HandlingDataRequest(statusRequest: controller.statusRequest,
             widget:CustomeVerifypage(
