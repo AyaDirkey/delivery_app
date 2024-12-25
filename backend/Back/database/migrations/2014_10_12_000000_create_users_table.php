@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('number')->unique();
             $table->string('email')->unique(); 
             $table->string('otp')->nullable();
+            $table->string('password_otp')->nullable();
             $table->timestamp('email_verified_at')->nullable(); 
             $table->string('password');
             $table->boolean('is_admin')->default(false);

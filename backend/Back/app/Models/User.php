@@ -22,7 +22,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'location_id',
         'verification_code_expires_at',
-        'otp'
+        'otp',
+        'password_otp'
     ];
 
     protected $hidden = [

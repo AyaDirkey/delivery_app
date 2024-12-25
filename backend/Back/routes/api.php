@@ -2,22 +2,23 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
-use App\Http\Controllers\LocationController;
 
 //Auth 
-Route::post('/number_login', [AuthController::class, 'numberLogin']);
-Route::post('/email_login', [AuthController::class, 'emailLogin']);
-Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
-Route::post('/register', [AuthController::class, 'register']);
-Route::middleware('auth:sanctum')->post('/verify', [AuthController::class, 'verify']);
-Route::middleware('auth:sanctum')->post('/resend', [AuthController::class, 'resendCode']);
-
+Route::controller(AuthController::class)->group(function () {
+    Route::post('/number_login', 'numberLogin');
+    Route::post('/email_login', 'emailLogin');
+    Route::middleware('auth:sanctum')->post('/logout', 'logout');
+    Route::post('/register', 'register');
+    Route::middleware('auth:sanctum')->post('/verify', 'verify');
+    Route::middleware('auth:sanctum')->post('/resend', 'resendCode');
+    Route::post('/reset_password_code', 'resetPasswordCode');
+    Route::post('/reset_password', 'resetPassword');
+});
 
 
 

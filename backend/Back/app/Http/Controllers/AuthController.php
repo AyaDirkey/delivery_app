@@ -6,8 +6,9 @@ use App\Http\Requests\Auth\EmailLoginUserRequest;
 use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Requests\Auth\NumberLoginUserRequest;
 use App\Http\Requests\Auth\ResendCodeRequest;
+use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Http\Requests\Auth\VerifyAccountRequest;
-use App\Http\Requests\ResetPasswordCodeRequest;
+use App\Http\Requests\Auth\ResetPasswordCodeRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -136,7 +137,17 @@ class AuthController extends APIController
         return $this->message(__('a verification code is sent'));
     }
 
-    public function resetPassword(Request $request){
-
+    public function resetPassword(ResetPasswordRequest $request){
+        $user=User::firstWhere('email',$request->email);
+        if($user->password_otp!=$request->otp){
+            return $this->error(
+                __('invalid OTP'),
+                0
+            );
+        }
+        $user->password_otp=null;
+        $user->password = Hash::make($request->password);
+        $user->save();
+        return $this->message(__('password updated successfully'));
     }
 }
