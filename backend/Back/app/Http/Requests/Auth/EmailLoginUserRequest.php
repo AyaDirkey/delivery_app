@@ -31,7 +31,8 @@ class EmailLoginUserRequest extends FormRequest
     {
         return [
             'email' => ['required', 'string', 'email','exists:users,email'],
-            'password' => ['required', 'string', 'min:8']
+            'password' => ['required', 'string', 'min:8'],
+            'fcm_token' => ['sometimes', 'string']
         ];
     }
 }

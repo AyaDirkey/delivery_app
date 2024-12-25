@@ -27,6 +27,8 @@ class AuthController extends APIController
         }
 
         $user = User::firstWhere('number', $attributes['number']);
+        $user->fcm_token=$request->fcm_token;
+
         $abilities = Abilities::getAbilities($user);
         return $this->ok(
             __("login succesfully"),
@@ -50,6 +52,7 @@ class AuthController extends APIController
         }
 
         $user = User::firstWhere('email', $attributes['email']);
+        $user->fcm_token=$request->fcm_token;
         $abilities = Abilities::getAbilities($user);
         return $this->ok(
             __("login succesfully"),

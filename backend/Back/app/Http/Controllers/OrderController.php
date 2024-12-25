@@ -7,13 +7,20 @@ use App\Http\Requests\Orders\StoreOrderRequest;
 use App\Http\Requests\Orders\UpdateOrderStatusRequest;
 use App\Models\Location;
 use App\Permissions\Abilities;
+use App\Services\FirebaseService;
 use Illuminate\Http\Request;
 use App\Models\Order;
+use App\Models\User;
 use App\Models\BreakTable;
 
 class OrderController extends APIController
 {
 
+    protected $firebase;
+
+    public function __construct(FirebaseService $firebase){
+        $this->firebase =$firebase;
+    }
     public function index(Request $request){
         if ($request->user()->tokenCan(Abilities::ADMIN)) {
             $orders=Order::paginate(10);
@@ -97,9 +104,10 @@ class OrderController extends APIController
     public function updateOrderStatus(UpdateOrderStatusRequest $request)
     {
         $order = Order::firstWhere('id', $request->id);
-
+        $user = User::firstWhere('id',$order->user_id);
         $order->status = $request->status;
         /// send notification
+        $this->firebase->sendNotification($user->fcm_token, 'Order status updated', "your order status is now" . $request->status);
         $order->save();
 
         return $this->ok(

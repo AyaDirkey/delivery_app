@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('last_name');    
             $table->string('number')->unique();
             $table->string('email')->unique(); 
+            $table->string('fcm_token')->nullable(); 
             $table->string('otp')->nullable();
             $table->string('password_otp')->nullable();
             $table->timestamp('email_verified_at')->nullable(); 

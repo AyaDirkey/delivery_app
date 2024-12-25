@@ -33,6 +33,7 @@ class NumberLoginUserRequest extends FormRequest
         return [
             'number' => ['required', 'string', 'exists:users,number'],
             'password' => ['required', 'string', 'min:8'],
+            'fcm_token' => ['sometimes', 'string']
         ];
     }
 }

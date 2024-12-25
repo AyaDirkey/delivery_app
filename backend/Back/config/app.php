@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Facade;
-
+use app\Services\FirebaseService;
 return [
 
     /*
@@ -194,7 +194,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
 
-
+        App\Providers\FirebaseServiceProvider::class,
     ],
 
     /*
