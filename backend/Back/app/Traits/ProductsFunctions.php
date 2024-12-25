@@ -68,4 +68,8 @@ trait ProductsFunctions{
             $bt->delete();
         }
     }
+
+    protected function updateOrderProducts($products, $order_id){
+        
+    }
 }

@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\User\AddFavouriteRequest;
+use App\Http\Requests\User\RemoveFavouriteRequest;
 use App\Models\User;
-use App\Models\Location;
-use App\Models\Product;
 use App\Models\BreakTable;
 use Illuminate\Http\Request;
-use App\Http\Requests\UserUpdateRequest;
-use Illuminate\Support\Facades\Storage;
-use Session;
+use App\Http\Requests\User\UserUpdateRequest;
 
 class UserController extends APIController
 {
@@ -48,7 +46,7 @@ class UserController extends APIController
     }
 
 
-    public function addFavourite(Request $request){
+    public function addFavourite(AddFavouriteRequest $request){
         $user_id=$request->user()->id;
         $product_id=$request->id;
 
@@ -66,7 +64,7 @@ class UserController extends APIController
     }
 
     
-    public function removeFavourite(Request $request){
+    public function removeFavourite(RemoveFavouriteRequest $request){
         $user_id=$request->user()->id;
         $product_id = $request->id;
 
