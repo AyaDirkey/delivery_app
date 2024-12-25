@@ -60,7 +60,7 @@ class UserController extends APIController
         $attributes['user_id']=$user_id;
         $attributes['product_id']=$product_id;
         BreakTable::create($attributes);
-        return $this->message(__('product added to favourites'),);
+        return $this->message(__('product added to favourites'));
     }
 
     

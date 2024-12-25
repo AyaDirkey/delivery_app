@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->enum('status',['Pending','delivering','delivered'])->default('Pending');
-            $table->enum('pay_method',['Cash','Credit'])->default('Cash');
+            $table->enum('status',['pending','delivering','delivered'])->default('pending');
+            $table->enum('pay_method',['cash','credit'])->default('cash');
             $table->double('total_price');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('location_id');

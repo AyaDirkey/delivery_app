@@ -21,7 +21,7 @@ class AuthController extends APIController
         $attributes = $request->validate($request->rules());
 
         if (!Auth::attempt($attributes)) {
-            return $this->error(__("Invalid credentials"), 401);
+            return $this->error(__("Invalid credentials"), 0);
         }
 
         $user = User::firstWhere('number', $attributes['number']);
@@ -44,7 +44,7 @@ class AuthController extends APIController
         $attributes = $request->validate($request->rules());
 
         if (!Auth::attempt($attributes)) {
-            return $this->error(__("Invalid credentials"), 401);
+            return $this->error(__("Invalid credentials"), 0);
         }
 
         $user = User::firstWhere('email', $attributes['email']);
@@ -113,8 +113,7 @@ class AuthController extends APIController
             $user->save();
             return $this->ok(
                 'account verified successfully',
-                $user,
-                1
+                $user
             );
         } 
         else { 

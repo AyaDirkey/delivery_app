@@ -69,7 +69,4 @@ trait ProductsFunctions{
         }
     }
 
-    protected function updateOrderProducts($products, $order_id){
-        
-    }
 }
