@@ -1,11 +1,11 @@
 import 'package:frontend/core/class/crud.dart';
 import 'package:frontend/linkapi.dart';
 
-class MyfavoriteData {
+class UserData {
   Crud crud;
-  MyfavoriteData(this.crud);
-  getData(String token) async{
-    var response = await crud.getData(AppLink.favorite, token: token);
+  UserData(this.crud);
+  getFavorites(String token) async{
+    var response = await crud.postData(AppLink.favorites, {}, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 }

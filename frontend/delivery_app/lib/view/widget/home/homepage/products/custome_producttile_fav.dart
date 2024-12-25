@@ -19,7 +19,7 @@ class CustomeProductTileFav extends StatelessWidget {
           //   controller.setFavorite(productid, true);
           // }
         },
-        icon: Icon(
+        icon: const Icon(
           Icons.favorite_outline,
           // controller.isFavorite[productid]!
           // ? Icons.favorite_outline

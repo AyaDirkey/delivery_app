@@ -37,7 +37,9 @@ class ProductTile extends StatelessWidget {
                 Expanded(
                   child: CustomeProductTileImage(
                       image:
-                        "${AppLink.images}/${productModel.images?[0]["path"]}") 
+                        productModel.images == null || productModel.images!.isEmpty
+                        ? ""
+                        : "${AppLink.images}/${productModel.images?[0]["path"]}") 
                 ),
                 Expanded(
                     child: Container(
@@ -72,9 +74,9 @@ class ProductTile extends StatelessWidget {
             color: Colors.transparent,
             child: InkWell(
               onTap: () {
-                ProductDetailsControllerImp Controller =
+                ProductDetailsControllerImp controller =
                     Get.put(ProductDetailsControllerImp());
-                Controller.initialData(productModel);
+                controller.initialData(productModel);
                 //Get.toNamed(AppRoute.productDetailsPage, arguments: {"productDetails": productModel});
                 showModalBottomSheet(
                     isScrollControlled: true,

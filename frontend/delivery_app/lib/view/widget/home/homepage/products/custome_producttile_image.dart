@@ -14,16 +14,23 @@ class CustomeProductTileImage extends StatelessWidget {
         borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(20), topRight: Radius.circular(20)),
         child: Container(
-           color: AppColor.white,
-          // decoration: const BoxDecoration(
-          //     gradient: LinearGradient(
-          //         begin: Alignment.topCenter,
-          //         end: Alignment.bottomCenter,
-          //         colors: [
-          //           AppColor.lightGray, 
-          //           Colors.transparent
-          //         ])),
-          child: Image.network(
+          //  color: AppColor.white,
+          decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    AppColor.lightGray,
+                    AppColor.white, 
+                  ])),
+          child: image == ""
+            ? Center(child: Text(
+              "image not found",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontStyle: FontStyle.italic
+              )
+            ))
+            : Image.network(
             image,
             fit: BoxFit.contain,
           ),

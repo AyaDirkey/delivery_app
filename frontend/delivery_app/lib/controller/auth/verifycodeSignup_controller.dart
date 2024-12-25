@@ -29,7 +29,7 @@ class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {
     print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        if(response["message"] == "OTP verified successfully"){
+        if(response["status"] == 200){
           goToSuccessSignUp();
         }
         else{

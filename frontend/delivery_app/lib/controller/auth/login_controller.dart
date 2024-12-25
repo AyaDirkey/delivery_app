@@ -65,7 +65,7 @@ class LoginControllerImp extends LoginController {
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if (statusRequest == StatusRequest.success) {
-        if (response["message"] == "login succesfully") {
+        if (response["status"] == 200) {
           appServices.sharedPreference
               .setInt("user_id", response['data']['user']['id']);
           appServices.sharedPreference

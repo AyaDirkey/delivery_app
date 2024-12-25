@@ -11,7 +11,7 @@ class CategoriesData {
   }
 
    showCategory(String id) async{
-    var response = await crud.postData(AppLink.showCategories, {
+    var response = await crud.postData(AppLink.showCategory, {
       "id" : id
     });
     return response.fold((fnL) => fnL, (fnR) => fnR);

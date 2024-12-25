@@ -10,17 +10,18 @@ class AppLink {
   static const String signup = "$server/register";
   static const String verifyCode = "$server/verify";
 
-
-  //Home
   static const String categories = "$server/categories";
-  static const String showCategories = "$categories/show";
+  static const String showCategory = "$categories/show";
 
   static const String shops = "$server/shops";
+  static const String showshop = "$shops/show";
+
   static const String products = "$server/products";
 
-  static const String favorite = "$server/user/favourites";
-  static const String addFavorite = "$favorite/add";
-  static const String removeFavorite = "$favorite/remove";
+  static const String user = "$server/user";
+  static const String favorites = "$user/favourites";
+  static const String addFavorite = "$favorites/add";
+  static const String removeFavorite = "$favorites/remove";
 
 
 

@@ -55,7 +55,7 @@ class SignUpControllerImp extends SignUpController {
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
-        if(response["message"] == "account created successfully"){
+        if(response["status"] == 200){
           appServices.sharedPreference.setInt("user_id", response['data']['user']['id']);
           appServices.sharedPreference.setString("first_name", response['data']['user']['first_name']);
           appServices.sharedPreference.setString("last_name", response['data']['user']['last_name']);

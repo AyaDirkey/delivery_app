@@ -23,7 +23,7 @@ class ShopDetailsPage extends StatelessWidget {
         centerTitle: true,
         title: Text("${controller.shopDetails!.name}"),
         titleTextStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
-          color: AppColor.primaryColor
+          color: AppColor.white
         )
       ),
       body: GetBuilder<ShopDetailsControllerImp>(

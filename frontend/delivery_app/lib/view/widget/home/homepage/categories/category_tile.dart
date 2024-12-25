@@ -10,50 +10,52 @@ import 'package:get/get.dart';
 class CategoryTile extends GetView<HomePageControllerImp> {
   final int index;
   final CategoriesModel categoriesModel;
-  const CategoryTile({
-    super.key, 
-    required this.index, 
-    required this.categoriesModel
-  });
+  const CategoryTile(
+      {super.key, required this.index, required this.categoriesModel});
 
   @override
   Widget build(BuildContext context) {
-    CategoryProductsControllerImp categoryController = Get.put(CategoryProductsControllerImp());
+    CategoryProductsControllerImp categoryController =
+        Get.put(CategoryProductsControllerImp());
     return SizedBox(
       height: 100,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           InkWell(
-            onTap: (){
-                if(index != controller.selectedCategory){
-                  controller.setSelectedCategory(index);
-                  categoryController.setCategoryDetails(
-                    "${categoriesModel.name}", 
-                    categoriesModel.id!
-                  );
-                }
-                else {
-                  controller.setSelectedCategory(-1);
-                  categoryController.setCategoryDetails(
-                    "", 
-                    -1
-                  );
-                }
-              },
+            onTap: () {
+              if (index != controller.selectedCategory) {
+                controller.setSelectedCategory(index);
+                categoryController.setCategoryDetails(
+                    categoriesModel);
+              } else {
+                controller.setSelectedCategory(-1);
+                categoryController.setCategoryDetails(null);
+              }
+            },
             child: Container(
                 height: 60,
                 width: 60,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
-                    color:
-                        index == controller.selectedCategory ? AppColor.primaryColor : AppColor.darkGray),
-                child: SvgPicture.network(
-                  "${AppLink.images}/${categoriesModel.image}",
-                  // ignore: deprecated_member_use
-                  color: index == controller.selectedCategory ? AppColor.white : AppColor.gray,
-                )),
+                    color: index == controller.selectedCategory
+                        ? AppColor.primaryColor
+                        : AppColor.darkGray),
+                child: categoriesModel.images!.isNotEmpty
+                    ? SvgPicture.network(
+                        "${AppLink.images}/${categoriesModel.images![0]["path"]}",
+                        // ignore: deprecated_member_use
+                        color: index == controller.selectedCategory
+                            ? AppColor.white
+                            : AppColor.gray,
+                      )
+                    : Center(child: Text(
+              "image not found",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontStyle: FontStyle.italic
+              )
+            ))),
           ),
           const SizedBox(
             height: 10,

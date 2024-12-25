@@ -1,12 +1,13 @@
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/data/datasource/static/remote/home/categories.dart';
+import 'package:frontend/data/model/categories_model.dart';
 import 'package:get/get.dart';
 
 abstract class CategoryProductsController extends GetxController{
   initialData();
   getCategoryProducts(); 
-  setCategoryDetails(String name, int id);
+  setCategoryDetails(CategoriesModel? category);
 }
 
 class CategoryProductsControllerImp extends CategoryProductsController{
@@ -15,19 +16,17 @@ class CategoryProductsControllerImp extends CategoryProductsController{
   CategoriesData categoriesData = CategoriesData(Get.find());
 
   List productsList = [];
-  String? categoryName;
-  int? categoryId;
+  CategoriesModel? categoriesModel;
 
   @override
   initialData(){
-    categoryName = "";
-    categoryId = -1;
   }
+
   @override
   getCategoryProducts() async{
     statusRequest = StatusRequest.loading;
     update();
-    var response = await categoriesData.showCategory("${categoryId!}");
+    var response = await categoriesData.showCategory("${categoriesModel!.id!}");
     print("=============================== Controller category $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
@@ -44,10 +43,9 @@ class CategoryProductsControllerImp extends CategoryProductsController{
   }
   
   @override
-  setCategoryDetails(String name, int id) {
-    categoryName = name;
-    categoryId = id;
-    if(categoryName != "" || categoryId != -1){
+  setCategoryDetails(CategoriesModel? category) {
+    categoriesModel = category;
+    if(categoriesModel != null){
       productsList.clear();
       getCategoryProducts();
     }

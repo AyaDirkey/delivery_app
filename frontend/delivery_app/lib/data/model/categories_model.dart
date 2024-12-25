@@ -1,25 +1,25 @@
 class CategoriesModel {
   int? id;
   String? name;
-  String? image;
+  List? images;
 
   CategoriesModel(
     {this.id,
     this.name,
-    this.image}
+    this.images}
   );
 
   CategoriesModel.fromJson(Map json) {
     id = json['id'];
     name = json['name'];
-    image = json['images'][0]["path"];
+    images = json['images'];
   }
 
   Map toJson(){
     final Map data = {};
     data['id'] = id;
     data['name'] = name;
-    data['images'] = {image};
+    data['images'] = images;
     return data;
   }
 
