@@ -31,7 +31,7 @@ class CategoryController extends APIController
                 $join->on('products.id', '=', 'break_tables.product_id')
                     ->where('break_tables.user_id', '=', $user_id);
             })
-            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
+            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
             ->paginate(10);
         //return $this->ok('',$category);
         return $this->ok(

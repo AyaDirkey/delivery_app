@@ -22,7 +22,7 @@ class ShopController extends APIController
 
     public function show(ShowShopRequest $request)
     {
-        $shop = Shop::find($request->data['id']);
+        $shop = Shop::find($request->id);
 
         $user_id = $this->checkUserID($request);
         $products = Product::where('shop_id', '=', $request->id)
@@ -31,7 +31,7 @@ class ShopController extends APIController
             $join->on('products.id', '=', 'break_tables.product_id')
             ->where('break_tables.user_id', '=', $user_id);
         })
-        ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as isFavourite'))
+        ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
         ->paginate(10);
         return $this->ok(
             __('shop details sent'),
