@@ -25,7 +25,7 @@ class ShopController extends APIController
         $shop = Shop::find($request->id);
 
         $user_id = $this->checkUserID($request);
-        $products = Product::with(['images','category'])
+        $products = Product::with(['images','category','shop'])
         ->where('shop_id', '=', $request->id)
         ->where('products.quantity', '>', 0)
         ->leftjoin('break_tables', function ($join) use ($user_id) {

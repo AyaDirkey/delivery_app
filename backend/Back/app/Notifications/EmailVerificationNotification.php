@@ -19,8 +19,8 @@ class EmailVerificationNotification extends Notification
      */
     public function __construct($otp)
     {
-        $this->message = 'Use the code below to verify your account';
-        $this->subject = 'verification';
+        $this->message = 'Use the code below for verification';
+        $this->subject = 'OTP verification';
         $this->fromEmail = 'test@gmail.com';
         $this->mailer = 'smtp';
         $this->otp = $otp;

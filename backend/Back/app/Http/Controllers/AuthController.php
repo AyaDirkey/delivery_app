@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\RegisterUserRequest;
 use App\Http\Requests\Auth\NumberLoginUserRequest;
 use App\Http\Requests\Auth\ResendCodeRequest;
 use App\Http\Requests\Auth\VerifyAccountRequest;
+use App\Http\Requests\ResetPasswordCodeRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -101,7 +102,7 @@ class AuthController extends APIController
         $user->otp=$otp;
         $user->save();
         $user->notify(new EmailVerificationNotification($otp));
-        return $this->message('a new verification code is sent');
+        return $this->message(__('a new verification code is sent'));
     }
 
     public function verify(VerifyAccountRequest $request){
@@ -110,18 +111,32 @@ class AuthController extends APIController
             // OTP is valid 
             $user=User::firstWhere('id',$request->user()->id);
             $user->email_verified_at=now();
+            $user->otp=null;
             $user->save();
             return $this->ok(
-                'account verified successfully',
+                __('account verified successfully'),
                 $user
             );
         } 
         else { 
             // OTP is invalid 
             return $this->message(
-                'Invalid OTP',
+                __('Invalid OTP'),
                 0
             );
         }
+    }
+    
+    public function resetPasswordCode(ResetPasswordCodeRequest $request){
+        $otp=Rand(10000,99999);
+        $user=User::firstWhere('email',$request->email);
+        $user->password_otp=$otp;
+        $user->save();
+        $user->notify(new EmailVerificationNotification($otp));
+        return $this->message(__('a verification code is sent'));
+    }
+
+    public function resetPassword(Request $request){
+
     }
 }
