@@ -13,7 +13,6 @@ class ShopsData {
     var response = await crud.postData(AppLink.showshop, {
       "id" : "$id"
     ,}, token: token);
-    print("token *************** $token");
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 }

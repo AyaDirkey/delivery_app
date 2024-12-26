@@ -10,7 +10,7 @@ class UserData {
   }
   addFavorite(int productid, String token) async{
     var response = await crud.postData(AppLink.addFavorite, {
-        "id" : productid,
+        "id" : "$productid",
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }

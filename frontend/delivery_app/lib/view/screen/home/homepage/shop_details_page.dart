@@ -13,7 +13,7 @@ class ShopDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ShopDetailsControllerImp controller = Get.put(ShopDetailsControllerImp());
+    Get.put(ShopDetailsControllerImp());
     return Scaffold(
       floatingActionButton: const CustomFloatingActionButton(),
       backgroundColor: AppColor.background,
@@ -21,27 +21,27 @@ class ShopDetailsPage extends StatelessWidget {
           backgroundColor: AppColor.background,
           foregroundColor: AppColor.primaryColor,
           centerTitle: true,
-          title: Text("${controller.shopDetails!.name}"),
+          title: Text("hi"),
           titleTextStyle: Theme.of(context)
               .textTheme
               .titleLarge,
       ),
       body: GetBuilder<ShopDetailsControllerImp>(
           builder: (controller) => HandlingDataView(
-                statusRequest: controller.statusRequest,
-                widget: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 15),
-                    child: ListView(
-                      children: [
-                        const ShopImages(),
-                        Text(
-                          "${controller.shopDetails!.description}",
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                        const CustomeTitle(title: "For You"),
-                        ProductsList(productsList: controller.productsList),
-                      ],
-                    )),
+            statusRequest: controller.statusRequest,
+            widget: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: ListView(
+                  children: [
+                    const ShopImages(),
+                    Text(
+                      "${controller.shopDetails["description"]}",
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const CustomeTitle(title: "For You"),
+                    ProductsList(productsList: controller.productsList),
+                  ],
+                )),
               )),
     );
   }

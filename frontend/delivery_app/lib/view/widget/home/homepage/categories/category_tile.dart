@@ -40,14 +40,25 @@ class CategoryTile extends GetView<HomePageControllerImp> {
                 decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
-                        blurRadius: 3,
-                        color: AppColor.black.withOpacity(0.4), 
-                        offset: const Offset(0, 4))
+                          blurRadius: 3,
+                          color: AppColor.black.withOpacity(0.4),
+                          offset: const Offset(0, 4))
                     ],
                     borderRadius: BorderRadius.circular(30),
-                    color: index == controller.selectedCategory
-                        ? AppColor.primaryColor
-                        : AppColor.white),
+                    gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          index == controller.selectedCategory
+                              ? AppColor.redColor
+                              : AppColor.lightGray2,
+                          index == controller.selectedCategory
+                              ? AppColor.primaryColor
+                              : AppColor.white,
+                        ])),
+                // color: index == controller.selectedCategory
+                //     ? AppColor.primaryColor
+                //     : AppColor.background),
                 child: categoriesModel.images!.isNotEmpty
                     ? SvgPicture.network(
                         "${AppLink.images}/${categoriesModel.images![0]["path"]}",

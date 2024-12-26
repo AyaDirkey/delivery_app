@@ -7,6 +7,7 @@ import 'package:frontend/view/widget/home/homepage/products/custom_discount_cont
 import 'package:frontend/view/widget/home/homepage/products/custome_quantity_hori_container.dart';
 import 'package:frontend/view/widget/home/homepage/products/cutome_product_price.dart';
 import 'package:get/get.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ProductDetails extends StatelessWidget {
   const ProductDetails({super.key});
@@ -27,6 +28,22 @@ class ProductDetails extends StatelessWidget {
                     height: 220,
                     child: CustomeProductImage(),
                   ),
+                  Visibility(
+                    visible: controller.productDetails!.images!.length > 1,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(vertical: 15),
+                      alignment: Alignment.center,
+                      child: SmoothPageIndicator(
+                          controller: controller.pageImageController,
+                          count: controller.productDetails!.images!.length,
+                          effect: const ScrollingDotsEffect(
+                              dotWidth: 10,
+                              dotHeight: 10,
+                              activeDotColor: AppColor.primaryColor,
+                              offset: 100)),
+                    ),
+                  ),
+                  // Products Name
                   Container(
                       margin: const EdgeInsets.only(top: 10),
                       child: Text(
@@ -37,23 +54,51 @@ class ProductDetails extends StatelessWidget {
                             ?.copyWith(color: AppColor.primaryColor),
                         textAlign: TextAlign.center,
                       )),
+                  //Product Price
                   CutomeProductPrice(
                     fontSize: 20,
                     price: controller.productDetails!.price!,
                     discount: controller.productDetails!.discount!,
                   ),
+                  //Product Describtion
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 10),
                     child: Text(
                       "${controller.productDetails!.description}",
                       style: Theme.of(context).textTheme.bodyMedium,
-                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      children: [
+                        Text(
+                          "${controller.productDetails!.shopModel!.name}",
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold
+                          ),
+                        ),
+                        InkWell(
+                          onTap: (){
+                            controller.goToShop();
+                          },
+                          child: Text(
+                            " Visit Store ",
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: AppColor.primaryColor,
+                              fontWeight: FontWeight.bold
+                            )
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   SizedBox(
                     width: double.infinity,
                     child: Row(
                       children: [
+                      //Quantity
                         Expanded(
                           flex: 3,
                           child: Container(
@@ -63,6 +108,7 @@ class ProductDetails extends StatelessWidget {
                             child: const CustomeQuantityHorizontalContainer(),
                           ),
                         ),
+                        // Add To Cart
                         Expanded(
                           flex: 5,
                           child: Container(
@@ -100,31 +146,26 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Positioned(
-          child: Container(
-            width: double.infinity,
-            height: 150,
-            decoration: const BoxDecoration(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      AppColor.lightGray,
-                      AppColor.white,
-                    ])),
-          ),
-        ),
-        Positioned(
-          bottom: 1,
-          right: 20,
-          left: 20,
-          child: controller.productDetails!.images != null && controller.productDetails!.images!.isNotEmpty
-          ? Image.network(
-              "${AppLink.images}/${controller.productDetails!.images?[1]["path"]}"
-            )
+        controller.productDetails!.images != null &&
+                controller.productDetails!.images!.isNotEmpty
+            ? SizedBox(
+                child: PageView.builder(
+                controller: controller.pageImageController,
+                onPageChanged: (val) {
+                  controller.onImageChanged(val);
+                },
+                itemCount: controller.productDetails!.images!.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Image.network(
+                    "${AppLink.images}/${controller.productDetails!.images![index]["path"]}",
+                    fit: BoxFit.contain,
+                  );
+                },
+              )
+                // Image.network(
+                //     "${AppLink.images}/${controller.productDetails!.images?[0]["path"]}"
+                )
             : const Center(child: Text("image not found")),
-        ),
         Visibility(
           visible: controller.productDetails!.discount != 0,
           child: Positioned(

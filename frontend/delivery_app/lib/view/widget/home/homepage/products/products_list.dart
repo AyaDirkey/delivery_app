@@ -3,7 +3,7 @@ import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/view/widget/home/homepage/products/product_tile.dart';
 
 class ProductsList extends StatelessWidget {
-  final List productsList;
+  final List<ProductModel> productsList;
   const ProductsList({super.key, required this.productsList});
 
   @override
@@ -19,7 +19,7 @@ class ProductsList extends StatelessWidget {
           productsList.length,
           (index) {
             return ProductTile(
-              productModel: ProductModel.fromJson(productsList[index]),
+              productModel: productsList[index],
             );
           },
         ));

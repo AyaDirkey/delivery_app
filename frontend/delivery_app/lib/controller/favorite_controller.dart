@@ -1,40 +1,65 @@
-import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/user.dart';
+import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
 
 abstract class FavoriteController extends GetxController{
-  addFavorite(int productid);
+  getFavorites();
+  goToProductDetailsPage(int index);
+  addFavorite(ProductModel product);
   removeFavorite(int productid);
 }
+
 class FavoriteControllerImp extends FavoriteController {
   UserData userData = UserData(Get.find());
 
-  AppServices appServices = Get.find();
-
   StatusRequest statusRequest = StatusRequest.none;
+  AppServices appServices = Get.find();
 
   Map<int, bool> isFavorite = {};
 
-  setFavorite(int id, bool val) {
-    isFavorite[id] = val; 
+  List<ProductModel> productsList = [];
+ 
+  @override
+  getFavorites() async{
+    statusRequest = StatusRequest.loading;
     update();
+    var response = await userData.getFavorites("${await appServices.getToken()}");
+    print("=============================== Controller shops $response ");
+    statusRequest = handlingData(response);
+    if(statusRequest == StatusRequest.success){
+      List responseData = response["data"];
+      productsList.addAll(responseData.map((element) => ProductModel.fromJson(element, isFav: 1)));
+      print(productsList);
+    }
+    update(); 
   }
 
   @override
-  addFavorite(int productid) async {
+  void onInit() {
+    getFavorites();
+    super.onInit();
+    
+  }
+  
+  @override
+  goToProductDetailsPage(int index) {
+    Get.toNamed(AppRoute.productDetailsPage, arguments: {"productDetails": productsList[index]});
+  }
+  
+   @override
+  addFavorite(ProductModel product) async {
     statusRequest = StatusRequest.loading;
     update();
     var response = await userData.addFavorite(
-      productid, "${await appServices.getToken()}");
+      product.id!, "${await appServices.getToken()}");
     print("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
-      Get.rawSnackbar(
-            title: "notification",
-            messageText: const Text("Product Added to Favorite"));
+      productsList.add(product);
     }
     update();  
   }
@@ -43,17 +68,13 @@ class FavoriteControllerImp extends FavoriteController {
   removeFavorite(int productid) async{
     statusRequest = StatusRequest.loading;
     update();
-    
     var response = await userData.removeFavorite(
       productid, "${await appServices.getToken()}");
     print("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
-      Get.rawSnackbar(
-            title: "notification",
-            messageText: const Text("Product Removed from Favorite"));
+      productsList.removeWhere((element) => element.id == productid);
     }
-    update();
+    update();    
   }
-
 }

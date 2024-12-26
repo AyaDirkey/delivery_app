@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/favoritepage_controller.dart';
+import 'package:frontend/controller/favorite_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/home/homepage/products/products_list.dart';
@@ -10,10 +10,9 @@ class FavoritePage extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    Get.put(FavoritePageControllerImp());
     return Scaffold(
       backgroundColor: AppColor.background,
-      body: GetBuilder<FavoritePageControllerImp>(
+      body: GetBuilder<FavoriteControllerImp>(
           builder: (controller) =>
             HandlingDataView(
               statusRequest: controller.statusRequest, 

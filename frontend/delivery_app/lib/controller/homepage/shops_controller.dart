@@ -2,7 +2,6 @@ import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/data/datasource/static/remote/home/shops.dart';
-import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
 
 abstract class ShopsController extends GetxController{
@@ -43,7 +42,7 @@ class ShopsControllerImp extends ShopsController {
   
   @override
   goToShopDetailsPage(int index) {
-    Get.toNamed(AppRoute.shopDetailsPage ,arguments: {"shopDetails": ShopModel.fromJson(shopsList[index])});
+    Get.toNamed(AppRoute.shopDetailsPage ,arguments: {"shopId": shopsList[index]["id"], "shopName": shopsList[index]["name"]});
   }
 
 }
