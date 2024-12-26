@@ -4,6 +4,7 @@ import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/shops.dart';
 import 'package:frontend/data/model/product_model.dart';
+import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
 
 abstract class ShopDetailsController extends GetxController{
@@ -25,7 +26,7 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   ShopsData shopsData = ShopsData(Get.find());
 
   int? shopId;
-  Map shopDetails = {};
+  late ShopModel shopDetails;
   List<ProductModel> productsList = [];
 
   @override
@@ -41,14 +42,15 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   }
 
   @override
-  getProducts() async{
+  Future<void> getProducts() async{
     statusRequest = StatusRequest.loading;
     update();
     var response = await shopsData.showShop(shopId!, "${await appServices.getToken()}");
     print("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
-      shopDetails = (response["data"]["shop"]);
+      productsList.clear();
+      shopDetails = (ShopModel.fromJson(response["data"]["shop"]));
       List responseData = response["data"]["products"]["data"];
       productsList.addAll(responseData.map((element) => ProductModel.fromJson(element)));
       print(productsList);
@@ -60,6 +62,9 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   initialData() {
     shopId = Get.arguments["shopId"];
     pageImageController = PageController();
+    shopDetails = ShopModel();
+    shopDetails.name = Get.arguments["shopName"];
+    shopDetails.nameAr = Get.arguments["shopNameAr"];
     getProducts();
   }
 

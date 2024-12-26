@@ -8,7 +8,7 @@ class InvalidCredentialsWarning {
 
   warningDialog() {
     return Get.defaultDialog(
-        backgroundColor: const Color.fromARGB(255, 20, 20, 20),
+        backgroundColor: AppColor.background,
         titleStyle: const TextStyle(
             color: AppColor.primaryColor, fontWeight: FontWeight.bold),
         middleTextStyle: const TextStyle(color: AppColor.gray),

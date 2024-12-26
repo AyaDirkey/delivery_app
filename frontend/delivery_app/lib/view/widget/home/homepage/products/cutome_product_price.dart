@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:get/get.dart';
 
 class CutomeProductPrice extends StatelessWidget {
   final double price;
@@ -13,7 +14,7 @@ class CutomeProductPrice extends StatelessWidget {
     return discount != 0
       ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-            "${price.round()} SYP",
+            "${price.round()} ${"syp".tr}",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontSize: fontSize,
                 decoration: TextDecoration.lineThrough,
@@ -21,7 +22,7 @@ class CutomeProductPrice extends StatelessWidget {
                 decorationThickness: 2),
           ),
           Text(
-            "${(price * discount).round()} SYP",
+            "${(price * (1 - discount)).round()} ${"syp".tr}",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontSize: fontSize,
                   fontWeight: FontWeight.bold,
@@ -32,7 +33,7 @@ class CutomeProductPrice extends StatelessWidget {
       : Container(
           margin: const EdgeInsets.only(top: 10),
           child: Text(
-            "${price.round()} SYP",
+            "${price.round()} ${"syp".tr}",
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: fontSize,

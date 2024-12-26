@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/data/model/shop_model.dart';
 import 'package:frontend/linkapi.dart';
 
@@ -67,13 +68,13 @@ class ShopTile extends StatelessWidget{
                         Container(
                           width: double.infinity,
                           margin: const EdgeInsets.only(bottom: 10),
-                          child: Text("${shopModel.name}",
+                          child: Text("${translateDatabase(shopModel.name, shopModel.nameAr)}",
                             style: Theme.of(context).textTheme.titleSmall,
                           ),
                         ),
                         Container(
                           margin: const EdgeInsets.only(bottom: 10),
-                          child: Text("${shopModel.description}",
+                          child: Text("${translateDatabase(shopModel.description, shopModel.descriptionAr)}",
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppColor.lightGray,
                               fontSize: 15

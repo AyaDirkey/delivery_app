@@ -32,7 +32,7 @@ class FavoriteControllerImp extends FavoriteController {
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
       List responseData = response["data"];
-      productsList.addAll(responseData.map((element) => ProductModel.fromJson(element, isFav: 1)));
+      productsList.addAll(responseData.map((element) => ProductModel.fromJson(element)));
       print(productsList);
     }
     update(); 

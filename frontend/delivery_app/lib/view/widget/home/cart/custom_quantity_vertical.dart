@@ -14,17 +14,17 @@ class CustomeQuantityVerticalContainer extends StatelessWidget{
         return GetBuilder<CartpageControllerImp>(
           builder: (controller) => Column(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CustomQuantityIcon(
                 icon: Icons.add, 
                 onPressed: (){
                   controller.addQuantity(index);
                 }),
-                Container(
+                SizedBox(
                   height: 30,
-                  width: 50,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
                   child: TextFormField(
+                    cursorHeight: 30,
                     cursorColor: AppColor.primaryColor,
                     controller: controller.textEditingControllerList[index],
                     keyboardType: TextInputType.number,
@@ -39,7 +39,7 @@ class CustomeQuantityVerticalContainer extends StatelessWidget{
                         controller.setQuantity(newValue, index);
                       }
                     }
-                  )
+                  ),
                 ),
               CustomQuantityIcon(
                 icon: Icons.remove, 

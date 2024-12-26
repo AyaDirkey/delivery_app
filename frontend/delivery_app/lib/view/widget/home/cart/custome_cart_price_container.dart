@@ -9,23 +9,20 @@ class CustomeCartPriceContainer extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontWeight: isBold ? FontWeight.bold : null
-            ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontWeight: isBold ? FontWeight.bold : null
           ),
-          Text(
-            price,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontWeight: isBold ? FontWeight.bold : null),
-          ),
-      ],),
-    );
+        ),
+        Text(
+          price,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontWeight: isBold ? FontWeight.bold : null),
+        ),
+    ],);
   }
 }

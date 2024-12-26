@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:frontend/view/widget/custom_button.dart';
 import 'package:frontend/view/widget/home/homepage/products/custom_discount_container.dart';
@@ -47,7 +48,7 @@ class ProductDetails extends StatelessWidget {
                   Container(
                       margin: const EdgeInsets.only(top: 10),
                       child: Text(
-                        "${controller.productDetails!.name}",
+                        "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)}",
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
@@ -60,11 +61,11 @@ class ProductDetails extends StatelessWidget {
                     price: controller.productDetails!.price!,
                     discount: controller.productDetails!.discount!,
                   ),
-                  //Product Describtion
+                  //Product Description
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 10),
                     child: Text(
-                      "${controller.productDetails!.description}",
+                      "${translateDatabase(controller.productDetails!.description, controller.productDetails!.descriptionAr)}",
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
@@ -74,22 +75,24 @@ class ProductDetails extends StatelessWidget {
                     child: Row(
                       children: [
                         Text(
-                          "${controller.productDetails!.shopModel!.name}",
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.bold
-                          ),
+                          "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)}",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         InkWell(
-                          onTap: (){
+                          onTap: () {
+                            Navigator.pop(context);
                             controller.goToShop();
                           },
-                          child: Text(
-                            " Visit Store ",
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppColor.primaryColor,
-                              fontWeight: FontWeight.bold
-                            )
-                          ),
+                          child: Text(" ${"hp5".tr} ",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                      color: AppColor.primaryColor,
+                                      fontWeight: FontWeight.bold)),
                         ),
                       ],
                     ),
@@ -98,7 +101,7 @@ class ProductDetails extends StatelessWidget {
                     width: double.infinity,
                     child: Row(
                       children: [
-                      //Quantity
+                        //Quantity
                         Expanded(
                           flex: 3,
                           child: Container(
@@ -121,11 +124,12 @@ class ProductDetails extends StatelessWidget {
                                 ScaffoldMessenger.of(context)
                                     .showSnackBar(SnackBar(
                                   content: Text(
-                                      "${controller.productDetails!.name} has been added to the cart successfully!"),
+                                      "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)} ${"hp6".tr}"),
                                 ));
                                 Navigator.pop(context);
                               },
-                              text: "Add ${controller.totalprice!.toInt()} SYP",
+                              text:
+                                  "${"hp4".tr} ${controller.totalprice!.toInt()} ${"syp".tr}",
                               isDisabled: controller.quantity == 0,
                             ),
                           ),
@@ -173,7 +177,7 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
               height: 80,
               child: CustomDiscountContainer(
                   discountText:
-                      "%${(controller.productDetails!.discount! * 100).toInt()} \n OFF")),
+                      "%${(controller.productDetails!.discount! * 100).toInt()} \n ${"off".tr}")),
         ),
       ],
     );

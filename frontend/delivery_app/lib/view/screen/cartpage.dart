@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/cartpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/view/widget/custom_button.dart';
 import 'package:frontend/view/widget/home/cart/cart_product_list.dart';
+import 'package:frontend/view/widget/home/cart/custome_cart_appbar.dart';
 import 'package:frontend/view/widget/home/cart/custome_cart_price_container.dart';
 import 'package:get/get.dart';
 
@@ -26,22 +28,7 @@ class Cartpage extends StatelessWidget {
         }
       },
       child: Scaffold(
-        appBar: AppBar(
-            actions: [
-              IconButton(
-                  onPressed: () {
-                    controller.clearCart();
-                  },
-                  icon: const Icon(
-                    Icons.delete_outline,
-                    size: 30,
-                  ))
-            ],
-            backgroundColor: AppColor.background,
-            foregroundColor: AppColor.primaryColor,
-            centerTitle: true,
-            title: const Text("Cart"),
-            titleTextStyle: Theme.of(context).textTheme.titleLarge),
+        appBar: const CustomeCartAppbar(),
         backgroundColor: AppColor.background,
         body: GetBuilder<CartpageControllerImp>(
             builder: (controller) => controller.productsList.isEmpty
@@ -53,16 +40,41 @@ class Cartpage extends StatelessWidget {
                           margin: const EdgeInsets.only(bottom: 20),
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                            color: AppColor.darkGray,
-                            borderRadius: BorderRadius.circular(50) // Border color
-                          ),
+                              color: AppColor.background,
+                              borderRadius: BorderRadius.circular(50),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColor.black.withOpacity(0.4),
+                                  offset: const Offset(0, 2),
+                                  blurRadius: 5,
+                                  spreadRadius: 2,
+                                )
+                              ] // Border color
+                              ),
                           child: const Icon(
                             Icons.shopping_basket_outlined,
                             size: 30,
                             color: AppColor.gray,
                           ),
                         ),
-                        const Text("Your Cart is Empty"),
+                        Text(
+                          "hp12".tr,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+                        InkWell(
+                          onTap: () {
+                            controller.goToHomePage();
+                          },
+                          child: Text(
+                            "hp13".tr,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(
+                                    color: AppColor.primaryColor,
+                                    fontWeight: FontWeight.bold),
+                          ),
+                        )
                       ],
                     ),
                   )
@@ -76,31 +88,32 @@ class Cartpage extends StatelessWidget {
                               itemCount: controller.productsList.length,
                               itemBuilder: (context, index) {
                                 ProductModel productModel =
-                                    ProductModel.fromJson(
-                                        controller.productsList[index]);
+                                    controller.productsList[index];
                                 return Container(
                                   margin: const EdgeInsets.only(bottom: 30),
                                   child: Dismissible(
-                                    key: Key(productModel.name!),
+                                    key: Key(translateDatabase(productModel.name, productModel.nameAr)),
                                     direction: DismissDirection.endToStart,
                                     onDismissed: (direction) {
                                       controller.removeProduct(index);
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(SnackBar(
                                         content: Text(
-                                            "${productModel.name} has been deleted"),
+                                            "${translateDatabase(productModel.name, productModel.nameAr)} ${"hp15".tr}"),
                                         action: SnackBarAction(
                                           onPressed: () {
                                             controller.insertProduct(
-                                                index, productModel.toJson());
+                                                index, productModel);
                                           },
-                                          label: 'UNDO',
+                                          label: 'undo'.tr,
                                         ),
                                       ));
                                     },
                                     background: Container(
                                       color: AppColor.primaryColor,
-                                      alignment: Alignment.centerRight,
+                                      alignment: Directionality.of(context) == TextDirection.rtl
+                                      ? Alignment.centerLeft
+                                      : Alignment.centerRight,
                                       padding: const EdgeInsets.all(20),
                                       child: const Icon(
                                         Icons.delete,
@@ -121,21 +134,24 @@ class Cartpage extends StatelessWidget {
                             child: SizedBox(
                               width: double.infinity,
                               child: Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   CustomeCartPriceContainer(
-                                    title: 'Subtotal',
-                                    price: '${controller.getSubtotal()} SYP',
+                                    title: 'hp7'.tr,
+                                    price: '${controller.getSubtotal()} ${"syp".tr}',
                                     isBold: false,
                                   ),
                                   CustomeCartPriceContainer(
-                                    title: 'Delivery fee',
-                                    price: '${controller.deliveryFree} SYP',
+                                    title: 'hp8'.tr,
+                                    price: '${controller.deliveryFee} ${"syp".tr}',
                                     isBold: false,
                                   ),
                                   const Divider(),
                                   CustomeCartPriceContainer(
-                                    title: 'Total',
-                                    price: '${controller.getTotal()} SYP',
+                                    title: 'hp9'.tr,
+                                    price: '${controller.getTotal()} ${"syp".tr}',
                                     isBold: true,
                                   ),
                                 ],
@@ -146,7 +162,7 @@ class Cartpage extends StatelessWidget {
                           child: SizedBox(
                             width: 300,
                             child: CustomButton(
-                                text: "Go to Checkout",
+                                text: "hp10".tr,
                                 onPressed: () {},
                                 isDisabled: false),
                           ),

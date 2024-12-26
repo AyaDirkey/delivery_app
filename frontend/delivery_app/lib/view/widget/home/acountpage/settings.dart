@@ -17,7 +17,7 @@ class Settings extends StatelessWidget {
                 title: 'Languages'.tr,
                 leading: Icons.language,
                 trailing: Text(
-                  "English",
+                  "${controller.getLang()}",
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 iconSize: 30,
@@ -26,7 +26,9 @@ class Settings extends StatelessWidget {
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
-                    onTap: (){}
+                    onTap: (){
+                      controller.goToLanguagePage();
+                    }
                   )
                 )
               )

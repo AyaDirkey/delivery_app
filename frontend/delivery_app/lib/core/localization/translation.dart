@@ -4,6 +4,13 @@ class AppTranslation extends Translations {
   @override
   Map<String, Map<String, String>> get keys => {
     "en" : {
+      "cancel" : "Cancel",
+      "confirm" : "Confirm",
+      "warning" : "Warning",
+      "undo" : "UNDO",
+      "off" : "OFF",
+      "syp" : "SYP",
+
       //onboaridng
       "onboaridng1" : "All your favourite",
       "onboaridng2" : "Order from the best local shops with easy, on-demand delivery.",
@@ -67,15 +74,22 @@ class AppTranslation extends Translations {
 
       //homepage
       "hp1" : "Search for a Product or Shop...",
-      "hp2" : "",
-      "hp3" : "",
-      "hp4" : "",
-      "hp5" : "",
-      "hp6" : "",
-      "hp7" : "",
-      "hp8" : "",
-      "hp9" : "",
-      "hp10" : "",
+      "hp2" : "Order from",
+      "hp3" : "different shops",
+      "hp4" : "Add",
+      "hp5" : "Visit Shop",
+      "hp6" : "has been added to the cart successfully!",
+      "hp7" : "Subtotal",
+      "hp8" : "Delivery fee",
+      "hp9" : "Total",
+      "hp10" : "Go to Checkout",
+      "hp11": "Cart",
+      "hp12": "Your Cart is Empty",
+      "hp13": "Go to Menu",
+      "hp14" : "Are you sure you want to clear your cart?",
+      "hp15" : "has been deleted",
+      "hp16" : "Favorite",
+      "hp17" : "All your favorite products in one place",
 
       //bottom app bar
       "ba1" : "Home",
@@ -85,6 +99,13 @@ class AppTranslation extends Translations {
 
     },
     "ar" : {
+      "cancel": "إلغاء",
+      "confirm": "تأكيد",
+      "warning": "تحذير",
+      "undo" : "تراجع",
+      "off" : "تخفيض",
+      "syp" : "ل.س",
+
       //onboaridng
       "onboaridng1" : "كل ماهو مفضل لديك",
       "onboaridng2" : "اطلب من أفضل المتاجر المحلية مع خدمة التوصيل السهلة حسب الطلب.",
@@ -149,15 +170,22 @@ class AppTranslation extends Translations {
 
       //homepage
       "hp1" : "ابحث عن منتج او متجر...",
-      "hp2" : "",
-      "hp3" : "",
-      "hp4" : "",
-      "hp5" : "",
-      "hp6" : "",
-      "hp7" : "",
-      "hp8" : "",
-      "hp9" : "",
-      "hp10" : "",
+      "hp2" : "اطلب من",
+      "hp3" : "متاجر مختلفة",
+      "hp4" : "أضف",
+      "hp5" : "تصفح المتجر",
+      "hp6" : "تمت إضافتها إلى السلة بنجاح!",
+      "hp7": "المجموع",
+      "hp8": "رسوم التوصيل",
+      "hp9": "الإجمالي",
+      "hp10": "الذهاب إلى الدفع",
+      "hp11": "السلة",
+      "hp12": "سلتك فارغة",
+      "hp13": "الذهاب إلى القائمة",
+      "hp14": "هل أنت متأكد أنك تريد مسح سلة التسوق؟",
+      "hp15" : "قد تم حذفه من السلة",
+      "hp16" : "المفضلة",
+      "hp17" : "كل منتجاتك المفضلة في مكان واحد",
 
       //bottom app bar
       "ba1" : "رئيسية",

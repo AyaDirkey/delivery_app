@@ -21,23 +21,23 @@ class ShopImages extends GetView<ShopDetailsControllerImp> {
             onPageChanged: (val) {
               controller.onImageChanged(val);
             },
-            itemCount:  controller.shopDetails["images"].length,
+            itemCount:  controller.shopDetails.images!.length,
             itemBuilder: (BuildContext context, int index) {
               return Image.network(
-                "${AppLink.images}/${controller.shopDetails["images"][index]["path"]}",
+                "${AppLink.images}/${controller.shopDetails.images![index]["path"]}",
                 fit: BoxFit.cover,
               );
             },
           ),
         ),
         Visibility(
-          visible: controller.shopDetails["images"].length > 1,
+          visible: controller.shopDetails.images!.length > 1,
           child: Container(
             margin: const EdgeInsets.only(bottom: 15),
             alignment: Alignment.center,
             child: SmoothPageIndicator(
                 controller: controller.pageImageController,
-                count: controller.shopDetails["images"].length,
+                count: controller.shopDetails.images!.length,
                 effect: const ScrollingDotsEffect(
                     dotWidth: 10,
                     dotHeight: 10,

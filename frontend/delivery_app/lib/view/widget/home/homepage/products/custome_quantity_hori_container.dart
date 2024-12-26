@@ -17,46 +17,65 @@ class CustomeQuantityHorizontalContainer extends StatelessWidget{
             color: AppColor.lightGray2,
           ),
           padding:const EdgeInsets.symmetric(vertical: 5),
-          child: Center(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                CustomQuantityIcon(
-                  icon: Icons.remove, 
-                  onPressed: (){
-                    controller.removeQuantity();
-                  }),
-                  Container(
-                    width: 30,
-                    height: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: TextFormField(
-                      controller: controller.quantityTextController,
-                      //initialValue: "${controller.quantity}",
-                      keyboardType: TextInputType.number,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                      decoration: const InputDecoration(
-                          border: InputBorder.none, 
-                        ),
-                      onFieldSubmitted: (value) {
-                        int? newValue = int.tryParse(value);
-                        if (newValue != null) {
-                          controller.setQuantity(newValue);
-                        }
-                      }
-                    )
-                  ),
-                // Text("${controller.quantity}",
-                //   style: Theme.of(context).textTheme.bodyMedium
-                //   ),
-                CustomQuantityIcon(
-                  icon: Icons.add, 
-                  onPressed: () {
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              CustomQuantityIcon(
+                icon: Directionality.of(context) == TextDirection.rtl 
+                ? Icons.add
+                : Icons.remove, 
+                onPressed: () {
+                  if(Directionality.of(context) == TextDirection.rtl){
                     controller.addQuantity();
-                  },)
-              ],
-            )
+                  }
+                  else {
+                    controller.removeQuantity();
+                  }
+                },),
+                Container(
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.only(bottom: 10),
+                  width: 30,
+                  height: double.infinity,
+                  child: TextFormField(
+                    cursorHeight: 20,
+                    cursorColor: AppColor.primaryColor,
+                    controller: controller.quantityTextController,
+                    //initialValue: "${controller.quantity}",
+                    keyboardType: TextInputType.number,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: 20
+                    ),
+                    decoration: const InputDecoration(
+                        border: InputBorder.none, 
+                      ),
+                    onFieldSubmitted: (value) {
+                      int? newValue = int.tryParse(value);
+                      if (newValue != null) {
+                        controller.setQuantity(newValue);
+                      }
+                    }
+                  )
+                ),
+              // Text("${controller.quantity}",
+              //   style: Theme.of(context).textTheme.bodyMedium
+              //   ),
+              CustomQuantityIcon(
+                icon: Directionality.of(context) == TextDirection.rtl 
+                ? Icons.remove
+                : Icons.add, 
+                onPressed: () {
+                  if(Directionality.of(context) == TextDirection.rtl){
+                    controller.removeQuantity();
+                  }
+                  else {
+                    controller.addQuantity();
+                  }
+                },)
+            ],
           ),
         ));
       }

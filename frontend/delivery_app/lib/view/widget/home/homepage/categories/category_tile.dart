@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:frontend/controller/homepage/category_products_controller.dart';
 import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/data/model/categories_model.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:get/get.dart';
@@ -78,7 +79,7 @@ class CategoryTile extends GetView<HomePageControllerImp> {
             height: 10,
           ),
           Text(
-            "${categoriesModel.name}",
+            "${translateDatabase(categoriesModel.name, categoriesModel.nameAr)}",
             style: index == controller.selectedCategory
                 ? Theme.of(context)
                     .textTheme

@@ -18,7 +18,10 @@ class LocaleController extends GetxController {
     Get.updateLocale(locale);
   }
 
-
+  String getLang(){
+    String? sharedpreflang = appServices.sharedPreference.getString("language");
+    return sharedpreflang!;
+  }
   /*requestPerLocation() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -48,12 +51,13 @@ class LocaleController extends GetxController {
       language = const Locale("ar");
       appTheme = themeArabic;
     }
-    if(sharedpreflang == "en"){
+    else if(sharedpreflang == "en"){
       language = const Locale("en");
       appTheme = themeEnglish;
     }
     else {
       language = Locale(Get.deviceLocale!.languageCode);
+      appServices.sharedPreference.setString("language", "$language");
       //language = const Locale("ar");
     }
     super.onInit();

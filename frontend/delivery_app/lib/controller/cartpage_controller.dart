@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/widgets.dart';
+import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
+import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
 
 abstract class CartPageController extends GetxController{
@@ -16,16 +18,17 @@ abstract class CartPageController extends GetxController{
   double getSubtotal();
   double getTotal();
   removeProduct(int index);
-  insertProduct(index, removedItem);
+  insertProduct(int index, ProductModel removedItem);
+  goToHomePage();
 }
 
 class CartpageControllerImp extends CartPageController {
   AppServices appServices = Get.find();
 
-  List productsList = [];
+  List<ProductModel> productsList = [];
   List<TextEditingController> textEditingControllerList = [];
 
-  double? deliveryFree;
+  double? deliveryFee;
   double? subTotal;
 
   @override
@@ -36,7 +39,8 @@ class CartpageControllerImp extends CartPageController {
     }
    else{
       Map cartJson = jsonDecode(cart);
-      productsList.addAll(cartJson["data"]);
+      List dataList = cartJson["data"];
+      productsList.addAll(dataList.map((element) => ProductModel.fromJson(element)));
     }
   }
 
@@ -45,10 +49,10 @@ class CartpageControllerImp extends CartPageController {
     getProduct();
     for(var product in productsList){
       TextEditingController textEditingController = TextEditingController();
-      textEditingController.text = product["demandedQuantity"].toString();
+      textEditingController.text = product.demandedQuantity.toString();
       textEditingControllerList.add(textEditingController);
     }
-    deliveryFree = 20000.0;
+    deliveryFee = 20000.0;
     getSubtotal();
   }
 
@@ -61,13 +65,13 @@ class CartpageControllerImp extends CartPageController {
   @override
   removeQuantity(int index) {
     if(textEditingControllerList[index].text == ""){
-      textEditingControllerList[index].text = productsList[index]["demandedQuantity"].toString();
+      textEditingControllerList[index].text = productsList[index].demandedQuantity.toString();
     }
     else {
       int quantity = int.parse(textEditingControllerList[index].text);
       if(quantity != 1){
         quantity--;
-        productsList[index]["demandedQuantity"] = quantity;
+        productsList[index].demandedQuantity= quantity;
         textEditingControllerList[index].text = quantity.toString();
         setPrice(index);
       }
@@ -78,13 +82,13 @@ class CartpageControllerImp extends CartPageController {
   @override
   addQuantity(int index) {
     if(textEditingControllerList[index].text == ""){
-      textEditingControllerList[index].text = productsList[index]["demandedQuantity"].toString();
+      textEditingControllerList[index].text = productsList[index].demandedQuantity.toString();
     }
     else {
       int quantity = int.parse(textEditingControllerList[index].text);
-      if(quantity < productsList[index]["quantity"]){
+      if(quantity < productsList[index].quantity!){
         quantity++;
-        productsList[index]["demandedQuantity"] = quantity;
+        productsList[index].demandedQuantity = quantity;
         textEditingControllerList[index].text = quantity.toString();
         setPrice(index);
       }
@@ -98,21 +102,23 @@ class CartpageControllerImp extends CartPageController {
     if(value <= 1){
       textEditingControllerList[index].text = "1";
     }
-    else if(value >= productsList[index]["quantity"]){
-      textEditingControllerList[index].text = productsList[index]["quantity"].toString();
+    else if(value >= productsList[index].quantity!){
+      textEditingControllerList[index].text = productsList[index].quantity.toString();
       
     }
     else {
       textEditingControllerList[index].text = value.toString();
     }
-    productsList[index]["demandedQuantity"] = int.parse(textEditingControllerList[index].text);
+    productsList[index].demandedQuantity = int.parse(textEditingControllerList[index].text);
     setPrice(index);
     update();
   }
   
   @override
   editCart() async{
-    String cart = jsonEncode({"data" : productsList});
+    List dataList = [];
+    dataList.addAll(productsList.map((element) => element.toJson()));
+    String cart = jsonEncode({"data" : dataList});
     await appServices.sharedPreference.setString("cart", cart);
     return true;
   }
@@ -125,10 +131,8 @@ class CartpageControllerImp extends CartPageController {
   
   @override
   setPrice(index) {
-    productsList[index]["totalPrice"] = productsList[index]["price"] * productsList[index]["demandedQuantity"];
-    if(productsList[index]["discount"] != 0){
-      productsList[index]["totalPrice"] = productsList[index]["totalPrice"] * productsList[index]["discount"];
-    }
+    productsList[index].totalPrice = productsList[index].price! * productsList[index].demandedQuantity!;
+    productsList[index].totalPrice = productsList[index].totalPrice! * (1 - productsList[index].discount!);
   }
 
 
@@ -144,14 +148,14 @@ class CartpageControllerImp extends CartPageController {
   double getSubtotal() {
     subTotal = 0;
     for(var product in productsList){
-      subTotal = subTotal! + product["totalPrice"];
+      subTotal = subTotal! + product.totalPrice!;
     }    
     return subTotal!;
   }
   
   @override
   double getTotal() {
-    return deliveryFree! + subTotal!;
+    return deliveryFee! + subTotal!;
   }
   
   @override
@@ -164,6 +168,11 @@ class CartpageControllerImp extends CartPageController {
   insertProduct(index, removedItem) {
     productsList.insert(index, removedItem);
     update();
+  }
+  
+  @override
+  goToHomePage() {
+    Get.offAndToNamed(AppRoute.homePage);    
   }
 
 }

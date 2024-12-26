@@ -22,7 +22,7 @@ class CustomBottomAppBarHome extends StatelessWidget{
             return index == 2 ? 
               const Spacer() 
               : CustomButtonBottomAppbar(
-                textButton: bottomAppBarList[i].title!,
+                textButton: bottomAppBarList[i].title!.tr,
                 iconButton: controller.currentPage == i 
                   ? bottomAppBarList[i].selectedIcon!
                   : bottomAppBarList[i].icon!,

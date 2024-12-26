@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:get/get.dart';
 
 class CustomButtonBottomAppbar extends StatelessWidget{
   final String  textButton;
@@ -25,7 +26,7 @@ class CustomButtonBottomAppbar extends StatelessWidget{
             color: active ? AppColor.primaryColor :AppColor.lightGray, 
             size: 30,),
           Text(
-            textButton, 
+            textButton.tr, 
             style: TextStyle(
               color: active ? AppColor.primaryColor :AppColor.lightGray,
             ),)

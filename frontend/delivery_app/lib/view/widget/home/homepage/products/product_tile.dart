@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:frontend/view/widget/home/homepage/products/custom_discount_container.dart';
@@ -19,7 +20,7 @@ class ProductTile extends StatelessWidget {
     super.key,
     required this.productModel,
   });
-
+ 
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -48,7 +49,7 @@ class ProductTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomeProductTileTitle(name: "${productModel.name}"),
+                      CustomeProductTileTitle(name: "${translateDatabase(productModel.name, productModel.nameAr)}"),
                       CutomeProductPrice(
                         fontSize: 16,
                         price: productModel.price!,
@@ -67,7 +68,7 @@ class ProductTile extends StatelessWidget {
                 height: 60,
                 child: CustomDiscountContainer(
                     discountText:
-                        "%${(productModel.discount! * 100).toInt()} \n OFF")),
+                        "%${(productModel.discount! * 100).toInt()} \n ${"off".tr}")),
           ),
           Positioned.fill(
               child: Material(
@@ -94,7 +95,8 @@ class ProductTile extends StatelessWidget {
           )),
           Positioned(
               bottom: 35,
-              right: 5,
+              left: Directionality.of(context) == TextDirection.rtl ? 5 : null,
+              right: Directionality.of(context) == TextDirection.rtl ? null : 5,
               child: CustomeProductTileFav(
                   productModel: productModel,
                   ))

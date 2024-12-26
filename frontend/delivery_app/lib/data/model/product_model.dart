@@ -32,7 +32,7 @@ class ProductModel {
     this.shopModel}
   );
 
-  ProductModel.fromJson(Map json, {int? isFav}) {
+  ProductModel.fromJson(Map json) {
     id = json['id'];
     name = json['name'];
     nameAr = json['arabic_name'];
@@ -44,12 +44,7 @@ class ProductModel {
     quantity = json['quantity'];
     demandedQuantity = json['demandedQuantity'];
     totalPrice = json['totalPrice'];
-    if(json['is_favourite'] != null){
-      isFavorite = json['is_favourite'];
-    }
-    else if(isFav != null){
-      isFavorite = isFav;
-    }
+    isFavorite = json['is_favourite'];
     if(json['category'] != null){
       categoriesModel = CategoriesModel.fromJson(json['category']);
     }

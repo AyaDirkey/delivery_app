@@ -4,34 +4,30 @@ import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/data/datasource/static/remote/home/shops.dart';
 import 'package:get/get.dart';
 
-abstract class ShopsController extends GetxController{
+abstract class ShopsController extends GetxController {
   goToShopDetailsPage(int index);
   getShops();
 }
 
 class ShopsControllerImp extends ShopsController {
-  
-  ShopsData shopsData = ShopsData(Get.find()); 
+  ShopsData shopsData = ShopsData(Get.find());
 
-  StatusRequest statusRequest= StatusRequest.none;
+  StatusRequest statusRequest = StatusRequest.none;
 
-  
   List shopsList = [];
 
   @override
-  getShops() async{
+  getShops() async {
     statusRequest = StatusRequest.loading;
     update();
     var response = await shopsData.getShops();
     print("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
-    if(statusRequest == StatusRequest.success){
+    if (statusRequest == StatusRequest.success) {
       shopsList.addAll(response["data"]["data"]);
       print(shopsList);
-    }
-    else {
-    }
-    update();  
+    } else {}
+    update();
   }
 
   @override
@@ -39,10 +35,13 @@ class ShopsControllerImp extends ShopsController {
     getShops();
     super.onInit();
   }
-  
+
   @override
   goToShopDetailsPage(int index) {
-    Get.toNamed(AppRoute.shopDetailsPage ,arguments: {"shopId": shopsList[index]["id"], "shopName": shopsList[index]["name"]});
+    Get.toNamed(AppRoute.shopDetailsPage, arguments: {
+      "shopId": shopsList[index]["id"],
+      "shopName": shopsList[index]["name"],
+      "shopNameAr": shopsList[index]["arabic_name"]
+    });
   }
-
 }

@@ -20,7 +20,7 @@ class ShopsHomePageWidget extends StatelessWidget {
          widget: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomeTitle(title: "Order from ${controller.shopsList.length} places",),
+            CustomeTitle(title: "${"hp2".tr} ${controller.shopsList.length} ${"hp3".tr}",),
             ...List.generate(controller.shopsList.length, (index) {
                 return ShopTile(
                   shopModel: ShopModel.fromJson(controller.shopsList[index]),

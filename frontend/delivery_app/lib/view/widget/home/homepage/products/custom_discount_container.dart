@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:get/get.dart';
 
 class CustomDiscountContainer extends StatelessWidget {
   final String discountText;
@@ -21,12 +22,15 @@ class CustomDiscountContainer extends StatelessWidget {
               ])),
       child: Center(
         child: Text(
-          discountText,
+          discountText.tr,
           textAlign: TextAlign.center,
           style: Theme.of(context)
               .textTheme
               .bodyMedium
-              ?.copyWith(color: AppColor.white, fontWeight: FontWeight.bold),
+              ?.copyWith(color: 
+              AppColor.white, 
+              fontWeight: FontWeight.bold,
+               fontSize: Directionality.of(context) == TextDirection.rtl ? 12: null),
         ),
       ),
     );

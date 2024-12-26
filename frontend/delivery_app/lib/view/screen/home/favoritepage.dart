@@ -23,7 +23,7 @@ class FavoritePage extends StatelessWidget{
                     Container(
                       margin: const EdgeInsets.only(top: 20),
                       child: Text(
-                        "Favorite",
+                        "hp16".tr,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: AppColor.primaryColor,
                           fontSize: 30
@@ -33,7 +33,7 @@ class FavoritePage extends StatelessWidget{
                     Container(
                       margin: const EdgeInsets.symmetric(vertical: 10),
                       child: Text(
-                        "All your favorite products in one place",
+                        "hp17".tr,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ),

@@ -47,13 +47,8 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   initialData(ProductModel model) {
     productDetails = model;
     quantity = 0;
-    if (productDetails!.discount != 0) {
-      price = productDetails!.price! * productDetails!.discount!;
+      price = productDetails!.price! * (1 - productDetails!.discount!);
       totalprice = 0;
-    } else {
-      price = productDetails!.price!;
-      totalprice = 0;
-    }
     quantityTextController.text = quantity.toString();
     pageImageController = PageController();
     update();
@@ -110,18 +105,18 @@ class ProductDetailsControllerImp extends ProductDetailsController {
     if (cartJson['data'].length != 0) {
       for (var product in cartJson['data']) {
         // Here edit instead of name, id
-        if (product['name'] == productDetails!.name) {
-          if (product['demandedQuantity'] + quantity > product['quantity']) {
-            product['demandedQuantity'] = product['quantity'];
+        ProductModel model = ProductModel.fromJson(product);
+        if (model.id == productDetails!.id) {
+          if (model.demandedQuantity! + quantity! > model.quantity!) {
+            model.demandedQuantity = model.quantity!;
           } else {
-            product['demandedQuantity'] =
-                product['demandedQuantity'] + quantity;
+            model.demandedQuantity =
+                model.demandedQuantity! + quantity!;
           }
-          product['totalPrice'] =
-              product['demandedQuantity'] * product["price"];
-          if (product['discount'] != 0) {
-            product['totalPrice'] = product['totalPrice'] * product['discount'];
-          }
+          model.totalPrice =
+              model.demandedQuantity! * model.price!;
+          model.totalPrice = model.totalPrice! * (1 - model.discount!);
+          product = model.toJson();
           await appServices.sharedPreference
               .setString("cart", jsonEncode(cartJson));
           return;
@@ -143,7 +138,8 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   goToShop() {
     Get.toNamed(AppRoute.shopDetailsPage, arguments: {
       "shopId": productDetails!.shopModel!.id,
-      "shopName": productDetails!.shopModel!.name
+      "shopName": productDetails!.shopModel!.name,
+      "shopNameAr": productDetails!.shopModel!.nameAr
     });
   }
 }

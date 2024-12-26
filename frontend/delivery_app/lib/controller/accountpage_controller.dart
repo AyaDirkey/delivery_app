@@ -1,9 +1,12 @@
+import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:get/get.dart';
 
 abstract class AccountPageController extends GetxController{
   initialData();
   changeLocationExpanded();
+  String getLang();
+  goToLanguagePage();
 }
 
 class AccountpageControllerImp extends AccountPageController {
@@ -40,6 +43,23 @@ class AccountpageControllerImp extends AccountPageController {
   void onInit() {
     initialData();
     super.onInit();
+  }
+  
+  @override
+  String getLang() {
+    String? sharedpreflang = appServices.sharedPreference.getString("language");
+    if(sharedpreflang! == "en"){
+      return "English";
+    }
+    else if (sharedpreflang == "ar"){
+      return "العربية";
+    }
+    return "";
+  }
+  
+  @override
+  goToLanguagePage() {
+    Get.toNamed(AppRoute.languagePage);
   }
 
 }
