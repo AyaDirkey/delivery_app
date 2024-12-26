@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/accountpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/home/homepage/acountpage/custom_setting_tile.dart';
+import 'package:frontend/view/widget/home/acountpage/custom_account_tile.dart';
 import 'package:get/get.dart';
 
 class PersonalInfo extends StatelessWidget {
@@ -13,7 +13,7 @@ class PersonalInfo extends StatelessWidget {
       builder: (controller) => Column(
         children: [
           //email tile
-          CustomSettingTile(
+          CustomAccountTile(
             title: 'login11'.tr,
             leading: Icons.email_outlined,
             trailing: Text(
@@ -23,7 +23,7 @@ class PersonalInfo extends StatelessWidget {
             iconSize: 30,
           ),
           const Divider(),
-          CustomSettingTile(
+          CustomAccountTile(
             title: 'Location'.tr,
             leading: Icons.location_on,
             trailing: IconButton(
@@ -48,7 +48,7 @@ class PersonalInfo extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Column(
                       children: [
-                        CustomSettingTile(
+                        CustomAccountTile(
                           title: 'City'.tr,
                           leading: Icons.circle,
                           trailing: Text(
@@ -66,7 +66,7 @@ class PersonalInfo extends StatelessWidget {
                           ),
                           iconSize: 10,
                         ),
-                        CustomSettingTile(
+                        CustomAccountTile(
                           title: 'Street'.tr,
                           leading: Icons.circle,
                           trailing: Text(

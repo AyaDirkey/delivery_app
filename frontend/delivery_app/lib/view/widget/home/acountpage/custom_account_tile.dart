@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:frontend/core/constant/color.dart';
 
-class CustomSettingTile extends StatelessWidget {
+class CustomAccountTile extends StatelessWidget {
   final String title;
   final IconData leading;
   final Widget trailing;
   final double iconSize;
-  const CustomSettingTile(
+  const CustomAccountTile(
       {super.key,
       required this.title,
       required this.leading,

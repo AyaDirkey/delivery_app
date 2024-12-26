@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/accountpage_controller.dart';
-import 'package:frontend/view/widget/home/homepage/acountpage/custom_setting_tile.dart';
+import 'package:frontend/view/widget/home/acountpage/custom_account_tile.dart';
 import 'package:get/get.dart';
 
 class Settings extends StatelessWidget {
@@ -13,7 +13,7 @@ class Settings extends StatelessWidget {
         children: [
           Stack(
             children: [
-              CustomSettingTile(
+              CustomAccountTile(
                 title: 'Languages'.tr,
                 leading: Icons.language,
                 trailing: Text(

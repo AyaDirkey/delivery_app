@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/accountpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/home/homepage/acountpage/custom_profilepic.dart';
-import 'package:frontend/view/widget/home/homepage/acountpage/personalinfo.dart';
-import 'package:frontend/view/widget/home/homepage/acountpage/settings.dart';
+import 'package:frontend/view/widget/home/acountpage/custom_account_container.dart';
+import 'package:frontend/view/widget/home/acountpage/custom_profilepic.dart';
+import 'package:frontend/view/widget/home/acountpage/personalinfo.dart';
+import 'package:frontend/view/widget/home/acountpage/settings.dart';
 import 'package:get/get.dart';
 
 class AccountPage extends StatelessWidget {
@@ -27,9 +28,17 @@ class AccountPage extends StatelessWidget {
                             top: 0,
                             child: IconButton(
                               onPressed: (){}, 
-                                icon:  const Icon(
+                                icon: Icon(
                                 Icons.edit,
                                 color: AppColor.primaryColor,
+                                shadows: [
+                                  BoxShadow(
+                                    color: AppColor.black.withOpacity(0.4),
+                                    offset: const Offset(0, 1),
+                                    blurRadius: 3,
+                                    spreadRadius: 3,
+                                  )
+                                ],
                                 size: 30,
                               )
                             ),
@@ -65,26 +74,13 @@ class AccountPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.all(5),
-                        margin: const EdgeInsets.only(top: 30, bottom: 30),
-                        decoration: BoxDecoration(
-                            color: AppColor.darkGray2,
-                            borderRadius: BorderRadius.circular(10)),
-                        child: const PersonalInfo(),
-                    ),
+                    const SizedBox(height: 20,),
+                    const CustomAccountContainer(child: PersonalInfo(),),
                     Text(
-                      "Settings",
+                      "Setting",
                       style: Theme.of(context).textTheme.bodyMedium
                     ),
-                    Container(
-                        padding: const EdgeInsets.all(5),
-                        margin: const EdgeInsets.only(top: 10, bottom: 30),
-                        decoration: BoxDecoration(
-                            color: AppColor.darkGray2,
-                            borderRadius: BorderRadius.circular(10)),
-                        child: const Settings()
-                    ),
+                    const CustomAccountContainer(child: Settings(),)
                   ],
                 ),
               )));
