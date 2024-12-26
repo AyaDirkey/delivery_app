@@ -7,6 +7,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail; 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Support\Facades\DB;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -45,6 +46,8 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function favourites(){
-        return $this->belongsToMany(Product::class, 'break_tables', 'user_id', 'product_id')->with('images');
+        return $this->belongsToMany(Product::class, 'break_tables', 'user_id', 'product_id')
+            ->with(['images', 'category', 'shop'])
+            ->select('products.*', DB::raw('1 as is_favourite'));
     }
 }

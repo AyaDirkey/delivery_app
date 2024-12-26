@@ -12,7 +12,7 @@ class ShopController extends APIController
     public function index()
     {
         $shops = Shop::with('images')->paginate(10);
-        
+
         return $this->ok(
             __('shops sent'),
             $shops
@@ -22,18 +22,18 @@ class ShopController extends APIController
 
     public function show(ShowShopRequest $request)
     {
-        $shop = Shop::find($request->id);
+        $shop = Shop::where('id', '=', $request->id)->with('images')->get()[0];
 
         $user_id = $this->checkUserID($request);
-        $products = Product::with(['images','category','shop'])
-        ->where('shop_id', '=', $request->id)
-        ->where('products.quantity', '>', 0)
-        ->leftjoin('break_tables', function ($join) use ($user_id) {
-            $join->on('products.id', '=', 'break_tables.product_id')
-            ->where('break_tables.user_id', '=', $user_id);
-        })
-        ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
-        ->paginate(10);
+        $products = Product::with(['images', 'category', 'shop'])
+            ->where('shop_id', '=', $request->id)
+            ->where('products.quantity', '>', 0)
+            ->leftjoin('break_tables', function ($join) use ($user_id) {
+                $join->on('products.id', '=', 'break_tables.product_id')
+                    ->where('break_tables.user_id', '=', $user_id);
+            })
+            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
+            ->paginate(10);
         return $this->ok(
             __('shop details sent'),
             [
@@ -49,7 +49,7 @@ class ShopController extends APIController
     {
         $attributes = $request->validate($request->rules());
         $shop = Shop::create($attributes);
-        $images=$this->addImages($request->images, 'shop_id', $shop->id,'shops');
+        $images = $this->addImages($request->images, 'shop_id', $shop->id, 'shops');
 
         return $this->ok(
             __("category added"),
@@ -59,5 +59,5 @@ class ShopController extends APIController
             ]
         );
     }
-    
+
 }

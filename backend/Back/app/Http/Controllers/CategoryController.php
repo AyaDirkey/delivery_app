@@ -25,7 +25,7 @@ class CategoryController extends APIController
         $category = Category::where('id', '=', $request->id)->with('images')->get()[0];
 
         $user_id = $this->checkUserID($request);
-        $products = Product::with(['images', 'shop', 'category'])
+        $products = Product::with(['images', 'category', 'shop'])
             ->where('category_id', '=', $request->id)
             ->where('products.quantity', '>', 0)
             ->leftjoin('break_tables', function ($join) use ($user_id) {
@@ -34,7 +34,6 @@ class CategoryController extends APIController
             })
             ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
             ->paginate(10);
-        //return $this->ok('',$category);
         return $this->ok(
             __('category details sent'),
             [
