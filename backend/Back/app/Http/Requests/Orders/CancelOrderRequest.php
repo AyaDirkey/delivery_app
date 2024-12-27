@@ -12,11 +12,15 @@ class CancelOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        if($this->user()->tokenCan(Abilities::ADMIN))return true;
-        $order=Order::firstWhere('id',$this->id);
-        if($order->status == 'delivering')return false;
-        if($order->status == 'delivered')return false;
-        if($order->user_id != $this->user()->id)return false;
+        if ($this->user()->tokenCan(Abilities::ADMIN))
+            return true;
+        $order = Order::firstWhere('id', $this->id);
+        if ($order->status == 'delivering')
+            return false;
+        if ($order->status == 'delivered')
+            return false;
+        if ($order->user_id != $this->user()->id)
+            return false;
         return true;
     }
 

@@ -11,7 +11,8 @@ class ResendCodeRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->email_verified_at == null;;
+        return $this->user()->email_verified_at == null;
+        ;
     }
 
     /**

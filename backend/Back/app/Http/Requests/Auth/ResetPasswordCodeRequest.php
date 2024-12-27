@@ -12,11 +12,11 @@ class ResetPasswordCodeRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        if ($this->hasHeader('Authorization')) { 
-            $token = str_replace('Bearer ', '', $this->header('Authorization')); 
-            $accessToken = PersonalAccessToken::findToken($token); 
-            if ($accessToken) { 
-                Auth::setUser($accessToken->tokenable); 
+        if ($this->hasHeader('Authorization')) {
+            $token = str_replace('Bearer ', '', $this->header('Authorization'));
+            $accessToken = PersonalAccessToken::findToken($token);
+            if ($accessToken) {
+                Auth::setUser($accessToken->tokenable);
             }
         }
         return !Auth::user();

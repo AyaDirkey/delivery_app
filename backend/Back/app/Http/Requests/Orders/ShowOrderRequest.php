@@ -12,11 +12,11 @@ class ShowOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        if($this->user()->tokenCan(Abilities::ADMIN)){
+        if ($this->user()->tokenCan(Abilities::ADMIN)) {
             return true;
         }
-        $order=Order::firstWhere('id','=',$this->id);
-        if($order->user_id == $this->user()->id){
+        $order = Order::firstWhere('id', '=', $this->id);
+        if ($order->user_id == $this->user()->id) {
             return true;
         }
         return false;
@@ -30,7 +30,7 @@ class ShowOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id'=> ['required','exists:orders,id']
+            'id' => ['required', 'exists:orders,id']
         ];
     }
 }

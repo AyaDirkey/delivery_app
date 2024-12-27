@@ -12,11 +12,11 @@ class ResetPasswordRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        if ($this->hasHeader('Authorization')) { 
-            $token = str_replace('Bearer ', '', $this->header('Authorization')); 
-            $accessToken = PersonalAccessToken::findToken($token); 
-            if ($accessToken) { 
-                Auth::setUser($accessToken->tokenable); 
+        if ($this->hasHeader('Authorization')) {
+            $token = str_replace('Bearer ', '', $this->header('Authorization'));
+            $accessToken = PersonalAccessToken::findToken($token);
+            if ($accessToken) {
+                Auth::setUser($accessToken->tokenable);
             }
         }
         return !Auth::user();
@@ -30,8 +30,8 @@ class ResetPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'otp' => ['required','string'],
-            'email' => ['required','email','exists:users,email'],
+            'otp' => ['required', 'string'],
+            'email' => ['required', 'email', 'exists:users,email'],
             'password' => ['required', 'string', 'min:8']
         ];
     }

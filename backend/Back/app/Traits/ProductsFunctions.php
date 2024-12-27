@@ -7,15 +7,17 @@ use PHPUnit\Framework\Attributes\UsesFunction;
 use App\Models\Location;
 use App\Models\Product;
 use Exception;
-trait ProductsFunctions{
-    
-    
-    protected function orderProducts($relations){
+trait ProductsFunctions
+{
+
+
+    protected function orderProducts($relations)
+    {
         $products = [];
         foreach ($relations as $entry) {
             $product = Product::firstWhere('id', $entry->product_id)
                 ->with('images');
-            
+
             $products[] = [
                 'name' => $product->name,
                 'arabic_name' => $product->arabic_name,
@@ -27,18 +29,19 @@ trait ProductsFunctions{
         }
         return $products;
     }
-    
-    protected function checkQuantity($products){
-        $totalPrice=20;
-        foreach($products as $productRequired){
-            $product=Product::firstWhere('id',$productRequired->id);
-            if($product->quantity < $productRequired->quantity){
+
+    protected function checkQuantity($products)
+    {
+        $totalPrice = 20;
+        foreach ($products as $productRequired) {
+            $product = Product::firstWhere('id', $productRequired->id);
+            if ($product->quantity < $productRequired->quantity) {
                 return [
                     'available' => false,
                     0
                 ];
             }
-            $totalPrice+=$product->price * $productRequired->quantity * (100 - $product->discount)/100.0;
+            $totalPrice += $product->price * $productRequired->quantity * (100 - $product->discount) / 100.0;
         }
         return [
             'available' => true,
@@ -46,25 +49,27 @@ trait ProductsFunctions{
         ];
     }
 
-    protected function bookProducts($products,$order_id){
-        $attributes['order_id']=$order_id;
-        foreach($products as $productRequired){
-            $product=Product::firstWhere('id',$productRequired->id);
-            $attributes['product_id']=$product->id;
-            $attributes['quantity']=$productRequired->quantity;
-            $attributes['product_price']=$product->price * (100 - $product->discount)/100.0;
+    protected function bookProducts($products, $order_id)
+    {
+        $attributes['order_id'] = $order_id;
+        foreach ($products as $productRequired) {
+            $product = Product::firstWhere('id', $productRequired->id);
+            $attributes['product_id'] = $product->id;
+            $attributes['quantity'] = $productRequired->quantity;
+            $attributes['product_price'] = $product->price * (100 - $product->discount) / 100.0;
             BreakTable::create($attributes);
-            $product->quantity-=$productRequired->quantity;
+            $product->quantity -= $productRequired->quantity;
             $product->save();
         }
     }
 
-    protected function cancelBookedProducts($relations){
-        foreach($relations as $relation){
-            $product = Product::firstWhere('id',$relation->product_id);
-            $product->quantity+=$relation->quantity;
+    protected function cancelBookedProducts($relations)
+    {
+        foreach ($relations as $relation) {
+            $product = Product::firstWhere('id', $relation->product_id);
+            $product->quantity += $relation->quantity;
             $product->save();
-            $bt=BreakTable::find($relation->id);
+            $bt = BreakTable::find($relation->id);
             $bt->delete();
         }
     }

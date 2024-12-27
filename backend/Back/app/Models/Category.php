@@ -19,10 +19,12 @@ class Category extends Model
         'updated_at',
     ];
 
-    public function products(){
-        return $this->hasMany(Product::class,'category_id');
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'category_id');
     }
-    public function images() {
+    public function images()
+    {
         return $this->hasMany(Image::class, 'category_id');
     }
 }

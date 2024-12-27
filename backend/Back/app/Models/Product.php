@@ -30,15 +30,18 @@ class Product extends Model
         'updated_at',
     ];
 
-    public function category(){
-        return $this->belongsTo(Category::class , 'category_id');
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
-    public function shop(){
-        return $this->belongsTo(Shop::class , 'shop_id');
+    public function shop()
+    {
+        return $this->belongsTo(Shop::class, 'shop_id');
     }
 
-    public function images() {
+    public function images()
+    {
         return $this->hasMany(Image::class, 'product_id');
     }
 

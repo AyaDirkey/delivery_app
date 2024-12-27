@@ -13,8 +13,9 @@ class UpdateOrderStatusRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $order=Order::firstWhere('id',$this->id);
-        if($order->status=="Delivered")return false;
+        $order = Order::firstWhere('id', $this->id);
+        if ($order->status == "Delivered")
+            return false;
         return $this->user()->tokenCan(Abilities::ADMIN);
     }
 

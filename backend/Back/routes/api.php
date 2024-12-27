@@ -32,6 +32,7 @@ Route::middleware('auth:sanctum')->prefix('user')->controller(UserController::cl
     Route::post('/favourites', 'favourites');
     Route::post('/favourites/add', 'addFavourite');
     Route::post('/favourites/remove', 'removeFavourite');
+    Route::post('/search', 'search');
 });
 
 
@@ -58,7 +59,6 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
     Route::middleware('auth:sanctum')->post('/store', 'store');
     Route::middleware('auth:sanctum')->post('/update', 'update');
     Route::middleware('auth:sanctum')->post('/destroy', 'destroy');
-    // Route::post('/filter_search' , 'filter_search'); 
 });
 
 

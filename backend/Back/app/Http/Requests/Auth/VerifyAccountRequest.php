@@ -11,7 +11,7 @@ class VerifyAccountRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->email_verified_at==null;
+        return $this->user()->email_verified_at == null;
     }
 
     /**
@@ -22,7 +22,7 @@ class VerifyAccountRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'otp'=> ['required', 'string', 'min:5', 'max:5']
+            'otp' => ['required', 'string', 'min:5', 'max:5']
         ];
     }
 }

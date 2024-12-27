@@ -101,30 +101,9 @@ class ProductController extends APIController
     {
         $product = Product::firstWhere('id', $request->id);
 
-        $product->quantity=-99999;
+        $product->quantity = -99999;
         $product->save();
         return $this->message(__('product deleted'));
     }
-
-
-    // public function filter_search(Request $request) {
-    //     $keyword = '%' . $request->input('data.name') . '%';
-
-    //     $products = Product::where('name', 'like', $keyword)->get('name');
-    //     $shops = Shop::where('name', 'like', $keyword)->get('name');
-
-    //         return response()->json([
-    //             'message' => 'Products and shops sent',
-    //             'data' => [
-    //                 'products' => $products,
-    //                 'shops' => $shops
-    //             ]
-    //         ], 200);
-
-    //     return response()->json([
-    //         'message' => 'no products or shops found'
-    //     ], 400);
-    // }
-
 
 }

@@ -12,11 +12,11 @@ class RegisterUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        if ($this->hasHeader('Authorization')) { 
-            $token = str_replace('Bearer ', '', $this->header('Authorization')); 
-            $accessToken = PersonalAccessToken::findToken($token); 
-            if ($accessToken) { 
-                Auth::setUser($accessToken->tokenable); 
+        if ($this->hasHeader('Authorization')) {
+            $token = str_replace('Bearer ', '', $this->header('Authorization'));
+            $accessToken = PersonalAccessToken::findToken($token);
+            if ($accessToken) {
+                Auth::setUser($accessToken->tokenable);
             }
         }
         return !Auth::user();
@@ -32,8 +32,8 @@ class RegisterUserRequest extends FormRequest
         return [
             'first_name' => ['required', 'string'],
             'last_name' => ['required', 'string'],
-            'number' => ['required', 'string', 'min:10', 'max:10','unique:users,number'],
-            'email' => ['required','string','email','max:255','unique:users,email'],
+            'number' => ['required', 'string', 'min:10', 'max:10', 'unique:users,number'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
         ];
     }

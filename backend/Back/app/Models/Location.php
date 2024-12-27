@@ -10,7 +10,7 @@ use App\Models\User;
 class Location extends Model
 {
     use HasFactory;
-    
+
     protected $fillable = [
         'longitude',
         'langitude',
@@ -23,11 +23,13 @@ class Location extends Model
         'created_at',
         'updated_at'
     ];
-    public function users(){
-        return $this->hasMany(User::class,'location_id');
+    public function users()
+    {
+        return $this->hasMany(User::class, 'location_id');
     }
-    
-    public function orders(){
-        return $this->hasMany(Order::class,'location_id');
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'location_id');
     }
 }

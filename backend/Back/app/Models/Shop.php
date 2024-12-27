@@ -21,11 +21,13 @@ class Shop extends Model
         'updated_at',
     ];
 
-    public function products(){
-        return $this->hasMany(Product::class,'shop_id');
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'shop_id');
     }
-     
-    public function images() {
-        return $this->hasMany(Image::class,'shop_id');
+
+    public function images()
+    {
+        return $this->hasMany(Image::class, 'shop_id');
     }
 }

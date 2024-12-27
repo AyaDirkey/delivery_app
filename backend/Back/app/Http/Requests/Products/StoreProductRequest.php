@@ -28,8 +28,8 @@ class StoreProductRequest extends FormRequest
             'arabic_description' => ['required', 'string'],
             'price' => ['required', 'numeric'],
             'quantity' => ['required', 'numeric'],
-            'category_name' => ['required', 'string','exists:categories,name'],
-            'shop_name' => ['required', 'string','exists:shops,name'],
+            'category_name' => ['required', 'string', 'exists:categories,name'],
+            'shop_name' => ['required', 'string', 'exists:shops,name'],
             'discount' => ['required', 'numeric', 'between:0,100'],
         ];
     }
