@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:get/get.dart';
 
-class CustomHomePageAppbBar extends GetView<HomePageControllerImp>{
+class CustomHomePageAppbBar extends StatelessWidget{
   final String searchHintText;
-  final void Function()? onPressedSearch;
+  final void Function(String)? onFieldSubmitted;
+  final void Function()? onSearchIconPressed;
   final void Function()? onPressedNotification;
+  final void Function(String)? onChanged;
+  final TextEditingController searchcontroller;
   const CustomHomePageAppbBar({
     super.key, 
     required this.searchHintText, 
     required this.onPressedNotification,
-    required this.onPressedSearch
+    required this.onFieldSubmitted,
+    required this.onChanged,
+    required this.searchcontroller, this.onSearchIconPressed
   });
 
   @override
@@ -35,11 +38,16 @@ class CustomHomePageAppbBar extends GetView<HomePageControllerImp>{
               ],
               ),
               child: TextFormField(
-                controller: controller.searchController,
+                onChanged: onChanged,
+                controller: searchcontroller,
+                cursorColor: AppColor.primaryColor,
                 style: Theme.of(context).textTheme.labelMedium,
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search,
-                    color: AppColor.primaryColor,),
+                  prefixIcon: IconButton(
+                    onPressed: onSearchIconPressed,
+                    icon: const Icon(Icons.search,
+                      color: AppColor.primaryColor,),
+                  ),
                   hintText: searchHintText,
                   hintStyle: Theme.of(context).textTheme.labelMedium,
                   border: OutlineInputBorder(
@@ -49,9 +57,7 @@ class CustomHomePageAppbBar extends GetView<HomePageControllerImp>{
                   filled: true,
                   fillColor: AppColor.white,
                 ),
-                onFieldSubmitted: (val){
-                  print("*************************$val");
-                },
+                onFieldSubmitted: onFieldSubmitted,
               ),
             )
           ),

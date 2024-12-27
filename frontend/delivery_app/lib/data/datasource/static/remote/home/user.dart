@@ -20,4 +20,10 @@ class UserData {
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
+  search(String word, String token) async{
+    var response = await crud.postData(AppLink.search, {
+        "word" : word,
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
 }

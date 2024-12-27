@@ -3,44 +3,64 @@ import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/screen/home/homepage/category_products_homepage_widget.dart';
+import 'package:frontend/view/screen/home/homepage/search_homepage.dart';
 import 'package:frontend/view/screen/home/homepage/shops_homepage_widget.dart';
 import 'package:frontend/view/widget/home/homepage/custom_appbar.dart';
 import 'package:frontend/view/widget/home/homepage/categories/categories_list.dart';
 import 'package:get/get.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage ({super.key});
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     Get.put(HomePageControllerImp());
-    return  Scaffold(
+    return Scaffold(
       backgroundColor: AppColor.background,
       body: GetBuilder<HomePageControllerImp>(
-        builder: (controller) =>
-        RefreshIndicator(
-            onRefresh: () => controller.getCategories(),
-          child: HandlingDataView(
-            statusRequest: controller.statusRequest, 
-            widget: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: ListView(
-                children: [
-                  CustomHomePageAppbBar(
-                    searchHintText: "hp1".tr,
-                    onPressedSearch: (){},
-                    onPressedNotification: (){},
+          builder: (controller) => RefreshIndicator(
+                onRefresh: () => controller.getCategories(),
+                child: HandlingDataView(
+                  statusRequest: controller.statusRequest,
+                  widget: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: ListView(
+                      children: [
+                        CustomHomePageAppbBar(
+                          searchHintText: "hp1".tr,
+                          onFieldSubmitted: (value) {
+                            if(value != ""){
+                              controller.onSearch();
+                              controller.search();
+                            }
+                          },
+                          onSearchIconPressed : (){
+                            if(controller.searchController!.text != ""){
+                              controller.onSearch();
+                              controller.search();
+                            }
+                          },
+                          onChanged: (value) {
+                            controller.checkSearch(value);
+                          },
+                          onPressedNotification: () {},
+                          searchcontroller: controller.searchController!,
+                        ),
+                        !controller.isSearching
+                        ? Column(
+                          children: [
+                            const CategoriesList(),
+                            controller.selectedCategory == -1
+                            ? const ShopsHomePageWidget()
+                            : const CategoryProductsHomepageWidget()
+                          ],
+                        )
+                        : const SearchHomepage()
+                      ],
                     ),
-                    const CategoriesList(),
-                    controller.selectedCategory == -1 ? const ShopsHomePageWidget()
-                    : const CategoryProductsHomepageWidget()
-                ],
-            ),
-          ),
-          ),
-        )
-      ),
+                  ),
+                ),
+              )),
     );
   }
 }
-
