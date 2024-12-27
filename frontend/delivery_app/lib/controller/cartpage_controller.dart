@@ -20,6 +20,7 @@ abstract class CartPageController extends GetxController{
   removeProduct(int index);
   insertProduct(int index, ProductModel removedItem);
   goToHomePage();
+  goToCheckout();
 }
 
 class CartpageControllerImp extends CartPageController {
@@ -173,6 +174,11 @@ class CartpageControllerImp extends CartPageController {
   @override
   goToHomePage() {
     Get.offAndToNamed(AppRoute.homePage);    
+  }
+  
+  @override
+  goToCheckout() {
+    Get.toNamed(AppRoute.checkout);    
   }
 
 }

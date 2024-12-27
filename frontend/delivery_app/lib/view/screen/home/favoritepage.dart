@@ -14,33 +14,36 @@ class FavoritePage extends StatelessWidget{
       backgroundColor: AppColor.background,
       body: GetBuilder<FavoriteControllerImp>(
           builder: (controller) =>
-            HandlingDataView(
-              statusRequest: controller.statusRequest, 
-              widget: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: ListView(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(top: 20),
-                      child: Text(
-                        "hp16".tr,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: AppColor.primaryColor,
-                          fontSize: 30
+            RefreshIndicator(
+              onRefresh: () => controller.getFavorites(),
+              child: HandlingDataView(
+                statusRequest: controller.statusRequest, 
+                widget: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  child: ListView(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(top: 20),
+                        child: Text(
+                          "hp16".tr,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            color: AppColor.primaryColor,
+                            fontSize: 30
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                      margin: const EdgeInsets.symmetric(vertical: 10),
-                      child: Text(
-                        "hp17".tr,
-                        style: Theme.of(context).textTheme.bodyMedium,
+                      Container(
+                        margin: const EdgeInsets.symmetric(vertical: 10),
+                        child: Text(
+                          "hp17".tr,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
                       ),
-                    ),
-                    ProductsList(productsList: controller.productsList),
-                ],
+                      ProductsList(productsList: controller.productsList),
+                  ],
+                  )
                 )
-              )
+              ),
             )
         ),
     );

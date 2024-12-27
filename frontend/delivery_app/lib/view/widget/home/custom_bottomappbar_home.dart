@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/homscreen_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/data/datasource/static/static.dart';
 import 'package:frontend/view/widget/home/custom_button_bottomappbar.dart';
 import 'package:get/get.dart';
 
@@ -17,15 +16,15 @@ class CustomBottomAppBarHome extends StatelessWidget{
         shape: const CircularNotchedRectangle(),
         notchMargin: 10,
         child: Row (children: [
-          ...List.generate(bottomAppBarList.length + 1, (index) {
+          ...List.generate(controller.bottomAppBarList.length + 1, (index) {
             int i = index > 2 ? index - 1 : index;
             return index == 2 ? 
               const Spacer() 
               : CustomButtonBottomAppbar(
-                textButton: bottomAppBarList[i].title!.tr,
+                textButton: controller.bottomAppBarList[i].title!,
                 iconButton: controller.currentPage == i 
-                  ? bottomAppBarList[i].selectedIcon!
-                  : bottomAppBarList[i].icon!,
+                  ? controller.bottomAppBarList[i].selectedIcon!
+                  : controller.bottomAppBarList[i].icon!,
                 onPressed: (){
                   controller.changePage(i);
                 },

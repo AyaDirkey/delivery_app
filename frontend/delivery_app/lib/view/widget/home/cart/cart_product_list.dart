@@ -42,11 +42,12 @@ class CartProductList extends StatelessWidget {
                     ]),
                 borderRadius: BorderRadius.circular(10)),
             height: 120,
-            width: 120,
-            child: Image.network(
+            width: 120, 
+            child: productModel.images != null && productModel.images!.isNotEmpty
+            ? Image.network(
               "${AppLink.images}/${productModel.images?[0]["path"]}",
               fit: BoxFit.contain,
-            ),
+            ): Center(child: Text("no image found")),
           ),
           Expanded(
             flex: 5,

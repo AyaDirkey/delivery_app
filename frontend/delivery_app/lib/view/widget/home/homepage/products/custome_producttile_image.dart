@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:get/get.dart';
 
 class CustomeProductTileImage extends StatelessWidget {
   final String image;
@@ -26,7 +27,7 @@ class CustomeProductTileImage extends StatelessWidget {
           //         ),
           child: image == ""
             ? Center(child: Text(
-              "image not found",
+              "hp18".tr,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontStyle: FontStyle.italic
               )

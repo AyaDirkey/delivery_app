@@ -103,9 +103,9 @@ class ProductDetailsControllerImp extends ProductDetailsController {
     }
     Map cartJson = jsonDecode(cart!);
     if (cartJson['data'].length != 0) {
-      for (var product in cartJson['data']) {
+      for (int i = 0; i < cartJson.length;  cartJson['data']) {
         // Here edit instead of name, id
-        ProductModel model = ProductModel.fromJson(product);
+        ProductModel model = ProductModel.fromJson(cartJson['data'][i]);
         if (model.id == productDetails!.id) {
           if (model.demandedQuantity! + quantity! > model.quantity!) {
             model.demandedQuantity = model.quantity!;
@@ -116,7 +116,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
           model.totalPrice =
               model.demandedQuantity! * model.price!;
           model.totalPrice = model.totalPrice! * (1 - model.discount!);
-          product = model.toJson();
+          cartJson['data'][i] = model.toJson();
           await appServices.sharedPreference
               .setString("cart", jsonEncode(cartJson));
           return;

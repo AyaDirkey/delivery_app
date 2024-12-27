@@ -18,23 +18,26 @@ class HomePage extends StatelessWidget {
       backgroundColor: AppColor.background,
       body: GetBuilder<HomePageControllerImp>(
         builder: (controller) =>
-        HandlingDataView(
-          statusRequest: controller.statusRequest, 
-          widget: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: ListView(
-              children: [
-                CustomHomePageAppbBar(
-                  searchHintText: "hp1".tr,
-                  onPressedSearch: (){},
-                  onPressedNotification: (){},
-                  ),
-                  const CategoriesList(),
-                  controller.selectedCategory == -1 ? const ShopsHomePageWidget()
-                  : const CategoryProductsHomepageWidget()
-              ],
+        RefreshIndicator(
+            onRefresh: () => controller.getCategories(),
+          child: HandlingDataView(
+            statusRequest: controller.statusRequest, 
+            widget: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: ListView(
+                children: [
+                  CustomHomePageAppbBar(
+                    searchHintText: "hp1".tr,
+                    onPressedSearch: (){},
+                    onPressedNotification: (){},
+                    ),
+                    const CategoriesList(),
+                    controller.selectedCategory == -1 ? const ShopsHomePageWidget()
+                    : const CategoryProductsHomepageWidget()
+                ],
+            ),
           ),
-        ),
+          ),
         )
       ),
     );

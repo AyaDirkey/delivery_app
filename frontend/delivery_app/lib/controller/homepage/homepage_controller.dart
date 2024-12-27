@@ -41,13 +41,14 @@ class HomePageControllerImp extends HomePageController {
   }
 
   @override
-  getCategories() async{
+  Future<void> getCategories() async{
     statusRequest = StatusRequest.loading;
     update();
     var response = await categoriesData.getCategories();
     //print("=============================== Controller categories $response ");
     statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
+        categoriesList.clear();
         categoriesList.addAll(response["data"]["data"]);
         print(categoriesList);
       }

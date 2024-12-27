@@ -17,7 +17,7 @@ class Settings extends StatelessWidget {
                 title: 'Languages'.tr,
                 leading: Icons.language,
                 trailing: Text(
-                  "${controller.getLang()}",
+                  controller.getLang(),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 iconSize: 30,

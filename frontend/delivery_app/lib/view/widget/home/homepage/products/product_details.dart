@@ -169,7 +169,12 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
                 // Image.network(
                 //     "${AppLink.images}/${controller.productDetails!.images?[0]["path"]}"
                 )
-            : const Center(child: Text("image not found")),
+            : Center(child: Text(
+              "hp18".tr,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontStyle: FontStyle.italic
+              )
+            )),
         Visibility(
           visible: controller.productDetails!.discount != 0,
           child: Positioned(

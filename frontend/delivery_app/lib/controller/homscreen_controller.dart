@@ -1,3 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:frontend/data/model/bottom_appbar_model.dart';
+import 'package:frontend/view/screen/home/accountpage.dart';
+import 'package:frontend/view/screen/home/favoritepage.dart';
+import 'package:frontend/view/screen/home/homepage/homepage.dart';
+import 'package:frontend/view/screen/home/orderspage.dart';
 import 'package:get/get.dart';
 
 abstract class HomeScreenController extends GetxController {
@@ -7,6 +13,33 @@ abstract class HomeScreenController extends GetxController {
 class HomeScreenControllerImp extends HomeScreenController {
 
   int currentPage = 0;
+  
+  List<BottomAppBarModel> bottomAppBarList = [
+  BottomAppBarModel(
+    title: "ba1",
+    icon: Icons.home_outlined,
+    selectedIcon: Icons.home,
+    widget: const HomePage(),
+  ),
+  BottomAppBarModel(
+    title: "ba2",
+    icon: Icons.favorite_outline,
+    selectedIcon: Icons.favorite,
+    widget: const FavoritePage(),
+  ),
+  BottomAppBarModel(
+    title: "ba3",
+    icon: Icons.list_alt_outlined,
+    selectedIcon: Icons.list_alt,
+    widget: const OrdersPage(),
+  ),
+  BottomAppBarModel(
+    title: "ba4",
+    icon: Icons.account_circle_outlined,
+    selectedIcon: Icons.account_circle,
+    widget: const AccountPage(),
+  ),
+];
 
   @override
   changePage(int curr) {

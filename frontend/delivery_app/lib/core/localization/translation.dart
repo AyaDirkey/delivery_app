@@ -90,6 +90,10 @@ class AppTranslation extends Translations {
       "hp15" : "has been deleted",
       "hp16" : "Favorite",
       "hp17" : "All your favorite products in one place",
+      "hp18" : "image not found",
+      "hp19" : "Checkout",
+      "hp20" : "",
+      "hp21" : "",
 
       //bottom app bar
       "ba1" : "Home",
@@ -186,6 +190,10 @@ class AppTranslation extends Translations {
       "hp15" : "قد تم حذفه من السلة",
       "hp16" : "المفضلة",
       "hp17" : "كل منتجاتك المفضلة في مكان واحد",
+      "hp18" : "الصورة مفقودة",
+      "hp19" : "الدفع",
+      "hp20" : "",
+      "hp21" : "",
 
       //bottom app bar
       "ba1" : "رئيسية",

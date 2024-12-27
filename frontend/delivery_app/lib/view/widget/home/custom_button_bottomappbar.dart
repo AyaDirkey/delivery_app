@@ -25,11 +25,14 @@ class CustomButtonBottomAppbar extends StatelessWidget{
             iconButton,
             color: active ? AppColor.primaryColor :AppColor.lightGray, 
             size: 30,),
-          Text(
-            textButton.tr, 
-            style: TextStyle(
-              color: active ? AppColor.primaryColor :AppColor.lightGray,
-            ),)
+          
+               Text(
+                textButton.tr, 
+                style: TextStyle(
+                  color: active ? AppColor.primaryColor :AppColor.lightGray,
+                ),
+            
+          )
         ],
       ),
     );

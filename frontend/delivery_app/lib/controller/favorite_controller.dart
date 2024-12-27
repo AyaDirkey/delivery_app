@@ -31,6 +31,7 @@ class FavoriteControllerImp extends FavoriteController {
     print("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
+      productsList.clear();
       List responseData = response["data"];
       productsList.addAll(responseData.map((element) => ProductModel.fromJson(element)));
       print(productsList);

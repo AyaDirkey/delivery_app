@@ -15,6 +15,7 @@ class AppRoute {
   static const String successResetpassword = "/successresetpassword" ;  
 
   static const String cartPage = "/cartPage" ; 
+  static const String checkout = "/checkout" ;
 
   //homepage
   static const String homePage = "/homepage" ;

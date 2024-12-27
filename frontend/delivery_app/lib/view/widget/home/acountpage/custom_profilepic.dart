@@ -42,19 +42,23 @@ class CustomProfilePicture extends StatelessWidget {
                 color: AppColor.whitePrimaryColor,
                 borderRadius: BorderRadius.circular(100),
               ),
-              child: Text(
-                  name[0].toUpperCase(),
-                  style: const TextStyle(
-                      fontSize: 60.0,
-                      color: AppColor.primaryColor,
-                      fontWeight: FontWeight.bold,
-                      shadows: [
-                        Shadow(
-                            blurRadius: 3.0,
-                            color: AppColor.black,
-                            offset: Offset(2.0, 2.0))
-                      ]),
-                ),
+              child: Container(
+                margin: Directionality.of(context) == TextDirection.rtl 
+                  ? const EdgeInsets.only(top: 20) : null,
+                child: Text(
+                    name[0].toUpperCase(),
+                    style: const TextStyle(
+                        fontSize: 60.0,
+                        color: AppColor.primaryColor,
+                        fontWeight: FontWeight.bold,
+                        shadows: [
+                          Shadow(
+                              blurRadius: 3.0,
+                              color: AppColor.black,
+                              offset: Offset(2.0, 2.0))
+                        ]),
+                  ),
+              ),
             )
             : null,
       ),
