@@ -23,7 +23,7 @@ class AppTranslation extends Translations {
 
       //map
       "map1" : "Search Place...",
-      "map2" : "Confirm",
+      "map2" : "Back to checkout",
       "map3" : "Skip",
 
       //Login
@@ -92,8 +92,27 @@ class AppTranslation extends Translations {
       "hp17" : "All your favorite products in one place",
       "hp18" : "image not found",
       "hp19" : "Checkout",
-      "hp20" : "",
-      "hp21" : "",
+      "hp20" : "Order Details",
+      "hp21" : "How would you like to pay?",
+      "hp22" : "Order Summary",
+      "hp23" : "Order Now",
+      "hp24" : "Name",
+      "hp25" : "Location",
+      "hp26" : "Phone",
+      "hp27" : "required",
+      "hp28" : "Cash",
+      "hp29" : "Credit Card",
+      "hp30" : "For You",
+      "hp31" : "City",
+      "hp32" : "Street",
+      "hp33" : "Language",
+      "hp34" : "Languages",
+      "hp35" : "Products",
+      "hp36" : "Settings",
+      "hp37" : "no provided city",
+      "hp38" : "no provided street",
+      "hp39" : "Logout",
+      
 
       //bottom app bar
       "ba1" : "Home",
@@ -122,14 +141,14 @@ class AppTranslation extends Translations {
 
       //خريطة
       "map1" : "ابحث عن مكان...",
-      "map2" : "موافق",
+      "map2" : "عودة إلى الدفع",
       "map3" : "تجاهل",
 
       //تسجيل الدخول
       "login1" : "أهلا بعودتك!",
       "login2" : "أدخل بياناتك بالأسفل",
       "login3" : "رقم الهاتف",
-      "login4" : "أدخل رفم الهاتف الخاص بك",
+      "login4" : "أدخل رقم الهاتف الخاص بك",
       "login5" : "كلمة السر",
       "login6" : "أدخل كلمة السر",
       "login7" : "تسجيل الدخول",
@@ -137,7 +156,7 @@ class AppTranslation extends Translations {
       "login9" : "مستخدم جديد؟",
       "login10" : "إنشاء حساب",
       "login11" : "البريد إلكتروني",
-      "login12" : "ُدخل عنوان بريدك الإلكتروني",
+      "login12" : "أدخل عنوان بريدك الإلكتروني",
       "login13" : "رقم الهاتف",
 
       //انشاء حساب
@@ -192,8 +211,26 @@ class AppTranslation extends Translations {
       "hp17" : "كل منتجاتك المفضلة في مكان واحد",
       "hp18" : "الصورة مفقودة",
       "hp19" : "الدفع",
-      "hp20" : "",
-      "hp21" : "",
+      "hp20": "تفاصيل الطلب",
+      "hp21": "كيف ترغب في الدفع؟",
+      "hp22": "ملخص الطلب",
+      "hp23": "اطلب الآن",
+      "hp24": "الاسم",
+      "hp25": "الموقع",
+      "hp26": "الهاتف",
+      "hp27": "مطلوب",
+      "hp28": "نقداً",
+      "hp29": "بطاقة ائتمان",
+      "hp30": "من أجلك",
+      "hp31": "المدينة",
+      "hp32": "الشارع",
+      "hp33": "اللغة",
+      "hp34": "اللغات",
+      "hp35": "منتجات",
+      "hp36": "الإعدادات",
+      "hp37": "المدينة غير مدخلة",
+      "hp38": "الشارع غير مدخل",
+      "hp39": "تسجيل الخروج",
 
       //bottom app bar
       "ba1" : "رئيسية",

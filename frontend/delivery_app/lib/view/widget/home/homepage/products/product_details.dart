@@ -24,6 +24,7 @@ class ProductDetails extends StatelessWidget {
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(
                     height: 220,
@@ -53,7 +54,6 @@ class ProductDetails extends StatelessWidget {
                             .textTheme
                             .titleMedium
                             ?.copyWith(color: AppColor.primaryColor),
-                        textAlign: TextAlign.center,
                       )),
                   //Product Price
                   CutomeProductPrice(
@@ -69,18 +69,20 @@ class ProductDetails extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
+                  //Shops Name
                   Container(
                     width: double.infinity,
                     margin: const EdgeInsets.symmetric(vertical: 10),
                     child: Row(
                       children: [
                         Text(
-                          "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)}",
+                          "${translateDatabase(controller.productDetails!.shopModel!.name, controller.productDetails!.shopModel!.nameAr)}",
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
+                        //Visit Shop
                         InkWell(
                           onTap: () {
                             Navigator.pop(context);
@@ -152,6 +154,7 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
       children: [
         controller.productDetails!.images != null &&
                 controller.productDetails!.images!.isNotEmpty
+            //Product Image
             ? SizedBox(
                 child: PageView.builder(
                 controller: controller.pageImageController,
@@ -166,9 +169,7 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
                   );
                 },
               )
-                // Image.network(
-                //     "${AppLink.images}/${controller.productDetails!.images?[0]["path"]}"
-                )
+            )
             : Center(child: Text(
               "hp18".tr,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(

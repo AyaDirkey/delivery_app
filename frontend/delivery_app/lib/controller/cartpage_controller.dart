@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/widgets.dart';
+import 'package:frontend/controller/floating_action_button_controller.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/product_model.dart';
@@ -24,13 +25,14 @@ abstract class CartPageController extends GetxController{
 }
 
 class CartpageControllerImp extends CartPageController {
-  AppServices appServices = Get.find();
+  AppServices appServices = Get.find(); 
+  FloatingActionButtonControllerImp floatingActionButtonController = Get.find();
 
   List<ProductModel> productsList = [];
   List<TextEditingController> textEditingControllerList = [];
 
   double? deliveryFee;
-  double? subTotal;
+  double? subtotal;
 
   @override
   getProduct()async{
@@ -118,6 +120,7 @@ class CartpageControllerImp extends CartPageController {
   @override
   editCart() async{
     List dataList = [];
+    floatingActionButtonController.setProductsCount(productsList.length);
     dataList.addAll(productsList.map((element) => element.toJson()));
     String cart = jsonEncode({"data" : dataList});
     await appServices.sharedPreference.setString("cart", cart);
@@ -147,16 +150,16 @@ class CartpageControllerImp extends CartPageController {
   
   @override
   double getSubtotal() {
-    subTotal = 0;
+    subtotal = 0;
     for(var product in productsList){
-      subTotal = subTotal! + product.totalPrice!;
+      subtotal = subtotal! + product.totalPrice!;
     }    
-    return subTotal!;
+    return subtotal!;
   }
   
   @override
   double getTotal() {
-    return deliveryFee! + subTotal!;
+    return deliveryFee! + subtotal!;
   }
   
   @override
@@ -178,7 +181,11 @@ class CartpageControllerImp extends CartPageController {
   
   @override
   goToCheckout() {
-    Get.toNamed(AppRoute.checkout);    
+    Get.toNamed(AppRoute.checkout, arguments: {
+      "products" : productsList,
+      "subtotal" : subtotal,
+      "deliveryFee" : deliveryFee,
+    });    
   }
 
 }

@@ -6,11 +6,11 @@ import 'package:get/get.dart';
 class LanguagePage extends GetView<LocaleController> {
   const LanguagePage({super.key});
 
-  @override
+  @override 
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColor.background,
-        appBar: AppBar(title: Text("Languages")),
+        appBar: AppBar(title: Text("hp34".tr)),
         body: ListView(children: [
           ListTile(
             title: const Text("English"),

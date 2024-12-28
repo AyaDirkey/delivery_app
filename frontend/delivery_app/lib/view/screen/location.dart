@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
-import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/location/custom_button.dart';
+import 'package:frontend/view/widget/custom_button.dart';
 import 'package:frontend/view/widget/location/custom_searchlocation.dart';
 import 'package:frontend/view/widget/location/custom_map.dart';
 import 'package:get/get.dart';
@@ -30,7 +29,7 @@ class ShareLocation extends StatelessWidget {
           ),
           //current location button
           Positioned(
-              bottom: 100,
+              bottom: 150,
               right: 20,
               child: FloatingActionButton(
                 backgroundColor: Colors.white,
@@ -49,30 +48,47 @@ class ShareLocation extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 //skip button
+                // Expanded(
+                //   flex: 2,
+                //   child: Padding(
+                //     padding: const EdgeInsets.symmetric(horizontal: 8),
+                //     child: CustomButton(
+                //       text: "map3".tr,
+                //       onPressed: () {
+                //         controller.confirmLocation();
+                //       },
+                //       isDisabled: false,
+                //     ),
+                //   ),
+                // ),
+                //confirm button
                 Expanded(
                   flex: 2,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: CustomConfirmButton(
-                      label: "map3".tr,
-                      buttonColor: AppColor.gray,
-                      onPressed: () {
-                        controller.next();
-                      },
-                    ),
-                  ),
-                ),
-                // confirm button
-                Expanded(
-                  flex: 2,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: CustomConfirmButton(
-                      label: "map2".tr,
-                      buttonColor: AppColor.primaryColor,
-                      onPressed: () {
-                        controller.next();
-                      },
+                    child: Column(
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          width: double.infinity,
+                          child: CustomButton(
+                            text: "confirm".tr,
+                            onPressed: () {
+                              controller.confirmLocation();
+
+                            }, 
+                            isDisabled: controller.currentLocation == null,
+                          ),
+                        ),
+                        InkWell(
+                          onTap: (){
+                            Get.back(result: null);
+                          },
+                          child: Text(
+                            "map2".tr
+                          )
+                        )
+                      ],
                     ),
                   ),
                 ),

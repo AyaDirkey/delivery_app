@@ -7,6 +7,7 @@ abstract class AccountPageController extends GetxController{
   changeLocationExpanded();
   String getLang();
   goToLanguagePage();
+  logout();
 }
 
 class AccountpageControllerImp extends AccountPageController {
@@ -60,6 +61,15 @@ class AccountpageControllerImp extends AccountPageController {
   @override
   goToLanguagePage() {
     Get.toNamed(AppRoute.languagePage);
+  }
+  
+  @override
+  logout() {
+    String? sharedpreflang = appServices.sharedPreference.getString("language");
+    appServices.sharedPreference.clear();
+    appServices.sharedPreference.setString("language", sharedpreflang!);
+    appServices.sharedPreference.setInt("step", 1);
+    Get.offAllNamed(AppRoute.login);
   }
 
 }

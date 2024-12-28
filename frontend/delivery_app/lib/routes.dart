@@ -8,6 +8,7 @@ import 'package:frontend/view/screen/home/checkoutpage.dart';
 import 'package:frontend/view/screen/home/homepage/shop_details_page.dart';
 import 'package:frontend/view/screen/home/homscreen.dart';
 import 'package:frontend/view/screen/home/languagepage.dart';
+import 'package:frontend/view/screen/home/paymentpage.dart';
 import 'package:frontend/view/screen/location.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/forgetpassword.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/resetpassword.dart';
@@ -37,6 +38,7 @@ List<GetPage<dynamic>>? routes = [
 
   GetPage(name: AppRoute.cartPage, page: () => const Cartpage()),
   GetPage(name: AppRoute.checkout, page: () => const CheckoutPage()),
+  GetPage(name: AppRoute.paymentPage, page: () => const PaymentPage()),
 
   //home page
   GetPage(name: AppRoute.homePage, page: () => const Homscreen()),

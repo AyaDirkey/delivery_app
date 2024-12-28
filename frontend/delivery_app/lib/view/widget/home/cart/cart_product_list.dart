@@ -47,7 +47,7 @@ class CartProductList extends StatelessWidget {
             ? Image.network(
               "${AppLink.images}/${productModel.images?[0]["path"]}",
               fit: BoxFit.contain,
-            ): Center(child: Text("no image found")),
+            ): const Center(child: Text("no image found")),
           ),
           Expanded(
             flex: 5,

@@ -13,7 +13,7 @@ class CustomeMap extends StatelessWidget{
     return  FlutterMap(
           mapController: controller.mapController,
           options: MapOptions(
-            initialCenter: const LatLng(33.5132, 36.2768),
+            initialCenter: controller.currentLocation ?? const LatLng(33.5132, 36.2768),
             initialZoom: 15.0,
             onTap: (tapPosition, latlng){
               controller.setCurrLocation(latlng);

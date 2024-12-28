@@ -14,7 +14,7 @@ class Settings extends StatelessWidget {
           Stack(
             children: [
               CustomAccountTile(
-                title: 'Languages'.tr,
+                title: 'hp33'.tr,
                 leading: Icons.language,
                 trailing: Text(
                   controller.getLang(),
@@ -28,6 +28,26 @@ class Settings extends StatelessWidget {
                   child: InkWell(
                     onTap: (){
                       controller.goToLanguagePage();
+                    }
+                  )
+                )
+              )
+            ],
+          ),
+          Stack(
+            children: [
+              CustomAccountTile(
+                title: 'hp39'.tr,
+                leading: Icons.logout,
+                trailing: const Text(""),
+                iconSize: 30,
+              ),
+              Positioned.fill(
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: (){
+                      controller.logout();
                     }
                   )
                 )

@@ -16,6 +16,7 @@ class AppRoute {
 
   static const String cartPage = "/cartPage" ; 
   static const String checkout = "/checkout" ;
+  static const String paymentPage = "/paymentPage" ;
 
   //homepage
   static const String homePage = "/homepage" ;

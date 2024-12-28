@@ -1,29 +1,23 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
-//import 'package:frontend/data/model/marker_data_model.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:http/http.dart' as http;
 
 abstract class ShareloactionController extends GetxController {
-  get mapController => null;
-
-  next();
   confirmLocation();
 }
 
 class ShareloactionControllerImp extends ShareloactionController {
-  AppServices myServices = Get.find();
+  AppServices appServices = Get.find();
 
   //var markersDataList = <MarkerDataModel>[].obs;
   var markerList = <Marker>[].obs;
   List<dynamic> searchResultsList = [].obs;
 
-  @override
   late MapController mapController;
   late TextEditingController searchController;
 
@@ -31,10 +25,44 @@ class ShareloactionControllerImp extends ShareloactionController {
 
   LatLng? selectedPosition;
   LatLng? currentLocation;
+  String city = '';
+  String street = '';
 
   void setCurrLocation(LatLng latlng) {
     currentLocation = latlng;
+
     update();
+  }
+
+  reverseGeocode(double latitude, double longitude) async {
+    final url = Uri.parse(
+        'https://nominatim.openstreetmap.org/reverse?lat=$latitude&lon=$longitude&format=json');
+
+    try {
+      final response = await http.get(url, headers: {
+        'User-Agent':
+            'YourAppName/1.0 (your.email@example.com)', // Required by Nominatim
+        'Accept-Language':
+            "${appServices.sharedPreference.getString("language")}",
+      });
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        if (data != null && data['address'] != null) {
+         var address = data['display_name'];
+         List addressList = address.split(',');
+         city = addressList[addressList.length - 2];
+         street = addressList[addressList.length - 3];
+         for(int i = addressList.length - 4; i >=0 ; i--){
+          street = "$street, ${addressList[i]}";
+         }
+        }
+      } else {
+        print('Failed to load data: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
   }
 
   Future<Position> determinePosition() async {
@@ -105,10 +133,10 @@ class ShareloactionControllerImp extends ShareloactionController {
     update();
   }
 
-  @override
-  next() {
-    Get.offAllNamed(AppRoute.login);
-  }
+  // @override
+  // next() {
+  //   Get.offAllNamed(AppRoute.login);
+  // }
 
   @override
   void onInit() {
@@ -117,9 +145,26 @@ class ShareloactionControllerImp extends ShareloactionController {
     searchController.addListener(() {
       searchPlaces(searchController.text);
     });
+    if(Get.arguments['latitude'] != null && Get.arguments['longitude'] != null){
+      currentLocation = LatLng(Get.arguments['latitude'], Get.arguments['longitude']);
+    }
     super.onInit();
   }
 
   @override
-  confirmLocation() {}
+  confirmLocation() async {
+    if (currentLocation != null) {
+      await reverseGeocode(
+          currentLocation!.latitude, currentLocation!.longitude);
+      print(
+          "*****City $city *** $street");
+
+      Get.back(result: {
+        'city': city,
+        'street': street,
+        'latitude': currentLocation!.latitude,
+        'longitude': currentLocation!.longitude
+      });
+    }
+  }
 }

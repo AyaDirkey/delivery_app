@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/checkout_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/view/widget/custom_button.dart';
 import 'package:frontend/view/widget/home/checkout/order_details.dart';
+import 'package:frontend/view/widget/home/checkout/order_summary.dart';
 import 'package:frontend/view/widget/home/checkout/payment_method.dart';
 import 'package:get/get.dart';
 
@@ -26,16 +28,27 @@ class CheckoutPage extends StatelessWidget {
                 children: [
                   //Order Details
                   Text(
-                    "Order Details",
+                    "hp20".tr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const OrderDetails(),
                   //Payment Method
                   Text(
-                    "How would you like to pay?",
+                    "hp21".tr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  const PaymentMethod()
+                  const PaymentMethod(),
+                  Text(
+                    "hp22".tr,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const OrderSummary(),
+                  CustomButton(
+                    text: "hp23".tr, 
+                    onPressed: (){
+                      controller.order();
+                    }, 
+                    isDisabled: controller.location == null)
                 ],
               ))),
     );

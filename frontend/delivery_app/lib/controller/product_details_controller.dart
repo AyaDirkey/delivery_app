@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
+import 'package:frontend/controller/floating_action_button_controller.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/product_model.dart';
@@ -22,6 +23,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   AppServices appServices = Get.find();
 
   late TextEditingController quantityTextController;
+  FloatingActionButtonControllerImp floatingActionButtonController = Get.find();
 
   ProductModel? productDetails;
   int? quantity;
@@ -103,7 +105,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
     }
     Map cartJson = jsonDecode(cart!);
     if (cartJson['data'].length != 0) {
-      for (int i = 0; i < cartJson.length;  cartJson['data']) {
+      for (int i = 0; i < cartJson['data'].length; i++) {
         // Here edit instead of name, id
         ProductModel model = ProductModel.fromJson(cartJson['data'][i]);
         if (model.id == productDetails!.id) {
@@ -124,6 +126,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
       }
     }
     cartJson['data'].add(productDetails!.toJson());
+    floatingActionButtonController.addProduct();
     await appServices.sharedPreference.setString("cart", jsonEncode(cartJson));
   }
 

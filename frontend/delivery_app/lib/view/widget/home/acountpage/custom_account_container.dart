@@ -9,7 +9,7 @@ class CustomAccountContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
         padding: const EdgeInsets.all(5),
-        margin: const EdgeInsets.only(top: 10, bottom: 30),
+        margin: const EdgeInsets.only(top: 10, bottom: 30, left: 2, right: 2),
         decoration: BoxDecoration(
             color: AppColor.background,
             borderRadius: BorderRadius.circular(10),

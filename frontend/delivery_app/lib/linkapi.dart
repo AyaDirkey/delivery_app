@@ -24,4 +24,6 @@ class AppLink {
   static const String removeFavorite = "$favorites/remove";
   static const String search = "$user/search";
 
+  static const String orders = "$server/orders";
+
 }

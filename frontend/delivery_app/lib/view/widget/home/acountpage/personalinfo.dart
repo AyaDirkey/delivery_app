@@ -24,7 +24,7 @@ class PersonalInfo extends StatelessWidget {
           ),
           const Divider(),
           CustomAccountTile(
-            title: 'Location'.tr,
+            title: 'hp25'.tr,
             leading: Icons.location_on,
             trailing: IconButton(
               icon: Icon(
@@ -49,11 +49,11 @@ class PersonalInfo extends StatelessWidget {
                     child: Column(
                       children: [
                         CustomAccountTile(
-                          title: 'City'.tr,
+                          title: 'hp31'.tr,
                           leading: Icons.circle,
                           trailing: Text(
                             controller.city == null
-                                ? "no provided city"
+                                ? "hp37".tr
                                 : controller.city!,
                             style: Theme.of(context)
                                 .textTheme
@@ -67,11 +67,11 @@ class PersonalInfo extends StatelessWidget {
                           iconSize: 10,
                         ),
                         CustomAccountTile(
-                          title: 'Street'.tr,
+                          title: 'hp32'.tr,
                           leading: Icons.circle,
                           trailing: Text(
                             controller.city == null
-                                ? "no provided street"
+                                ? "hp38".tr
                                 : controller.city!,
                             style: Theme.of(context)
                                 .textTheme

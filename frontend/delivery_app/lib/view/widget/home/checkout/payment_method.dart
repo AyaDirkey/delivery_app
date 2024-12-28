@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/checkout_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/home/acountpage/custom_account_container.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 class PaymentMethod extends StatelessWidget {
@@ -14,18 +15,20 @@ class PaymentMethod extends StatelessWidget {
         child: Column(
           children: [
             PaymentTile(
-              title: "Cash",
+              title: "hp28".tr,
               isActive: controller.paymentMethod == "cash",
               onChanged: (bool? value) {
                   controller.changePaymentMthod("cash");
-                },
+                }, 
+                icon: Icons.money_outlined,
             ),
             PaymentTile(
-              title: "Credit Card",
+              title: "hp29".tr,
               isActive: controller.paymentMethod == "creditcard",
               onChanged: (bool? value) {
                   controller.changePaymentMthod("creditcard");
                 },
+                icon: Icons.credit_card_rounded,
             )
           ],
         ),
@@ -38,7 +41,8 @@ class PaymentTile extends StatelessWidget {
   final String title;
   final bool isActive;
   final void Function(bool?) onChanged;
-  const PaymentTile({super.key, required this.title, required this.isActive, required this.onChanged});
+  final IconData icon;
+  const PaymentTile({super.key, required this.title, required this.isActive, required this.onChanged, required this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -48,9 +52,9 @@ class PaymentTile extends StatelessWidget {
               .textTheme
               .bodyMedium
               ?.copyWith(fontWeight: FontWeight.bold)),
-      leading: const Icon(
-        Icons.circle,
-        size: 15,
+      leading: Icon(
+        icon,
+        size: 30,
         color: AppColor.primaryColor,
       ),
       trailing: Checkbox(
