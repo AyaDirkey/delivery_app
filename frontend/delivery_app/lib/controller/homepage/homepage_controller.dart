@@ -106,7 +106,7 @@ class HomePageControllerImp extends HomePageController {
           shopsSearch.clear();
           productsSearch.clear();
           List productsData = response["data"]["products"]["data"];
-          List shopsData = response["data"]["shops"];
+          List shopsData = response["data"]["shops"]["data"];
           productsSearch.addAll(productsData.map((element) => ProductModel.fromJson(element)));
           shopsSearch.addAll(shopsData.map((element) => ShopModel.fromJson(element)));
           
