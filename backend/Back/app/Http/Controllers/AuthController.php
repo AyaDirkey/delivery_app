@@ -20,7 +20,8 @@ class AuthController extends APIController
 {
     public function numberLogin(NumberLoginUserRequest $request)
     {
-        $attributes = $request->validate($request->rules());
+        $attributes['number']= $request->number;
+        $attributes['password']= $request->password;
 
         if (!Auth::attempt($attributes)) {
             return $this->error(__("Invalid credentials"), 0);
@@ -45,7 +46,8 @@ class AuthController extends APIController
     }
 
     public function emailLogin(EmailLoginUserRequest $request){
-        $attributes = $request->validate($request->rules());
+        $attributes['email']= $request->email;
+        $attributes['password']= $request->password;
 
         if (!Auth::attempt($attributes)) {
             return $this->error(__("Invalid credentials"), 0);
