@@ -48,7 +48,9 @@ class CheckoutPage extends StatelessWidget {
                     onPressed: (){
                       controller.order();
                     }, 
-                    isDisabled: controller.location == null)
+                    isDisabled: false
+                    // controller.location == null
+                  )
                 ],
               ))),
     );

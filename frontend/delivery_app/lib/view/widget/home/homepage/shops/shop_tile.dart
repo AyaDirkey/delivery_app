@@ -3,6 +3,7 @@ import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/data/model/shop_model.dart';
 import 'package:frontend/linkapi.dart';
+import 'package:get/get.dart';
 
 class ShopTile extends StatelessWidget{
   final ShopModel shopModel;
@@ -54,11 +55,12 @@ class ShopTile extends StatelessWidget{
                     topLeft: Radius.circular(20),
                     topRight: Radius.circular(20)
                   ),
-                  child: Image.network(
+                  child: shopModel.images != null && shopModel.images!.isNotEmpty
+                  ? Image.network(
                     "${AppLink.images}/${shopModel.images?[0]["path"]}",
                     fit: BoxFit.cover,
                     height: 200,
-                  ),
+                  ) : Text("hp18".tr),
                   ),
                   Container(
                     margin: const EdgeInsets.only(top: 10),

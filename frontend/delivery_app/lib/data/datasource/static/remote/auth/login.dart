@@ -4,7 +4,7 @@ import 'package:frontend/linkapi.dart';
 class LoginData {
   Crud crud;
   LoginData(this.crud);
-  postdataPhone(String phone, String password, String fcmToken) async{
+  postdataPhone(String phone, String password) async{
     var response = await crud.postData(AppLink.phoneLogin, {
       "number" : phone,
       "password" : password,
@@ -12,7 +12,7 @@ class LoginData {
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-  postdataEmail(String email, String password, String fcmToken) async{
+  postdataEmail(String email, String password) async{
     var response = await crud.postData(AppLink.emailLogin, {
       "email" : email,
       "password" : password,
