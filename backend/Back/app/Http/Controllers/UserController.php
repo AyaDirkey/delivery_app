@@ -107,7 +107,7 @@ class UserController extends APIController
         $shops = Shop::with('images')
             ->where('name', 'like', $keyword)
             ->orWhere('arabic_name', 'like', $keyword)
-            ->get();
+            ->paginate(10);
 
         return $this->ok(
             'Products and shops sent',
