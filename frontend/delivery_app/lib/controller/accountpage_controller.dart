@@ -1,8 +1,9 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:get/get.dart';
 
-abstract class AccountPageController extends GetxController{
+abstract class AccountPageController extends GetxController {
   initialData();
   changeLocationExpanded();
   String getLang();
@@ -11,7 +12,6 @@ abstract class AccountPageController extends GetxController{
 }
 
 class AccountpageControllerImp extends AccountPageController {
-
   AppServices appServices = Get.find();
 
   String? firstName;
@@ -25,11 +25,11 @@ class AccountpageControllerImp extends AccountPageController {
   bool? isLocationExpanded;
 
   @override
-  changeLocationExpanded(){
-      isLocationExpanded = !isLocationExpanded!;
-      update();
+  changeLocationExpanded() {
+    isLocationExpanded = !isLocationExpanded!;
+    update();
   }
-  
+
   @override
   initialData() {
     firstName = appServices.sharedPreference.getString("first_name");
@@ -45,31 +45,32 @@ class AccountpageControllerImp extends AccountPageController {
     initialData();
     super.onInit();
   }
-  
+
   @override
   String getLang() {
     String? sharedpreflang = appServices.sharedPreference.getString("language");
-    if(sharedpreflang! == "en"){
+    if (sharedpreflang! == "en") {
       return "English";
-    }
-    else if (sharedpreflang == "ar"){
+    } else if (sharedpreflang == "ar") {
       return "العربية";
     }
     return "";
   }
-  
+
   @override
   goToLanguagePage() {
     Get.toNamed(AppRoute.languagePage);
   }
-  
+
   @override
   logout() {
     String? sharedpreflang = appServices.sharedPreference.getString("language");
+    int? userid = appServices.sharedPreference.getInt("user_id");
+    FirebaseMessaging.instance.subscribeToTopic("users");
+    FirebaseMessaging.instance.subscribeToTopic("users$userid");
     appServices.sharedPreference.clear();
     appServices.sharedPreference.setString("language", sharedpreflang!);
     appServices.sharedPreference.setInt("step", 1);
     Get.offAllNamed(AppRoute.login);
   }
-
 }

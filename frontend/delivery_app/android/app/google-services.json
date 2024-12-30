@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "674356340655",
-    "project_id": "delivery-c358b",
-    "storage_bucket": "delivery-c358b.firebasestorage.app"
+    "project_number": "133726946179",
+    "project_id": "delivery-notification-b3f17",
+    "storage_bucket": "delivery-notification-b3f17.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:674356340655:android:ca217e15edd7d531b5b15a",
+        "mobilesdk_app_id": "1:133726946179:android:bbdee0911fb55b476decb6",
         "android_client_info": {
           "package_name": "com.example.frontend"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC-17vMJFg6xdKHHIGi17nj4XfFPgzdAGY"
+          "current_key": "AIzaSyBtNuryfdJ8mxFvorOyaBBq_BCU1_TEfzc"
         }
       ],
       "services": {

@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
@@ -68,6 +69,8 @@ class LoginControllerImp extends LoginController {
         if (response["status"] == 200) {
           appServices.sharedPreference
               .setInt("user_id", response['data']['user']['id']);
+          int? userid = appServices.sharedPreference
+              .getInt("user_id");
           appServices.sharedPreference
               .setString("first_name", response['data']['user']['first_name']);
           appServices.sharedPreference
@@ -91,6 +94,10 @@ class LoginControllerImp extends LoginController {
             appServices.sharedPreference.setString("step", "2");
             Get.offNamed(AppRoute.homePage);
           }
+
+          FirebaseMessaging.instance.subscribeToTopic("users");
+          FirebaseMessaging.instance.subscribeToTopic("users$userid");
+
         } else {
           InvalidCredentialsWarning warning = InvalidCredentialsWarning(
               loginMethod == "email"

@@ -6,19 +6,9 @@ import 'package:frontend/core/services/services.dart';
 import 'routes.dart';
 import 'package:get/get.dart';
 
-
-// Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-//   // Handle background message
-  
-//   print('Handling a background message: ${message.messageId}');
-// }
-
-
-
 void main() async{
 
   WidgetsFlutterBinding.ensureInitialized();
-  //FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);r
   await initialServices();
 
   runApp(const MyApp());

@@ -1,4 +1,5 @@
 //import 'dart:convert';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
@@ -16,9 +17,9 @@ abstract class SignUpController extends GetxController {
 }
 
 class SignUpControllerImp extends SignUpController {
-  SignupData signupData = SignupData(Get.find()); 
+  SignupData signupData = SignupData(Get.find());
 
-  GlobalKey<FormState> formsate = GlobalKey<FormState>(); 
+  GlobalKey<FormState> formsate = GlobalKey<FormState>();
 
   AppServices appServices = Get.find();
 
@@ -30,55 +31,58 @@ class SignUpControllerImp extends SignUpController {
 
   bool isShowPassword = true;
 
-  StatusRequest statusRequest= StatusRequest.none;
+  StatusRequest statusRequest = StatusRequest.none;
 
   List data = [];
 
-  showPassword (){
+  showPassword() {
     isShowPassword = isShowPassword ? false : true;
     update();
   }
 
-  @override 
-  signUp() async{
+  @override
+  signUp() async {
     var formdata = formsate.currentState;
-    if(formdata!.validate()){
+    if (formdata!.validate()) {
       statusRequest = StatusRequest.loading;
       update();
-      var response = await signupData.postdata(
-       firstName.text,
-       lastName.text,
-       email.text,
-       "0${convertNumber(phone.text)}", 
-       password.text
-      );
+      var response = await signupData.postdata(firstName.text, lastName.text,
+          email.text, "0${convertNumber(phone.text)}", password.text);
       print("=============================== Controller $response ");
       statusRequest = handlingData(response);
-      if(statusRequest == StatusRequest.success){
-        if(response["status"] == 200){
-          appServices.sharedPreference.setInt("user_id", response['data']['user']['id']);
-          appServices.sharedPreference.setString("first_name", response['data']['user']['first_name']);
-          appServices.sharedPreference.setString("last_name", response['data']['user']['last_name']);
-          appServices.sharedPreference.setString("email", response['data']['user']['email']);
-          appServices.sharedPreference.setString("number", response['data']['user']['number']);
+      if (statusRequest == StatusRequest.success) {
+        if (response["status"] == 200) {
+          appServices.sharedPreference
+              .setInt("user_id", response['data']['user']['id']);
+          int? userid = appServices.sharedPreference.getInt("user_id");
+          appServices.sharedPreference
+              .setString("first_name", response['data']['user']['first_name']);
+          appServices.sharedPreference
+              .setString("last_name", response['data']['user']['last_name']);
+          appServices.sharedPreference
+              .setString("email", response['data']['user']['email']);
+          appServices.sharedPreference
+              .setString("number", response['data']['user']['number']);
           await appServices.saveToken(response['data']['token']);
-          Get.offNamed(AppRoute.verfiyCodeSignUp); 
-        }
-        else{
-          InvalidCredentialsWarning warning = InvalidCredentialsWarning(
-                "Phone Number or Email Already Exists");
-            warning.warningDialog();
+
+          FirebaseMessaging.instance.subscribeToTopic("users");
+          FirebaseMessaging.instance.subscribeToTopic("users$userid");
+          
+          Get.offNamed(AppRoute.verfiyCodeSignUp);
+        } else {
+          InvalidCredentialsWarning warning =
+              InvalidCredentialsWarning("Phone Number or Email Already Exists");
+          warning.warningDialog();
           statusRequest = StatusRequest.failure;
         }
-      }
-      else{
-        InvalidCredentialsWarning warning = InvalidCredentialsWarning(
-              "Phone Number or Email Already Exists");
-          warning.warningDialog();
+      } else {
+        InvalidCredentialsWarning warning =
+            InvalidCredentialsWarning("Phone Number or Email Already Exists");
+        warning.warningDialog();
         statusRequest = StatusRequest.failure;
       }
       update();
-    }    
+    }
   }
 
   @override
@@ -91,7 +95,7 @@ class SignUpControllerImp extends SignUpController {
     firstName = TextEditingController();
     lastName = TextEditingController();
     email = TextEditingController();
-    phone = TextEditingController() ; 
+    phone = TextEditingController();
     password = TextEditingController();
     super.onInit();
   }
