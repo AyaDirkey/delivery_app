@@ -18,7 +18,7 @@ import 'package:frontend/view/screen/auth/forgetpassword/verifycode_resetpasswor
 import 'package:frontend/view/screen/onboarding.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 
-List<GetPage<dynamic>>? routes = [
+  List<GetPage<dynamic>>? routes = [
   GetPage(name: "/", page: () => const OnBoarding(), 
     middlewares: [AppMiddleware()]
   ),
