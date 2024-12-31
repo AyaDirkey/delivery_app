@@ -70,7 +70,7 @@ class AccountpageControllerImp extends AccountPageController {
     FirebaseMessaging.instance.subscribeToTopic("users$userid");
     appServices.sharedPreference.clear();
     appServices.sharedPreference.setString("language", sharedpreflang!);
-    appServices.sharedPreference.setInt("step", 1);
+    appServices.sharedPreference.setString("step", "1");
     Get.offAllNamed(AppRoute.login);
   }
 }

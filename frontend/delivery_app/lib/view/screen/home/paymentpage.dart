@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_credit_card/flutter_credit_card.dart';
 import 'package:frontend/controller/paymentpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/core/functions/valid_input.dart';
 import 'package:frontend/view/widget/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -12,32 +11,37 @@ class PaymentPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(PaymentPageControllerImp());
+    PaymentPageControllerImp controller = Get.put(PaymentPageControllerImp());
     return Scaffold(
-      backgroundColor: AppColor.background,
-      appBar: AppBar(
-          backgroundColor: AppColor.background,
-          foregroundColor: AppColor.primaryColor,
-          centerTitle: true,
-          title: const Text("Credit Card"),
-          titleTextStyle: Theme.of(context).textTheme.titleLarge),
-      body: GetBuilder<PaymentPageControllerImp>(builder: (controller) {
-        return Container(
+        backgroundColor: AppColor.background,
+        appBar: AppBar(
+            backgroundColor: AppColor.background,
+            foregroundColor: AppColor.primaryColor,
+            centerTitle: true,
+            title: Text("hp29".tr),
+            titleTextStyle: Theme.of(context).textTheme.titleLarge),
+        body: Container(
           padding: const EdgeInsets.all(15),
           child: ListView(children: [
-            CreditCardWidget(
-              cardNumber: controller.cardNumber,
-              expiryDate: controller.expiryDate,
-              cardHolderName: controller.cardHolderName,
-              cvvCode: controller.cvvCode,
-              showBackView: controller
-                  .isCvvFocused, //true when you want to show cvv(back) view
-              onCreditCardWidgetChange: (CreditCardBrand
-                  brand) {}, // Callback for anytime credit card brand is changed
-              cardBgColor: AppColor.primaryColor,
-              padding: 0,
-              isHolderNameVisible: true,
-            ),
+            Obx(() {
+              return CreditCardWidget(
+                cardNumber: controller.cardNumber.value,
+                expiryDate: controller.expiryDate.value,
+                cardHolderName: controller.cardHolderName.value,
+                cvvCode: controller.cvvCode.value,
+                showBackView: controller
+                    .isCvvFocused, //true when you want to show cvv(back) view
+                onCreditCardWidgetChange: (CreditCardBrand brand) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    controller.changeBrandName(brand.brandName);
+                    print("***************${brand.brandName}");
+                  });
+                }, // Callback for anytime credit card brand is changed
+                cardBgColor: AppColor.primaryColor,
+                padding: 0,
+                isHolderNameVisible: true,
+              );
+            }),
             const SizedBox(height: 30),
             Container(
               margin: const EdgeInsets.all(2),
@@ -55,63 +59,70 @@ class PaymentPage extends StatelessWidget {
                 child: Column(
                   children: [
                     //Card Number
-                    CustomCreditCardTextField(
-                      valid: (val) {
-                        return validateCardNumber(val!);
-                      },
-                      labelText: "Card Number",
-                      keyboardType: TextInputType.number,
-                      hintText: '1234 5678 9012 3456',
-                      maxLength: 16,
-                      onChanged: (value){
-                        controller.setCardNumber(value);
-                      },
-                    ),
+                    Obx(() => CustomCreditCardTextField(
+                        myController: controller.cardNumberController,
+                        labelText: "hp40".tr,
+                        keyboardType: TextInputType.number,
+                        hintText: '1234 5678 9012 3456',
+                        onChanged: (value) {
+                          String formattedValue =
+                              controller.formatCardNumber(value);
+                          controller.cardNumber.value = formattedValue;
+                          controller.cardNumberController.value =
+                              TextEditingValue(
+                            text: formattedValue,
+                          );
+                        },
+                        isObscure: false,
+                        icon: Container(
+                          padding: const EdgeInsets.all(5),
+                          width: 10,
+                          height: 10,
+                          child: Image.asset(controller.getCardIcon()),
+                        ))),
                     Row(
                       children: [
                         //Expiry date
                         Expanded(
                             child: CustomCreditCardTextField(
-                          valid: (val) {
-                            return validateCardExpiryDate(val!);
-                          },
-                          labelText: "Expiry date",
+                          labelText: "hp41".tr,
                           keyboardType: TextInputType.datetime,
                           hintText: 'MM/YY',
-                          maxLength: 5,
-                          onChanged: (value){
-                            controller.setExpiryDate(value);
+                          onChanged: (value) {
+                            controller.expiryDate.value = value;
                           },
+                          isObscure: false,
+                          icon: const Icon(Icons.date_range,
+                              color: AppColor.primaryColor),
                         )),
                         const SizedBox(width: 20),
+
                         //Security code
                         Expanded(
                             child: CustomCreditCardTextField(
-                          valid: (val) {
-                            return validateCVV(val!);
-                          },
-                          labelText: "Security code",
+                          labelText: "hp42".tr,
                           keyboardType: TextInputType.number,
-                          hintText: '3 digits',
-                          maxLength: 3,
-                          onChanged: (value){
-                            controller.setCvvCode(value);
+                          hintText: '3 ${"hp43".tr}',
+                          onChanged: (value) {
+                            controller.cvvCode.value = value;
                           },
+                          isObscure: true,
+                          icon: const Icon(Icons.password,
+                              color: AppColor.primaryColor),
                         ))
                       ],
                     ),
                     //Name on card
                     CustomCreditCardTextField(
-                      valid: (val){
-                        return validInput(val, 2, 255, "name");
-                      },
-                      labelText: "Name on card",
+                      labelText: "hp44".tr,
                       keyboardType: TextInputType.text,
                       hintText: 'J.Smith',
-                      maxLength: null,
-                      onChanged: (value){
-                        controller.setCardHolderName(value);
+                      onChanged: (value) {
+                        controller.cardHolderName.value = value;
                       },
+                      isObscure: false,
+                      icon: const Icon(Icons.account_box,
+                          color: AppColor.primaryColor),
                     ),
                   ],
                 ),
@@ -119,16 +130,14 @@ class PaymentPage extends StatelessWidget {
             ),
             const SizedBox(height: 50),
             CustomButton(
-              text: 'Validate',
+              text: 'hp45'.tr,
               onPressed: () {
                 controller.validateCard();
               },
               isDisabled: false,
             )
           ]),
-        );
-      }),
-    );
+        ));
   }
 }
 
@@ -136,17 +145,19 @@ class CustomCreditCardTextField extends StatelessWidget {
   final String labelText;
   final String hintText;
   final TextInputType? keyboardType;
-  final int? maxLength;
-  final String? Function(String?)? valid;
   final void Function(String)? onChanged;
-  
+  final TextEditingController? myController;
+  final bool isObscure;
+  final Widget icon;
   const CustomCreditCardTextField(
       {super.key,
       required this.labelText,
       required this.keyboardType,
       required this.hintText,
-      required this.maxLength,
-      this.valid, this.onChanged});
+      this.onChanged,
+      this.myController,
+      required this.isObscure,
+      required this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -159,30 +170,47 @@ class CustomCreditCardTextField extends StatelessWidget {
             labelText,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
-          TextFormField(
-            validator: valid,
-            decoration: InputDecoration(
-              labelStyle: Theme.of(context).textTheme.bodyMedium,
-              hintText: hintText,
-              hintStyle: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColor.lightGray2),
-              enabledBorder: OutlineInputBorder(
+          Container(
+            decoration: BoxDecoration(
+                color: AppColor
+                    .background, // Background color of the TextFormField
                 borderRadius: BorderRadius.circular(5),
-                borderSide: const BorderSide(),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColor.black.withOpacity(0.3), // Shadow color
+                    spreadRadius: 2,
+                    blurRadius: 2,
+                    offset: const Offset(0, 2),
+                  )
+                ]),
+            child: TextFormField(
+              obscureText: isObscure,
+              controller: myController,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.transparent,
+                suffixIcon: icon,
+                labelStyle: Theme.of(context).textTheme.bodyMedium,
+                hintText: hintText,
+                hintStyle: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: AppColor.lightGray2),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide: BorderSide.none,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                focusedBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(color: AppColor.primaryColor),
+                ),
               ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(5),
-              ),
-              focusedBorder: const OutlineInputBorder(
-                borderSide: BorderSide(color: AppColor.primaryColor),
-              ),
+              cursorColor: AppColor.primaryColor,
+              keyboardType: keyboardType,
+              onChanged: onChanged,
             ),
-            maxLength: maxLength,
-            cursorColor: AppColor.primaryColor,
-            keyboardType: keyboardType,
-            onChanged: onChanged,
           )
         ],
       ),

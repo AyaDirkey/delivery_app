@@ -54,6 +54,7 @@ dependencies:
   flutter_secure_storage: ^9.2.2
   geocoding: ^3.0.0
   flutter_credit_card: ^4.0.1
+  credit_card_validator: ^2.1.0
   
 dev_dependencies:
   flutter_test:
@@ -81,6 +82,7 @@ flutter:
   assets:
     - assets/images/
     - assets/lottie/
+    - assets/icons/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

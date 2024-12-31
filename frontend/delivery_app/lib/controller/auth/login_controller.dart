@@ -4,9 +4,9 @@ import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/functions/valid_input.dart';
+import 'package:frontend/core/functions/warning_dialog.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/login.dart';
-import 'package:frontend/view/widget/auth/invalid_credentials_warning.dart';
 import 'package:get/get.dart';
 
 abstract class LoginController extends GetxController {
@@ -99,11 +99,10 @@ class LoginControllerImp extends LoginController {
           FirebaseMessaging.instance.subscribeToTopic("users$userid");
 
         } else {
-          InvalidCredentialsWarning warning = InvalidCredentialsWarning(
+          warningDialog(
               loginMethod == "email"
                   ? "Incorrect Email Or Password"
                   : "Incorrect Phone Or Password");
-          warning.warningDialog();
         }
       } 
       update();

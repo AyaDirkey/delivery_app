@@ -5,9 +5,9 @@ import 'package:frontend/core/constant/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/functions/valid_input.dart';
+import 'package:frontend/core/functions/warning_dialog.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/signup.dart';
-import 'package:frontend/view/widget/auth/invalid_credentials_warning.dart';
 import 'package:get/get.dart';
 //import 'package:http/http.dart' as http;
 
@@ -70,15 +70,11 @@ class SignUpControllerImp extends SignUpController {
           
           Get.offNamed(AppRoute.verfiyCodeSignUp);
         } else {
-          InvalidCredentialsWarning warning =
-              InvalidCredentialsWarning("Phone Number or Email Already Exists");
-          warning.warningDialog();
+          warningDialog("Phone Number or Email Already Exists");
           statusRequest = StatusRequest.failure;
         }
       } else {
-        InvalidCredentialsWarning warning =
-            InvalidCredentialsWarning("Phone Number or Email Already Exists");
-        warning.warningDialog();
+        warningDialog("Phone Number or Email Already Exists");
         statusRequest = StatusRequest.failure;
       }
       update();

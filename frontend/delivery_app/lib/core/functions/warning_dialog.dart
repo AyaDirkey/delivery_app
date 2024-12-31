@@ -1,12 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
-class InvalidCredentialsWarning {
-  final String text;
-  InvalidCredentialsWarning(this.text);
-
-  warningDialog() {
+warningDialog(String text) {
     return Get.defaultDialog(
         backgroundColor: AppColor.background,
         titleStyle: const TextStyle(
@@ -37,4 +36,3 @@ class InvalidCredentialsWarning {
         title: "warning",
         middleText: text);
   }
-}
