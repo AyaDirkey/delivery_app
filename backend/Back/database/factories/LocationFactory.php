@@ -18,7 +18,7 @@ class LocationFactory extends Factory
     {
          return [
              'longitude' => fake()->longitude(),
-             'langitude' => fake()->longitude(),
+             'latitude' => fake()->latitude(),
              'city' => fake()->city,
              'street' => fake()->streetName()
          ];

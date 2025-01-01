@@ -18,13 +18,16 @@ class OrderController extends APIController
 
     public function index(Request $request){
         if ($request->user()->tokenCan(Abilities::ADMIN)) {
-            $orders=Order::paginate(10);
+            $orders=Order::with(['user','location'])
+                ->paginate(10);
             return $this->ok(
                 __('orders sent successfully'),
                 $orders
             );
         }
-        $orders=Order::Where('user_id',$request->user()->id)->paginate(10);
+        $orders=Order::with(['user','location'])
+            ->Where('user_id',$request->user()->id)
+            ->paginate(10);
 
         return $this->ok(
             __("User's orders sent successfully"),
@@ -34,21 +37,12 @@ class OrderController extends APIController
 
     public function show(ShowOrderRequest $request)
     {
-
-        $order = Order::firstWhere('id', $request->id);
-
-        $relations = BreakTable::where('order_id', $request->id)->get();
-
-        $products = $this->orderProducts($relations);
-
-        $location = Location::firstWhere('id', $order->location_id);
-
+        $order = Order::with(['user','location','products','products.images'])
+            ->firstWhere('id', $request->id);
         return $this->ok(
             __('order details sent'),
             [
                 'order' => $order,
-                'location' => $location,
-                'products' => $products
             ]
         );
     }

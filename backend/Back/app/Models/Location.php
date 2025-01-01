@@ -13,13 +13,12 @@ class Location extends Model
 
     protected $fillable = [
         'longitude',
-        'langitude',
+        'latitude',
         'city',
         'street',
     ];
 
     protected $hidden = [
-        'id',
         'created_at',
         'updated_at'
     ];

@@ -14,7 +14,7 @@ trait LocationFunctions
             return null;
         }
         try {
-            $location = Location::whereAll(['longitude', 'langitude', 'city', 'street'], $attributes)->get()[0];
+            $location = Location::whereAll(['longitude', 'latitude', 'city', 'street'], $attributes)->get()[0];
             return $location->id;
         } catch (Exception $e) {
             $location = Location::create($attributes);

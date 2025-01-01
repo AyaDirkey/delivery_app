@@ -9,27 +9,6 @@ use App\Models\Product;
 use Exception;
 trait ProductsFunctions
 {
-
-
-    protected function orderProducts($relations)
-    {
-        $products = [];
-        foreach ($relations as $entry) {
-            $product = Product::firstWhere('id', $entry->product_id)
-                ->with('images');
-
-            $products[] = [
-                'name' => $product->name,
-                'arabic_name' => $product->arabic_name,
-                'description' => $product->description,
-                'arabic_description' => $product->arabic_description,
-                'quantity' => $entry->quantity,
-                'price' => $entry->product_price
-            ];
-        }
-        return $products;
-    }
-
     protected function checkQuantity($products)
     {
         $totalPrice = 20;

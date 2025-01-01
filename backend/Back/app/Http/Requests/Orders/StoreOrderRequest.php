@@ -29,7 +29,7 @@ class StoreOrderRequest extends FormRequest
             'products.*.quantity' => ['required', 'integer', 'min:1'],
             'location' => ['required', 'array'],
             'location.longitude' => ['required', 'numeric'],
-            'location.langitude' => ['required', 'numeric'],
+            'location.latitude' => ['required', 'numeric'],
             'location.city' => ['required', 'string'],
             'location.street' => ['required', 'string'],
         ];

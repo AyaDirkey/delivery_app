@@ -22,9 +22,7 @@ class Order extends Model
 
     protected $hidden = [
         'created_at',
-        'updated_at',
-        'id',
-        'location_id',
+        'updated_at'
     ];
 
     public function user()
