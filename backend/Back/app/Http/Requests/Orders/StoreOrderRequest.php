@@ -23,15 +23,15 @@ class StoreOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'pay_method' => ['required', 'in:cash|credit'],
+            'pay_method' => ['required', 'string', 'in:cash,credit'],
             'products' => ['required', 'array'],
             'products.*.id' => ['required', 'exists:products,id'],
             'products.*.quantity' => ['required', 'integer', 'min:1'],
             'location' => ['required', 'array'],
-            'location.*.longitude' => ['required', 'numeric'],
-            'location.*.langitude' => ['required', 'numeric'],
-            'location.*.city' => ['required', 'string'],
-            'location.*.street' => ['required', 'string'],
+            'location.longitude' => ['required', 'numeric'],
+            'location.langitude' => ['required', 'numeric'],
+            'location.city' => ['required', 'string'],
+            'location.street' => ['required', 'string'],
         ];
     }
 }

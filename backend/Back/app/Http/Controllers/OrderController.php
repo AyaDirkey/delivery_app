@@ -16,11 +16,6 @@ use App\Models\BreakTable;
 class OrderController extends APIController
 {
 
-    protected $firebase;
-
-    public function __construct(FirebaseService $firebase){
-        $this->firebase =$firebase;
-    }
     public function index(Request $request){
         if ($request->user()->tokenCan(Abilities::ADMIN)) {
             $orders=Order::paginate(10);
@@ -67,9 +62,9 @@ class OrderController extends APIController
                 0,
             );
         }
-        $attributes['pay_method']=$request->pay_method;
+        $attributes['pay_method']=$request['pay_method'];
         $attributes['status']='pending';
-        $attributes['location_id']=$this->location($request->location);
+        $attributes['location_id']=$this->location($request['location']);
         $attributes['user_id']=$request->user()->id;
         $attributes['total_price']=$check['total_price'];
 
@@ -107,7 +102,8 @@ class OrderController extends APIController
         $user = User::firstWhere('id',$order->user_id);
         $order->status = $request->status;
         /// send notification
-        $this->firebase->sendNotification($user->fcm_token, 'Order status updated', "your order status is now" . $request->status);
+        $firebase = new FirebaseService();
+        $firebase->sendNotification($user->fcm_token, 'Order status updated', "your order status is now" . $request->status);
         $order->save();
 
         return $this->ok(

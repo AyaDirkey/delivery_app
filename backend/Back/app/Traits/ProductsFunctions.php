@@ -34,14 +34,14 @@ trait ProductsFunctions
     {
         $totalPrice = 20;
         foreach ($products as $productRequired) {
-            $product = Product::firstWhere('id', $productRequired->id);
-            if ($product->quantity < $productRequired->quantity) {
+            $product = Product::firstWhere('id', $productRequired['id']);
+            if ($product->quantity < $productRequired['quantity']) {
                 return [
                     'available' => false,
                     0
                 ];
             }
-            $totalPrice += $product->price * $productRequired->quantity * (100 - $product->discount) / 100.0;
+            $totalPrice += $product->price * $productRequired['quantity'] * (100 - $product->discount) / 100.0;
         }
         return [
             'available' => true,
@@ -53,12 +53,12 @@ trait ProductsFunctions
     {
         $attributes['order_id'] = $order_id;
         foreach ($products as $productRequired) {
-            $product = Product::firstWhere('id', $productRequired->id);
+            $product = Product::firstWhere('id', $productRequired['id']);
             $attributes['product_id'] = $product->id;
-            $attributes['quantity'] = $productRequired->quantity;
+            $attributes['quantity'] = $productRequired['quantity'];
             $attributes['product_price'] = $product->price * (100 - $product->discount) / 100.0;
             BreakTable::create($attributes);
-            $product->quantity -= $productRequired->quantity;
+            $product->quantity -= $productRequired['quantity'];
             $product->save();
         }
     }
