@@ -28,6 +28,7 @@ class AppServices extends GetxService {
   Future <AppServices> init() async {
     sharedPreference = await SharedPreferences.getInstance();
 
+    print("token: ************${await getToken()}");
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
     await messaging.requestPermission();
     String? fcmToken = await messaging.getToken();

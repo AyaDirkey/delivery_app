@@ -123,6 +123,7 @@ class AppTranslation extends Translations {
           "hp44": "Name on card",
           "hp45": "Validate",
           "hp46": "Invalid",
+          "hp47": "Are you sure you want to log out?",
 
           //bottom app bar
           "ba1": "Home",
@@ -249,6 +250,7 @@ class AppTranslation extends Translations {
           "hp44": "الاسم على البطاقة",
           "hp45": "التحقق",
           "hp46": "غير صالح",
+          "hp47": "هل أنت متأكد من تسجيل الخروج؟",
 
           //bottom app bar
           "ba1": "رئيسية",
