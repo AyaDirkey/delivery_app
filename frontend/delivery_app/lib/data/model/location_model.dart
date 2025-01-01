@@ -12,16 +12,16 @@ class LocationModel {
   );
 
   LocationModel.fromJson(Map json) {
-    latitude = json['latitude'];
-    longtitude = json['longtitude'];
+    latitude = json['langitude'];
+    longtitude = json['longitude'];
     city = json['city'];
     street = json['street'];
   }
 
   Map toJson(){
     final Map data = {};
-    data['latitude'] = latitude;
-    data['longtitude'] = longtitude;
+    data['langitude'] = latitude;
+    data['longitude'] = longtitude;
     data['city'] = city;
     data['street'] = street;
     return data;

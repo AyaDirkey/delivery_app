@@ -124,6 +124,7 @@ class AppTranslation extends Translations {
           "hp45": "Validate",
           "hp46": "Invalid",
           "hp47": "Are you sure you want to log out?",
+          "hp48": "One of your products is out of stock! Do you want to cancel your order?",
 
           //bottom app bar
           "ba1": "Home",
@@ -251,6 +252,7 @@ class AppTranslation extends Translations {
           "hp45": "التحقق",
           "hp46": "غير صالح",
           "hp47": "هل أنت متأكد من تسجيل الخروج؟",
+          "hp48": "أحد منتجاتك نفذ من المخزن, هل تريد الغاء الطلب؟",
 
           //bottom app bar
           "ba1": "رئيسية",

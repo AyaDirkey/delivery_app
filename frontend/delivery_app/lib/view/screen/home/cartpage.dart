@@ -81,6 +81,9 @@ class Cartpage extends StatelessWidget {
                                     child: CartProductList(
                                       index: index,
                                       productModel: productModel,
+                                      onTap: (){
+                                        controller.goToShop(index);
+                                      },
                                     ),
                                   ),
                                 );

@@ -10,8 +10,12 @@ import '../../../../core/constant/color.dart';
 class CartProductList extends StatelessWidget {
   final int index;
   final ProductModel productModel;
+  final void Function()? onTap;
   const CartProductList(
-      {super.key, required this.index, required this.productModel});
+      {super.key,
+      required this.index,
+      required this.productModel,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +32,7 @@ class CartProductList extends StatelessWidget {
               spreadRadius: 2,
             )
           ]),
-      height: 140,
+      // height: 140,
       child: Row(
         children: [
           Container(
@@ -42,12 +46,14 @@ class CartProductList extends StatelessWidget {
                     ]),
                 borderRadius: BorderRadius.circular(10)),
             height: 120,
-            width: 120, 
-            child: productModel.images != null && productModel.images!.isNotEmpty
-            ? Image.network(
-              "${AppLink.images}/${productModel.images?[0]["path"]}",
-              fit: BoxFit.contain,
-            ): const Center(child: Text("no image found")),
+            width: 120,
+            child:
+                productModel.images != null && productModel.images!.isNotEmpty
+                    ? Image.network(
+                        "${AppLink.images}/${productModel.images?[0]["path"]}",
+                        fit: BoxFit.contain,
+                      )
+                    : const Center(child: Text("no image found")),
           ),
           Expanded(
             flex: 5,
@@ -66,7 +72,7 @@ class CartProductList extends StatelessWidget {
                   ),
                   //price
                   Container(
-                    margin: const EdgeInsets.only(top: 10),
+                    margin: const EdgeInsets.only(top: 7),
                     child: Text(
                       "${productModel.totalPrice} ${"syp".tr}",
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -74,13 +80,34 @@ class CartProductList extends StatelessWidget {
                           color: AppColor.primaryColor),
                     ),
                   ),
+                  Container(
+                    margin: const EdgeInsets.only(top: 10),
+                    width: double.infinity,
+                    child: InkWell(
+                        onTap: onTap,
+                        child: Row(
+                          children: [
+                            Text(
+                              "${productModel.shopModel?.name}",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            const Icon(
+                              Icons.arrow_forward_sharp,
+                              color: AppColor.primaryColor,
+                              size: 15,
+                            ),
+                          ],
+                        )),
+                  ),
                 ],
               ),
             ),
           ),
           Expanded(
-              flex: 1,
-              child: CustomeQuantityVerticalContainer(index: index))
+              flex: 1, child: CustomeQuantityVerticalContainer(index: index))
         ],
       ),
     );

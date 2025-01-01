@@ -5,14 +5,17 @@ class OrderData {
   Crud crud;
   OrderData(this.crud);
 
-  addOrder() async{
-    var response = await crud.postData(AppLink.categories, {});
+  storeOrder(List products, Map location, String payMethod ,String token) async{
+    var response = await crud.postData(AppLink.storeOrder, {
+      "products": products,
+      "location": location,
+      "pay_method": payMethod
+    }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-   getOrders(int id, String token) async{
-    var response = await crud.postData(AppLink.showCategory, {
-      "id" : "$id"
+   getOrders(String token) async{
+    var response = await crud.postData(AppLink.getOrders, {
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }

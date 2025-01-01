@@ -9,7 +9,7 @@ class CustomFloatingActionButton extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    Get.put(FloatingActionButtonControllerImp());
+    
     return GetBuilder<FloatingActionButtonControllerImp>(
       builder: (controller) {
         return Stack(

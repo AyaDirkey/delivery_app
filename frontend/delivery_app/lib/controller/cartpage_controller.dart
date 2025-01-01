@@ -22,6 +22,7 @@ abstract class CartPageController extends GetxController{
   insertProduct(int index, ProductModel removedItem);
   goToHomePage();
   goToCheckout();
+  goToShop(index);
 }
 
 class CartpageControllerImp extends CartPageController {
@@ -186,6 +187,15 @@ class CartpageControllerImp extends CartPageController {
       "subtotal" : subtotal,
       "deliveryFee" : deliveryFee,
     });    
+  }
+
+   @override
+  goToShop(index) {
+    Get.toNamed(AppRoute.shopDetailsPage, arguments: {
+      "shopId": productsList[index].shopModel!.id,
+      "shopName": productsList[index].shopModel!.name,
+      "shopNameAr": productsList[index].shopModel!.nameAr
+    });
   }
 
 }

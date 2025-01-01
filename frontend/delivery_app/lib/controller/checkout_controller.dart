@@ -1,7 +1,12 @@
 import 'dart:convert';
 
+import 'package:frontend/controller/floating_action_button_controller.dart';
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/functions/handlingdata_controller.dart';
+import 'package:frontend/core/functions/warning_dialog.dart';
 import 'package:frontend/core/services/services.dart';
+import 'package:frontend/data/datasource/static/remote/home/order.dart';
 import 'package:frontend/data/model/location_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
@@ -11,10 +16,15 @@ abstract class CheckoutController extends GetxController{
   changePaymentMthod(String method);
   goToLocationPage();
   order();
+  storeOrder();
 }
 class CheckoutControllerImp extends CheckoutController{
-
+  OrderData orderData = OrderData(Get.find());
   AppServices appServices = Get.find();
+
+  StatusRequest statusRequest = StatusRequest.none;
+
+  FloatingActionButtonControllerImp floatingActionButtonController = Get.find();
 
   String? name;
   String? phone;
@@ -26,6 +36,41 @@ class CheckoutControllerImp extends CheckoutController{
 
   List<ProductModel> productsList = [];
   
+  @override
+  storeOrder() async{
+    statusRequest = StatusRequest.loading;
+    update();
+    List orderProducts = [];
+    for(var product in productsList){
+      orderProducts.add({
+        "id": product.id,
+        "quantity": product.demandedQuantity
+      });
+    }
+    var response = await orderData.storeOrder(orderProducts, location!.toJson(), paymentMethod!,"${await appServices.getToken()}");
+    print("=============================== Controller $response ");
+    statusRequest = handlingData(response);
+    if(statusRequest == StatusRequest.success){
+      if(response["status"] == 200){
+        // List responseData = response["data"];
+        await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
+        floatingActionButtonController.setProductsCount(0);
+        Get.offAllNamed(AppRoute.homePage);
+      }
+      else if(response["status"] == 0){
+        confirmDialog(
+          "hp48", 
+          ()async{
+            await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
+            floatingActionButtonController.setProductsCount(0);
+            Get.offAllNamed(AppRoute.cartPage);
+          }
+        );
+      }
+    }
+    update(); 
+  }
+
   @override
   void onInit() {
     initialData();
@@ -74,10 +119,15 @@ class CheckoutControllerImp extends CheckoutController{
   @override
   order() {
     if(paymentMethod == 'creditcard'){
-      Get.toNamed(AppRoute.paymentPage);
+      Get.toNamed(AppRoute.paymentPage, arguments: {
+        "productsList": productsList,
+        "locationModel": location
+      });
     }
     else{
-      Get.offAllNamed(AppRoute.homePage);
+      storeOrder();
     }
   }
+  
+
 }

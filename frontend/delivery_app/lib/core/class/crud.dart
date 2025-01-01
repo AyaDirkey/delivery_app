@@ -12,6 +12,7 @@ class Crud {
       if(await checkInternet()){
         Map<String, String> headers = {
           'Accept': 'application/json',
+          'Content-Type': 'application/json'
         };
         if (token != null && token.isNotEmpty) {
           headers['Authorization'] = 'Bearer $token';
@@ -19,7 +20,7 @@ class Crud {
         var response = await http.post(
           headers: headers,
           Uri.parse(linkurl),
-          body: data
+          body: jsonEncode(data)
         );
         print("+++++++++++++++++${response.statusCode}");
         print("+++++++++++++++++${jsonDecode(response.body)}");

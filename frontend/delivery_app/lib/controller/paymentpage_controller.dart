@@ -1,8 +1,17 @@
+import 'dart:convert';
+
 import 'package:credit_card_validator/credit_card_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_credit_card/flutter_credit_card.dart';
+import 'package:frontend/controller/floating_action_button_controller.dart';
+import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/imageasset.dart';
+import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/functions/warning_dialog.dart';
+import 'package:frontend/core/services/services.dart';
+import 'package:frontend/data/datasource/static/remote/home/order.dart';
+import 'package:frontend/data/model/location_model.dart';
 import 'package:get/get.dart';
 
 abstract class PaymentPageController extends GetxController {
@@ -10,9 +19,18 @@ abstract class PaymentPageController extends GetxController {
   bool validateCreditCardInfo(String ccNum, String expDate, String cvv);
   String getCardIcon();
   changeBrandName(CardType? brand);
+  storeOrder();
 }
 
 class PaymentPageControllerImp extends PaymentPageController {
+  OrderData orderData = OrderData(Get.find());
+  AppServices appServices = Get.find();
+  StatusRequest statusRequest = StatusRequest.none;
+  FloatingActionButtonControllerImp floatingActionButtonController = Get.find();
+  
+  List productsList = [];
+  LocationModel? locationModel;
+
   GlobalKey<FormState> formsate = GlobalKey<FormState>();
   RxString cardNumber = ''.obs;
   RxString expiryDate = ''.obs;
@@ -26,6 +44,12 @@ class PaymentPageControllerImp extends PaymentPageController {
 
   final CreditCardValidator _ccValidator = CreditCardValidator();
 
+  @override
+  void onInit() {
+    productsList = Get.arguments["productsList"];
+    locationModel = Get.arguments["locationModel"];
+    super.onInit();
+  }
   @override
   bool validateCreditCardInfo(String ccNum, String expDate, String cvv) {
     ccNum = ccNum.replaceAll(' ', '');
@@ -64,7 +88,7 @@ class PaymentPageControllerImp extends PaymentPageController {
         warningDialog("${"Invalid".tr} ${"hp44".tr}.");
       }
       else{
-
+        storeOrder();
       }
     }
   }
@@ -102,10 +126,46 @@ class PaymentPageControllerImp extends PaymentPageController {
     }
   }
 
+  
   @override
   changeBrandName(CardType? brand) {
     if (brand != null) {
       cardBrand.value = brand;
     }
+  }
+
+  @override
+  storeOrder() async{
+    statusRequest = StatusRequest.loading;
+    update();
+    List orderProducts = [];
+    for(var product in productsList){
+      orderProducts.add({
+        "id": product.id,
+        "quantity": product.demandedQuantity
+      });
+    }
+    var response = await orderData.storeOrder(orderProducts, locationModel!.toJson(), "credit card","${await appServices.getToken()}");
+    print("=============================== Controller $response ");
+    statusRequest = handlingData(response);
+    if(statusRequest == StatusRequest.success){
+      if(response["status"] == 200){
+        // List responseData = response["data"];
+        await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
+        floatingActionButtonController.setProductsCount(0);
+        Get.offAllNamed(AppRoute.homePage);
+      }
+      else if(response["status"] == 0){
+        confirmDialog(
+          "hp48", 
+          ()async{
+            await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
+            floatingActionButtonController.setProductsCount(0);
+            Get.offAllNamed(AppRoute.cartPage);
+          }
+        );
+      }
+    }
+    update(); 
   }
 }
