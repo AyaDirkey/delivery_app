@@ -8,7 +8,7 @@ import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/imageasset.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
-import 'package:frontend/core/functions/warning_dialog.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/order.dart';
 import 'package:frontend/data/model/location_model.dart';

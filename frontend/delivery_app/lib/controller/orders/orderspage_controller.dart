@@ -1,4 +1,5 @@
 import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/order.dart';
@@ -7,7 +8,7 @@ import 'package:get/get.dart';
 
 abstract class OrdersPageController extends GetxController{
   getOrders();
-  goToOrderDetailsPage();
+  goToOrderDetailsPage(int index);
 }
 
 class OrdersPageControllerImp extends OrdersPageController {
@@ -47,7 +48,9 @@ class OrdersPageControllerImp extends OrdersPageController {
   }
   
   @override
-  goToOrderDetailsPage() {
-    
+  goToOrderDetailsPage(int index) {
+    Get.toNamed(AppRoute.orderDetails, arguments: {
+      "orderModel": ordersList[index]
+    });
   }
 }

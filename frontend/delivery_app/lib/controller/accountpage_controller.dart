@@ -9,6 +9,7 @@ abstract class AccountPageController extends GetxController {
   String getLang();
   goToLanguagePage();
   logout();
+  goToEditAccountPage();
 }
 
 class AccountpageControllerImp extends AccountPageController {
@@ -72,5 +73,10 @@ class AccountpageControllerImp extends AccountPageController {
     appServices.sharedPreference.setString("language", sharedpreflang!);
     appServices.sharedPreference.setString("step", "1");
     Get.offAllNamed(AppRoute.login);
+  }
+  
+  @override
+  goToEditAccountPage() {
+    Get.toNamed(AppRoute.editAcountPage);
   }
 }

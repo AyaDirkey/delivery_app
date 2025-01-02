@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:frontend/view/widget/custom_button.dart';
@@ -123,11 +124,17 @@ class ProductDetails extends StatelessWidget {
                             child: CustomButton(
                               onPressed: () {
                                 controller.clickAddButton();
-                                ScaffoldMessenger.of(context)
-                                    .showSnackBar(SnackBar(
-                                  content: Text(
-                                      "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)} ${"hp6".tr}"),
-                                ));
+                         
+                                bottomSnackBar(
+                                  "Product Added",
+                                  "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)} ${"hp6".tr}",
+
+                                );
+                                // ScaffoldMessenger.of(context)
+                                //     .showSnackBar(SnackBar(
+                                //   content: Text(
+                                //       "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)} ${"hp6".tr}"),
+                                // ));
                                 Navigator.pop(context);
                               },
                               text:
@@ -168,15 +175,14 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
                     fit: BoxFit.contain,
                   );
                 },
-              )
-            )
+              ))
             //image not found
-            : Center(child: Text(
-              "hp7".tr, 
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontStyle: FontStyle.italic
-              )
-            )),
+            : Center(
+                child: Text("hp7".tr,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontStyle: FontStyle.italic))),
         Visibility(
           visible: controller.productDetails!.discount != 0,
           child: Positioned(

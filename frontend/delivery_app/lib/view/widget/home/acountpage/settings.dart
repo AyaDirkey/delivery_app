@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/accountpage_controller.dart';
-import 'package:frontend/core/functions/warning_dialog.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/view/widget/home/acountpage/custom_account_tile.dart';
 import 'package:get/get.dart';
 

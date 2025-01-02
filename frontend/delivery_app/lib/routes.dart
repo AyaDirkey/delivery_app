@@ -3,6 +3,7 @@ import 'package:frontend/core/middleware/appmiddleware.dart';
 import 'package:frontend/view/screen/auth/login.dart';
 import 'package:frontend/view/screen/auth/success_signup.dart';
 import 'package:frontend/view/screen/auth/verifycode_signup.dart';
+import 'package:frontend/view/screen/home/account/edit_account_page.dart';
 import 'package:frontend/view/screen/home/cartPage.dart';
 import 'package:frontend/view/screen/home/checkoutpage.dart';
 import 'package:frontend/view/screen/home/homepage/shop_details_page.dart';
@@ -47,6 +48,9 @@ import 'package:get/get_navigation/src/routes/get_route.dart';
   GetPage(name: AppRoute.checkout, page: () => const CheckoutPage()),
   GetPage(name: AppRoute.paymentPage, page: () => const PaymentPage()),
   GetPage(name: AppRoute.orderDetails, page: () => const OrderDetailsPage()),
+
+  GetPage(name: AppRoute.editAcountPage, page: () => const EditAccountPage()),
+
 
   
 ];

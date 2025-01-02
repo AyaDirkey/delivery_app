@@ -4,7 +4,7 @@ import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/functions/valid_input.dart';
-import 'package:frontend/core/functions/warning_dialog.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/login.dart';
 import 'package:get/get.dart';

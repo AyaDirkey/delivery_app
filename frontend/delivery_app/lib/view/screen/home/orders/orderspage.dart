@@ -13,6 +13,8 @@ class OrdersPage extends StatelessWidget {
     Get.put(OrdersPageControllerImp());
     return GetBuilder<OrdersPageControllerImp>(
         builder: (controller) => RefreshIndicator(
+            backgroundColor: AppColor.white,
+            color: AppColor.primaryColor,
             onRefresh: () => controller.getOrders(),
             child: HandlingDataView(
                 statusRequest: controller.statusRequest,
@@ -40,44 +42,53 @@ class OrdersPage extends StatelessWidget {
                                     bottom: 30, right: 7, left: 7),
                                 child: CustomOrderTile(
                                   orderModel: controller.ordersList[index],
-                                  onTap: () {},
+                                  onTap: () {
+                                    controller.goToOrderDetailsPage(index);
+                                  },
                                 ),
                               );
                             })
                           ],
                         ),
                       )
-                    : Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(bottom: 20),
-                              padding: const EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                  color: AppColor.background,
-                                  borderRadius: BorderRadius.circular(50),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColor.black.withOpacity(0.4),
-                                      offset: const Offset(0, 2),
-                                      blurRadius: 5,
-                                      spreadRadius: 2,
-                                    )
-                                  ] // Border color
+                    : ListView(
+                      children: [
+                        SizedBox(
+                          height: Get.height - 70,
+                          child: Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    margin: const EdgeInsets.only(bottom: 20),
+                                    padding: const EdgeInsets.all(20),
+                                    decoration: BoxDecoration(
+                                        color: AppColor.background,
+                                        borderRadius: BorderRadius.circular(50),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: AppColor.black.withOpacity(0.4),
+                                            offset: const Offset(0, 2),
+                                            blurRadius: 5,
+                                            spreadRadius: 2,
+                                          )
+                                        ] // Border color
+                                        ),
+                                    child: const Icon(
+                                      Icons.list_alt,
+                                      size: 30,
+                                      color: AppColor.gray,
+                                    ),
                                   ),
-                              child: const Icon(
-                                Icons.list_alt,
-                                size: 30,
-                                color: AppColor.gray,
+                                  Text(
+                                    "orders1".tr,
+                                    style: Theme.of(context).textTheme.bodyLarge,
+                                  ),
+                                ],
                               ),
                             ),
-                            Text(
-                              "orders1".tr,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                            ),
-                          ],
                         ),
-                      ))));
+                      ],
+                    ))));
   }
 }

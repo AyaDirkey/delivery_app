@@ -1,7 +1,7 @@
 class AppLink {
   static const String host = "http://192.168.1.13:8000";
   static const String server = "$host/api";
-  
+
   static const String images = "$host/storage";
 
   static const String phoneLogin = "$server/number_login";
@@ -27,7 +27,6 @@ class AppLink {
   static const String orders = "$server/orders";
   static const String storeOrder = "$orders/store";
   static const String getOrders = "$orders/index";
-  static const String showOrder= "$orders/show";
-
-
+  static const String showOrder = "$orders/show";
+  static const String cancelOrder = "$orders/cancel";
 }

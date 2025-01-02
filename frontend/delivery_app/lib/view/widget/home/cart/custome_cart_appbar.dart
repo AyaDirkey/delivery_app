@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/cartpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/core/functions/warning_dialog.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:get/get.dart';
 
 class CustomeCartAppbar extends GetView<CartpageControllerImp> implements PreferredSizeWidget{

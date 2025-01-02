@@ -52,3 +52,30 @@ confirmDialog(String text, void Function()? onConfirm) {
       title: "warning".tr,
       middleText: text.tr);
 }
+
+bottomSnackBar(String title, String message, {TextButton? textButton}) {
+  Get.snackbar(
+    title.tr,
+    message.tr,
+    duration: const Duration(seconds: 10),
+    snackPosition: SnackPosition.BOTTOM,
+    isDismissible: true,
+    messageText: Text(
+      message,
+      style: const TextStyle(
+        fontSize: 15,
+        color: AppColor.gray
+      ),
+    ),
+    barBlur: 100,
+    mainButton: textButton,
+    backgroundGradient: const LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomRight,
+      colors: [
+        AppColor.primaryColor,
+        AppColor.white
+
+    ]),
+  );
+}

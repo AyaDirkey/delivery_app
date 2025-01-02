@@ -34,6 +34,7 @@ class CartProductList extends StatelessWidget {
           ]),
       // height: 140,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             decoration: BoxDecoration(
@@ -53,7 +54,11 @@ class CartProductList extends StatelessWidget {
                         "${AppLink.images}/${productModel.images?[0]["path"]}",
                         fit: BoxFit.contain,
                       )
-                    : Center(child: Text("hp7".tr)),
+                    : Center(
+                      child: Text(
+                        "hp7".tr,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      )),
           ),
           Expanded(
             flex: 5,
@@ -88,7 +93,7 @@ class CartProductList extends StatelessWidget {
                         child: Row(
                           children: [
                             Text(
-                              "${productModel.shopModel?.name}",
+                              "${translateDatabase(productModel.shopModel?.name, productModel.shopModel?.nameAr)}",
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall

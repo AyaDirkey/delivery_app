@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/cartpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/view/widget/custom_button.dart';
@@ -52,18 +53,31 @@ class Cartpage extends StatelessWidget {
                                     direction: DismissDirection.endToStart,
                                     onDismissed: (direction) {
                                       controller.removeProduct(index);
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(SnackBar(
-                                        content: Text(
-                                            "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}"),
-                                        action: SnackBarAction(
-                                          onPressed: () {
-                                            controller.insertProduct(
-                                                index, productModel);
-                                          },
-                                          label: 'undo'.tr,
-                                        ),
-                                      ));
+                                      bottomSnackBar("cart6",
+                                          "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}",
+                                          textButton: TextButton(
+                                              onPressed: () {
+                                                controller.insertProduct(
+                                                    index, productModel);
+                                                Get.back();
+                                              },
+                                              child: Text(
+                                                "undo".tr,
+                                                style: const TextStyle(
+                                                    color: AppColor.redColor),
+                                              )));
+                                      // ScaffoldMessenger.of(context)
+                                      //     .showSnackBar(SnackBar(
+                                      //   content: Text(
+                                      //       "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}"),
+                                      //   action: SnackBarAction(
+                                      //     onPressed: () {
+                                      //       controller.insertProduct(
+                                      //           index, productModel);
+                                      //     },
+                                      //     label: 'undo'.tr,
+                                      //   ),
+                                      // ));
                                     },
                                     background: Container(
                                       color: AppColor.primaryColor,
@@ -81,7 +95,7 @@ class Cartpage extends StatelessWidget {
                                     child: CartProductList(
                                       index: index,
                                       productModel: productModel,
-                                      onTap: (){
+                                      onTap: () {
                                         controller.goToShop(index);
                                       },
                                     ),

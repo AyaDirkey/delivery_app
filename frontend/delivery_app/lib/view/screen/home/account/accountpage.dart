@@ -13,9 +13,7 @@ class AccountPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.put(AccountpageControllerImp());
-    return Scaffold(
-        backgroundColor: AppColor.background,
-        body: GetBuilder<AccountpageControllerImp>(
+    return GetBuilder<AccountpageControllerImp>(
             builder: (controller) => Container(
                   padding: const EdgeInsets.all(15),
                   child: ListView(
@@ -27,7 +25,9 @@ class AccountPage extends StatelessWidget {
                             right: 0,
                             top: 0,
                             child: IconButton(
-                              onPressed: (){}, 
+                              onPressed: (){
+                                controller.goToEditAccountPage();
+                              }, 
                                 icon: Icon(
                                 Icons.edit,
                                 color: AppColor.primaryColor,
@@ -83,6 +83,6 @@ class AccountPage extends StatelessWidget {
                     const CustomAccountContainer(child: Settings(),)
                   ],
                 ),
-              )));
+              ));
   }
 }

@@ -1,12 +1,16 @@
 import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/order.dart';
+import 'package:frontend/data/model/orders_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
 
-abstract class OrderDetailsController extends GetxController{
+abstract class OrderDetailsController extends GetxController {
   showOrder();
+  cancelOrder();
 }
 
 class OrderDetailsControllerImp extends OrderDetailsController {
@@ -16,33 +20,56 @@ class OrderDetailsControllerImp extends OrderDetailsController {
   AppServices appServices = Get.find();
 
   List<ProductModel> productsList = [];
+  OrdersModel? orderModel;
   
-  int? orderId;
   @override
-  showOrder() async{
+  showOrder() async {
     statusRequest = StatusRequest.loading;
     update();
-    var response = await orderData.showOrder(orderId!, "${await appServices.getToken()}");
+    var response = await orderData.showOrder(
+        orderModel!.id!, "${await appServices.getToken()}");
     print("=============================== Controller $response ");
     statusRequest = handlingData(response);
-    if(statusRequest == StatusRequest.success){
-      if(response["status"] == 200){
+    if (statusRequest == StatusRequest.success) {
+      if (response["status"] == 200) {
         productsList.clear();
-        List responseData = response["data"]["data"];
-        productsList.addAll(responseData.map((element) => ProductModel.fromJson(element)));
-      }
-      else{
+        List responseData = response["data"]["order"]["products"];
+        productsList.addAll(
+            responseData.map((element) => ProductModel.fromJson(element)));
+      } else {
         statusRequest = StatusRequest.failure;
       }
     }
-    update(); 
+    update();
   }
 
   @override
   void onInit() {
-    orderId = Get.arguments['orderId'];
+    orderModel = Get.arguments['orderModel'];
     showOrder();
     super.onInit();
-    
+  }
+
+  @override
+  cancelOrder() async {
+    statusRequest = StatusRequest.loading;
+    update();
+    var response = await orderData.cancelOrder(
+        orderModel!.id!, "${await appServices.getToken()}");
+    print("=============================== Controller $response ");
+    statusRequest = handlingData(response);
+    if (statusRequest == StatusRequest.success) {
+      if (response["status"] == 200) {
+        productsList.clear();
+        bottomSnackBar(
+          "Order Canceled", 
+          "Order has been succefully canceled",
+        );
+         Get.offAllNamed(AppRoute.homePage);
+      } else {
+        statusRequest = StatusRequest.failure;
+      }
+    }
+    update();
   }
 }
