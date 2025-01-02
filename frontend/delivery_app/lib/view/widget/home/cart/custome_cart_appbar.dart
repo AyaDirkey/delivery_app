@@ -13,7 +13,7 @@ class CustomeCartAppbar extends GetView<CartpageControllerImp> implements Prefer
         actions: [
           IconButton(
               onPressed: () {
-                confirmDialog("hp14", () {
+                confirmDialog("cart4", () {
                       controller.clearCart();
                       Get.back();
                     },);
@@ -26,7 +26,7 @@ class CustomeCartAppbar extends GetView<CartpageControllerImp> implements Prefer
         backgroundColor: AppColor.background,
         foregroundColor: AppColor.primaryColor,
         centerTitle: true,
-        title: Text("hp11".tr),
+        title: Text("cart1".tr),
         titleTextStyle: Theme.of(context).textTheme.titleLarge);
   }
   

@@ -14,11 +14,11 @@ class OrderSummary extends GetView<CheckoutControllerImp>{
           //Subtotal
           ListTile(
             title: Text(
-              "hp7".tr,
+              "subtotal".tr,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             subtitle: Text(
-              "${controller.productsList.length} ${"hp35".tr}",
+              "${controller.productsList.length} ${"check15".tr}",
               style: Theme.of(context).textTheme.bodySmall,
             ),
             trailing: Text(
@@ -29,7 +29,7 @@ class OrderSummary extends GetView<CheckoutControllerImp>{
           //Delivery fee
           ListTile(
             title: Text(
-              "hp8".tr,
+              "deliveryfee".tr,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Text(
@@ -41,7 +41,7 @@ class OrderSummary extends GetView<CheckoutControllerImp>{
           //Total
           ListTile(
             title: Text(
-              "hp9".tr,
+              "total".tr,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             trailing: Text(

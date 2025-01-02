@@ -172,7 +172,7 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
             )
             //image not found
             : Center(child: Text(
-              "hp18".tr, 
+              "hp7".tr, 
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontStyle: FontStyle.italic
               )

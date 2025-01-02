@@ -55,7 +55,7 @@ class Cartpage extends StatelessWidget {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(SnackBar(
                                         content: Text(
-                                            "${translateDatabase(productModel.name, productModel.nameAr)} ${"hp15".tr}"),
+                                            "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}"),
                                         action: SnackBarAction(
                                           onPressed: () {
                                             controller.insertProduct(
@@ -103,7 +103,7 @@ class Cartpage extends StatelessWidget {
                           child: SizedBox(
                             width: 300,
                             child: CustomButton(
-                                text: "hp10".tr,
+                                text: "cart10".tr,
                                 onPressed: () {
                                   controller.goToCheckout();
                                 },

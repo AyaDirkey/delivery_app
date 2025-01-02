@@ -16,7 +16,7 @@ class OrderDetails extends StatelessWidget {
             child: Column(
           children: [
             CustomAccountTile(
-              title: 'hp24'.tr,
+              title: 'check6'.tr,
               leading: Icons.account_circle,
               trailing: Text(
                 "${controller.name}",
@@ -25,7 +25,7 @@ class OrderDetails extends StatelessWidget {
               iconSize: 30,
             ),
             CustomAccountTile(
-              title: 'hp26'.tr,
+              title: 'check7'.tr,
               leading: Icons.phone_android,
               trailing: Text(
                 "${controller.phone}",
@@ -38,7 +38,7 @@ class OrderDetails extends StatelessWidget {
                 ListTile(
                   title: Row(
                     children: [
-                      Text("hp25".tr,
+                      Text("hp9".tr,
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
@@ -48,7 +48,7 @@ class OrderDetails extends StatelessWidget {
                         padding: const EdgeInsets.all(2),
                         color: AppColor.primaryColor,
                         child: Text(
-                          "hp27".tr,
+                          "check16".tr,
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: AppColor.white
                           ),

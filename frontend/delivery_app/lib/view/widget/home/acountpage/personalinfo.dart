@@ -14,7 +14,7 @@ class PersonalInfo extends StatelessWidget {
         children: [
           //email tile
           CustomAccountTile(
-            title: 'login11'.tr,
+            title: 'acc9'.tr,
             leading: Icons.email_outlined,
             trailing: Text(
               controller.email!,
@@ -24,7 +24,7 @@ class PersonalInfo extends StatelessWidget {
           ),
           const Divider(),
           CustomAccountTile(
-            title: 'hp25'.tr,
+            title: 'hp9'.tr,
             leading: Icons.location_on,
             trailing: IconButton(
               icon: Icon(
@@ -49,11 +49,11 @@ class PersonalInfo extends StatelessWidget {
                     child: Column(
                       children: [
                         CustomAccountTile(
-                          title: 'hp31'.tr,
+                          title: 'acc1'.tr,
                           leading: Icons.circle,
                           trailing: Text(
                             controller.city == null
-                                ? "hp37".tr
+                                ? "acc3".tr
                                 : controller.city!,
                             style: Theme.of(context)
                                 .textTheme
@@ -67,11 +67,11 @@ class PersonalInfo extends StatelessWidget {
                           iconSize: 10,
                         ),
                         CustomAccountTile(
-                          title: 'hp32'.tr,
+                          title: 'acc2'.tr,
                           leading: Icons.circle,
                           trailing: Text(
                             controller.city == null
-                                ? "hp38".tr
+                                ? "acc4".tr
                                 : controller.city!,
                             style: Theme.of(context)
                                 .textTheme

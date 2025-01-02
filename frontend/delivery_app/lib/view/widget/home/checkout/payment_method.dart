@@ -15,7 +15,7 @@ class PaymentMethod extends StatelessWidget {
         child: Column(
           children: [
             PaymentTile(
-              title: "hp28".tr,
+              title: "cash".tr,
               isActive: controller.paymentMethod == "cash",
               onChanged: (bool? value) {
                   controller.changePaymentMthod("cash");
@@ -23,7 +23,7 @@ class PaymentMethod extends StatelessWidget {
                 icon: Icons.money_outlined,
             ),
             PaymentTile(
-              title: "hp29".tr,
+              title: "credit".tr,
               isActive: controller.paymentMethod == "creditcard",
               onChanged: (bool? value) {
                   controller.changePaymentMthod("creditcard");

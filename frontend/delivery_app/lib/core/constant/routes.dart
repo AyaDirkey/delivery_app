@@ -14,15 +14,17 @@ class AppRoute {
   static const String resetPassword = "/resetpassword" ;
   static const String successResetpassword = "/successresetpassword" ;  
 
-  static const String cartPage = "/cartPage" ; 
-  static const String checkout = "/checkout" ;
-  static const String paymentPage = "/paymentPage" ;
-
   //homepage
   static const String homePage = "/homepage" ;
   static const String shopDetailsPage= "/shopDetailsPage" ;
   static const String productDetailsPage= "/productDetailsPage" ;
   static const String languagePage= "/languagePage" ;
+
+  static const String cartPage = "/cartPage" ; 
+  static const String checkout = "/checkout" ;
+  static const String paymentPage = "/paymentPage" ;
+
+  static const String orderDetails = "/orderDetails" ;
 
 
 }

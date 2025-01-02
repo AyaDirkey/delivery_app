@@ -59,7 +59,7 @@ class CheckoutControllerImp extends CheckoutController{
       }
       else if(response["status"] == 0){
         confirmDialog(
-          "hp48", 
+          "check18", 
           ()async{
             await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
             floatingActionButtonController.setProductsCount(0);

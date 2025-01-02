@@ -8,6 +8,7 @@ import 'package:frontend/view/screen/home/checkoutpage.dart';
 import 'package:frontend/view/screen/home/homepage/shop_details_page.dart';
 import 'package:frontend/view/screen/home/homscreen.dart';
 import 'package:frontend/view/screen/home/languagepage.dart';
+import 'package:frontend/view/screen/home/orders/order_details_page.dart';
 import 'package:frontend/view/screen/home/paymentpage.dart';
 import 'package:frontend/view/screen/location.dart';
 import 'package:frontend/view/screen/auth/forgetpassword/forgetpassword.dart';
@@ -36,14 +37,16 @@ import 'package:get/get_navigation/src/routes/get_route.dart';
   GetPage(name: AppRoute.resetPassword, page: () => const ResetPassword()),
   GetPage(name: AppRoute.successResetpassword, page: () => const SuccessResetPassword()),
 
-  GetPage(name: AppRoute.cartPage, page: () => const Cartpage()),
-  GetPage(name: AppRoute.checkout, page: () => const CheckoutPage()),
-  GetPage(name: AppRoute.paymentPage, page: () => const PaymentPage()),
 
   //home page
   GetPage(name: AppRoute.homePage, page: () => const Homscreen()),
   GetPage(name: AppRoute.shopDetailsPage, page: () => const ShopDetailsPage()),
   GetPage(name: AppRoute.languagePage, page: () => const LanguagePage()),
+  
+  GetPage(name: AppRoute.cartPage, page: () => const Cartpage()),
+  GetPage(name: AppRoute.checkout, page: () => const CheckoutPage()),
+  GetPage(name: AppRoute.paymentPage, page: () => const PaymentPage()),
+  GetPage(name: AppRoute.orderDetails, page: () => const OrderDetailsPage()),
 
   
 ];

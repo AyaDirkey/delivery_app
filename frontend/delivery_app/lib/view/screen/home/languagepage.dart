@@ -10,7 +10,7 @@ class LanguagePage extends GetView<LocaleController> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColor.background,
-        appBar: AppBar(title: Text("hp34".tr)),
+        appBar: AppBar(title: Text("acc6".tr)),
         body: ListView(children: [
           ListTile(
             title: const Text("English"),

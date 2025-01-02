@@ -15,7 +15,7 @@ class Settings extends StatelessWidget {
           Stack(
             children: [
               CustomAccountTile(
-                title: 'hp33'.tr,
+                title: 'acc5'.tr,
                 leading: Icons.language,
                 trailing: Text(
                   controller.getLang(),
@@ -38,7 +38,7 @@ class Settings extends StatelessWidget {
           Stack(
             children: [
               CustomAccountTile(
-                title: 'hp39'.tr,
+                title: 'acc8'.tr,
                 leading: Icons.logout,
                 trailing: const Text(""),
                 iconSize: 30,
@@ -48,7 +48,7 @@ class Settings extends StatelessWidget {
                   color: Colors.transparent,
                   child: InkWell(
                     onTap: (){
-                      confirmDialog("hp47", (){controller.logout();});
+                      confirmDialog("acc10", (){controller.logout();});
                     }
                   )
                 )

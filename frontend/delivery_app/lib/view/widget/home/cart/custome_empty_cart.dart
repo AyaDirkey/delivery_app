@@ -34,15 +34,15 @@ class CustomeEmptyCart extends GetView<CartpageControllerImp> {
             ),
           ),
           Text(
-            "hp12".tr,
-            style: Theme.of(context).textTheme.bodyLarge,
+            "cart2".tr,
+            style: Theme. of(context).textTheme.bodyLarge,
           ),
           InkWell(
             onTap: () {
               controller.goToHomePage();
             },
             child: Text(
-              "hp13".tr,
+              "cart3".tr,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: AppColor.primaryColor, fontWeight: FontWeight.bold),
             ),

@@ -19,4 +19,11 @@ class OrderData {
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
+
+  showOrder(int id, String token) async{
+    var response = await crud.postData(AppLink.showOrder, {
+      'id': id
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
 }

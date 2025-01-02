@@ -18,7 +18,7 @@ class PaymentPage extends StatelessWidget {
             backgroundColor: AppColor.background,
             foregroundColor: AppColor.primaryColor,
             centerTitle: true,
-            title: Text("hp29".tr),
+            title: Text("credit".tr),
             titleTextStyle: Theme.of(context).textTheme.titleLarge),
         body: Container(
           padding: const EdgeInsets.all(15),
@@ -61,7 +61,7 @@ class PaymentPage extends StatelessWidget {
                     //Card Number
                     Obx(() => CustomCreditCardTextField(
                         myController: controller.cardNumberController,
-                        labelText: "hp40".tr,
+                        labelText: "check8".tr,
                         keyboardType: TextInputType.number,
                         hintText: '1234 5678 9012 3456',
                         onChanged: (value) {
@@ -85,7 +85,7 @@ class PaymentPage extends StatelessWidget {
                         //Expiry date
                         Expanded(
                             child: CustomCreditCardTextField(
-                          labelText: "hp41".tr,
+                          labelText: "check8".tr,
                           keyboardType: TextInputType.datetime,
                           hintText: 'MM/YY',
                           onChanged: (value) {
@@ -100,9 +100,9 @@ class PaymentPage extends StatelessWidget {
                         //Security code
                         Expanded(
                             child: CustomCreditCardTextField(
-                          labelText: "hp42".tr,
+                          labelText: "check10".tr,
                           keyboardType: TextInputType.number,
-                          hintText: '3 ${"hp43".tr}',
+                          hintText: '3 ${"check11".tr}',
                           onChanged: (value) {
                             controller.cvvCode.value = value;
                           },
@@ -114,7 +114,7 @@ class PaymentPage extends StatelessWidget {
                     ),
                     //Name on card
                     CustomCreditCardTextField(
-                      labelText: "hp44".tr,
+                      labelText: "check12".tr,
                       keyboardType: TextInputType.text,
                       hintText: 'J.Smith',
                       onChanged: (value) {
@@ -130,7 +130,7 @@ class PaymentPage extends StatelessWidget {
             ),
             const SizedBox(height: 50),
             CustomButton(
-              text: 'hp45'.tr,
+              text: 'check13'.tr,
               onPressed: () {
                 controller.validateCard();
               },

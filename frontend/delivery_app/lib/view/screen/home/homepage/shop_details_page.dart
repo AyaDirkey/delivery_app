@@ -41,7 +41,7 @@ class ShopDetailsPage extends StatelessWidget {
                         "${translateDatabase(controller.shopDetails.description, controller.shopDetails.descriptionAr)}",
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
-                      const CustomeTitle(title: "hp31"),
+                      const CustomeTitle(title: "hp8"),
                       ProductsList(productsList: controller.productsList),
                     ],
                   )),

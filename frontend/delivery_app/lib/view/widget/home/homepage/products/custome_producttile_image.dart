@@ -27,7 +27,7 @@ class CustomeProductTileImage extends StatelessWidget {
           //         ),
           child: image == ""
             ? Center(child: Text(
-              "hp18".tr,
+              "hp7".tr,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontStyle: FontStyle.italic
               )

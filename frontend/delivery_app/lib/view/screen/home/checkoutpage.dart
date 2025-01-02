@@ -19,7 +19,7 @@ class CheckoutPage extends StatelessWidget {
           backgroundColor: AppColor.background,
           foregroundColor: AppColor.primaryColor,
           centerTitle: true,
-          title: Text("hp19".tr),
+          title: Text("check1".tr),
           titleTextStyle: Theme.of(context).textTheme.titleLarge),
       body: GetBuilder<CheckoutControllerImp>(
           builder: (controller) => Container(
@@ -28,23 +28,23 @@ class CheckoutPage extends StatelessWidget {
                 children: [
                   //Order Details
                   Text(
-                    "hp20".tr,
+                    "check2".tr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const OrderDetails(),
                   //Payment Method
                   Text(
-                    "hp21".tr,
+                    "check3".tr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const PaymentMethod(),
                   Text(
-                    "hp22".tr,
+                    "check4".tr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const OrderSummary(),
                   CustomButton(
-                    text: "hp23".tr, 
+                    text: "check5".tr, 
                     onPressed: (){
                       controller.order();
                     }, 

@@ -23,18 +23,18 @@ class CustomeCartTotal extends GetView<CartpageControllerImp> {
         mainAxisSize: MainAxisSize.min,
         children: [
           CustomeCartPriceContainer(
-            title: 'hp7'.tr,
+            title: 'subtotal'.tr,
             price: '$subtotal ${"syp".tr}',
             isBold: false,
           ),
           CustomeCartPriceContainer(
-            title: 'hp8'.tr,
+            title: 'deliveryfee'.tr,
             price: '$deliveryfee ${"syp".tr}',
             isBold: false,
           ),
           const Divider(),
           CustomeCartPriceContainer(
-            title: 'hp9'.tr,
+            title: 'total'.tr,
             price: '$total ${"syp".tr}',
             isBold: true,
           ),

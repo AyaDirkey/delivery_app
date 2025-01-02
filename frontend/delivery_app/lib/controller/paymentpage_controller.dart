@@ -63,17 +63,17 @@ class PaymentPageControllerImp extends PaymentPageController {
     if (!ccNumResults.isPotentiallyValid ||
         ccNum.length != 16 ||
         !RegExp(r'^[0-9]+$').hasMatch(ccNum)) {
-      warningDialog("${"Invalid".tr} ${"hp40".tr}.");
+      warningDialog("${"check14".tr} ${"check8".tr}.");
       return false;
     }
 
     if (!expDateResults.isPotentiallyValid) {
-      warningDialog("${"Invalid".tr} ${"hp41".tr}.");
+      warningDialog("${"check14".tr} ${"check9".tr}.");
       return false;
     }
 
     if (!cvvResults.isPotentiallyValid) {
-      warningDialog("${"Invalid".tr} ${"hp42".tr}.");
+      warningDialog("${"check14".tr} ${"check10".tr}.");
       return false;
     }
     return true;
@@ -85,7 +85,7 @@ class PaymentPageControllerImp extends PaymentPageController {
         cardNumber.value, expiryDate.value, cvvCode.value);
     if (valid) {
       if(cardHolderName.value == ''){
-        warningDialog("${"Invalid".tr} ${"hp44".tr}.");
+        warningDialog("${"check14".tr} ${"check12".tr}.");
       }
       else{
         storeOrder();
@@ -157,7 +157,7 @@ class PaymentPageControllerImp extends PaymentPageController {
       }
       else if(response["status"] == 0){
         confirmDialog(
-          "hp48", 
+          "check18", 
           ()async{
             await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
             floatingActionButtonController.setProductsCount(0);

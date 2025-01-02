@@ -27,5 +27,7 @@ class AppLink {
   static const String orders = "$server/orders";
   static const String storeOrder = "$orders/store";
   static const String getOrders = "$orders/index";
+  static const String showOrder= "$orders/show";
+
 
 }

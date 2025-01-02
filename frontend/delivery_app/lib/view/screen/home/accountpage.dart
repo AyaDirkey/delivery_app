@@ -77,7 +77,7 @@ class AccountPage extends StatelessWidget {
                     const SizedBox(height: 20,),
                     const CustomAccountContainer(child: PersonalInfo(),),
                     Text(
-                      "hp36".tr,
+                      "acc7".tr,
                       style: Theme.of(context).textTheme.bodyMedium
                     ),
                     const CustomAccountContainer(child: Settings(),)

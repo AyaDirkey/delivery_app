@@ -60,7 +60,7 @@ class ShopTile extends StatelessWidget{
                     "${AppLink.images}/${shopModel.images?[0]["path"]}",
                     fit: BoxFit.cover,
                     height: 200,
-                  ) : Text("hp18".tr),
+                  ) : Text("hp7".tr),
                   ),
                   Container(
                     margin: const EdgeInsets.only(top: 10),
