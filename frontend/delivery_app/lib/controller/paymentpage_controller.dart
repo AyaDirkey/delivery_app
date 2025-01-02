@@ -145,7 +145,7 @@ class PaymentPageControllerImp extends PaymentPageController {
         "quantity": product.demandedQuantity
       });
     }
-    var response = await orderData.storeOrder(orderProducts, locationModel!.toJson(), "credit card","${await appServices.getToken()}");
+    var response = await orderData.storeOrder(orderProducts, locationModel!.toJson(), "credit","${await appServices.getToken()}");
     print("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){

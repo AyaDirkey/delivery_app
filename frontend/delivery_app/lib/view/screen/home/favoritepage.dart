@@ -10,9 +10,7 @@ class FavoritePage extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColor.background,
-      body: GetBuilder<FavoriteControllerImp>(
+    return GetBuilder<FavoriteControllerImp>(
           builder: (controller) =>
             RefreshIndicator(
               onRefresh: () => controller.getFavorites(),
@@ -22,6 +20,7 @@ class FavoritePage extends StatelessWidget{
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: ListView(
                     children: [
+                      //Title
                       Container(
                         margin: const EdgeInsets.only(top: 20),
                         child: Text(
@@ -32,6 +31,7 @@ class FavoritePage extends StatelessWidget{
                           ),
                         ),
                       ),
+                      //Description
                       Container(
                         margin: const EdgeInsets.symmetric(vertical: 10),
                         child: Text(
@@ -45,7 +45,6 @@ class FavoritePage extends StatelessWidget{
                 )
               ),
             )
-        ),
     );
   }
 }

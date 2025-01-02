@@ -1,18 +1,21 @@
 class LocationModel {
+  int? id;
   double? latitude;
   double? longtitude;
   String? city;
   String? street;
 
   LocationModel(
-    {this.latitude,
+    {this.id,
+    this.latitude,
     this.longtitude,
     this.city,
     this.street}
   );
 
   LocationModel.fromJson(Map json) {
-    latitude = json['langitude'];
+    id = json["id"];
+    latitude = json['latitude'];
     longtitude = json['longitude'];
     city = json['city'];
     street = json['street'];
@@ -20,7 +23,7 @@ class LocationModel {
 
   Map toJson(){
     final Map data = {};
-    data['langitude'] = latitude;
+    data['latitude'] = latitude;
     data['longitude'] = longtitude;
     data['city'] = city;
     data['street'] = street;
