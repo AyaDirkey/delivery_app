@@ -1,0 +1,118 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/functions/handlingdata_controller.dart';
+import 'package:frontend/core/services/services.dart';
+import 'package:frontend/data/datasource/static/remote/home/user.dart';
+import 'package:frontend/data/model/location_model.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+abstract class EditAccountController extends GetxController {
+  initialData();
+  goToLocationPage();
+  updateProfile();
+  pickImage();
+}
+
+class EditAccountControllerImp extends EditAccountController {
+  AppServices appServices = Get.find();
+
+  StatusRequest statusRequest = StatusRequest.none;
+
+  UserData userData = UserData(Get.find());
+
+  GlobalKey<FormState> formsate = GlobalKey<FormState>();
+  String? profilePicture;
+  String? firstName;
+  String? lastName;
+  LocationModel? locationModel;
+
+  File? imagefile;
+  final ImagePicker _picker = ImagePicker();
+
+  TextEditingController? firstNameController;
+  TextEditingController? lastNameController;
+
+  @override
+  void onInit() {
+    initialData();
+    super.onInit();
+  }
+
+  @override
+  initialData() {
+    profilePicture = Get.arguments["profilePicture"];
+    firstName = Get.arguments["firstName"];
+    lastName = Get.arguments["lastName"];
+    locationModel = Get.arguments["locationModel"];
+    firstNameController = TextEditingController(text: firstName);
+    lastNameController = TextEditingController(text: lastName);
+  }
+
+  @override
+  goToLocationPage() async {
+    var result = await Get.toNamed(AppRoute.location, arguments: {
+      'latitude': locationModel?.latitude,
+      'longitude': locationModel?.longitude
+    });
+    if (result != null) {
+      locationModel = LocationModel();
+      locationModel!.city = result["city"];
+      locationModel!.street = result['street'];
+      locationModel!.latitude = result['latitude'];
+      locationModel!.longitude = result['longitude'];
+      update();
+    }
+  }
+
+  @override
+  updateProfile() async {
+    var formdata = formsate.currentState;
+    if (formdata!.validate()) {
+      statusRequest = StatusRequest.loading;
+      update();
+      var response = await userData.updateProfile(
+          firstNameController!.text,
+          lastNameController!.text,
+          locationModel?.toJson(), 
+          imagefile,
+          "${await appServices.getToken()}");
+      print("=============================== Controller $response ");
+      statusRequest = handlingData(response);
+      if (statusRequest == StatusRequest.success) {
+        if (response["status"] == 200) {
+          await appServices.sharedPreference
+              .setString("first_name", firstNameController!.text);
+          await appServices.sharedPreference
+              .setString("last_name", lastNameController!.text);
+          if(locationModel != null){
+            Map location = locationModel!.toJson();
+            appServices.sharedPreference
+              .setString("location", jsonEncode(location));
+            
+            Get.back(result: true);
+          }
+        
+        } else {
+          statusRequest = StatusRequest.failure;
+        }
+      }
+    }
+  }
+
+  @override
+  Future<void> pickImage() async {
+    // Pick an image from the gallery
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (image != null) {
+      imagefile = File(image.path); 
+    }
+    update();
+  }
+  
+}

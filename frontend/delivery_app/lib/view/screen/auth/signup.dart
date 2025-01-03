@@ -36,7 +36,7 @@ class SignUp extends StatelessWidget {
                   //first name
                   CustomTextFormAuth(
                     valid: (val){
-                      return validInput(val!, 2, 30, "first name");
+                      return validInput(val!, 2, 30, "name");
                     },
                     mycontroller: controller.firstName,
                     type: "name",
@@ -47,7 +47,7 @@ class SignUp extends StatelessWidget {
                   //last name
                   CustomTextFormAuth(
                     valid: (val){
-                      return validInput(val!, 2, 30, "last name");
+                      return validInput(val!, 2, 30, "name");
                     },
                     mycontroller: controller.lastName,
                     type: "name",

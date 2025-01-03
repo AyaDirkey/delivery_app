@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/accountpage_controller.dart';
+import 'package:frontend/controller/account/accountpage_controller.dart';
 import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/view/widget/home/acountpage/custom_account_tile.dart';
 import 'package:get/get.dart';
@@ -14,6 +14,7 @@ class Settings extends StatelessWidget {
         children: [
           Stack(
             children: [
+              //language
               CustomAccountTile(
                 title: 'acc5'.tr,
                 leading: Icons.language,
@@ -35,6 +36,8 @@ class Settings extends StatelessWidget {
               )
             ],
           ),
+          const Divider(),
+          //logout
           Stack(
             children: [
               CustomAccountTile(

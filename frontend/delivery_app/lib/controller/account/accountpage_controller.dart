@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
+import 'package:frontend/data/model/location_model.dart';
 import 'package:get/get.dart';
 
 abstract class AccountPageController extends GetxController {
@@ -20,25 +23,28 @@ class AccountpageControllerImp extends AccountPageController {
   String? profilePicture;
   String? phoneNumber;
   String? email;
-  String? city;
-  String? street;
+  LocationModel? locationModel;
 
-  bool? isLocationExpanded;
+  bool isLocationExpanded = false;
 
   @override
   changeLocationExpanded() {
-    isLocationExpanded = !isLocationExpanded!;
+    isLocationExpanded = !isLocationExpanded;
     update();
   }
 
   @override
-  initialData() {
+  initialData() async{
     firstName = appServices.sharedPreference.getString("first_name");
     lastName = appServices.sharedPreference.getString("last_name");
     profilePicture = appServices.sharedPreference.getString("profile_picture");
     phoneNumber = appServices.sharedPreference.getString("number");
     email = appServices.sharedPreference.getString("email");
-    isLocationExpanded = false;
+    String? location = appServices.sharedPreference.getString("location");
+    if(location != null){
+      Map locationjson = jsonDecode(location);
+      locationModel = LocationModel.fromJson(locationjson);
+   }
   }
 
   @override
@@ -59,7 +65,7 @@ class AccountpageControllerImp extends AccountPageController {
   }
 
   @override
-  goToLanguagePage() {
+  goToLanguagePage(){
     Get.toNamed(AppRoute.languagePage);
   }
 
@@ -76,7 +82,16 @@ class AccountpageControllerImp extends AccountPageController {
   }
   
   @override
-  goToEditAccountPage() {
-    Get.toNamed(AppRoute.editAcountPage);
+  goToEditAccountPage() async{
+    var result = await Get.toNamed(AppRoute.editAcountPage, arguments: {
+      "profilePicture": profilePicture,
+      "firstName": firstName,
+      "lastName": lastName,
+      "locationModel": locationModel
+    });
+    if(result != null){
+      initialData();
+    }
+    update();
   }
 }

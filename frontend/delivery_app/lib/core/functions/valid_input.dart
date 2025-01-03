@@ -6,7 +6,14 @@ validInput(val, min, max, type){
     return "$type field can't be left Empty";
   }
 
-  
+  if(type == "name") {
+    val = val.replaceAll(" ","");
+    if(val == ""){
+      return "$type field can't be left Empty";
+    }
+    
+  }
+
   if(type == "email") {
     if(!GetUtils.isEmail(val)){
       return "not valid email";

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dio/dio.dart';
 import 'package:either_dart/either.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/checkinternet.dart';
@@ -42,23 +43,27 @@ class Crud {
     }
   } 
 
-  Future<Either<StatusRequest, Map>> getData(String linkurl, {String? token}) async {
+   Future<Either<StatusRequest, Map>> postMultiData(String linkurl, FormData formData, {String? token}) async {
     try{
+      final Dio dio = Dio();
       if(await checkInternet()){
         Map<String, String> headers = {
           'Accept': 'application/json',
+          // 'Content-Type': 'application/json'
         };
         if (token != null && token.isNotEmpty) {
           headers['Authorization'] = 'Bearer $token';
         }
-        var response = await http.get(
-          headers: headers,
-          Uri.parse(linkurl),
+        var response = await dio.post(
+          options: Options(headers: headers),
+          linkurl,
+          data: formData
         );
         print("+++++++++++++++++${response.statusCode}");
+        print("+++++++++++++++++${response.data}");
         if(response.statusCode == 200 || response.statusCode == 201) {
           
-          Map responsebody = jsonDecode(response.body);
+          Map responsebody = response.data;
           return Right(responsebody);
         }
         else {
@@ -68,7 +73,8 @@ class Crud {
       else {
         return const Left(StatusRequest.offlinefaliure);
       }
-    }catch(_){
+    }catch(e){
+      print(e);
       return const Left(StatusRequest.serverException);
     }
   } 

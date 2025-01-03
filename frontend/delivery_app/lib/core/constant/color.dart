@@ -17,7 +17,9 @@ class AppColor {
 
   static const Color darkGray = Color(0xFF272727);
   static const Color darkGray2 = Color(0xFF1A1A1A);
-  static const Color background = Color.fromARGB(255, 255, 255, 255);
+  static const Color background = Color(0xFFFFFFFF);
   static const Color blackTransparent = Color(0x56000000);
+  static const Color transparentdark = Color(0x1A000000);
+
 
 }

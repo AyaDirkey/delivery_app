@@ -17,6 +17,11 @@ class AppImageAsset {
   static const String onboarding3 = "$rootImages/onboarding3.png" ; 
   static const String topbar = "$rootImages/topbar.png" ;   
 
+  static const String accountTopbar = "$rootImages/accountbar1.png" ;   
+  static const String accountTopbar2 = "$rootImages/accountbar2.png" ;   
+
+
+
 
   static const String loading = "$rootLottie/loading.json" ;   
   static const String offlinefaliure= "$rootLottie/offlinefaliure.json" ;   

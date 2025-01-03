@@ -10,75 +10,77 @@ class OrderDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CheckoutControllerImp>(
-      builder: (controller) {
-        return CustomAccountContainer(
-            child: Column(
-          children: [
-            CustomAccountTile(
-              title: 'check6'.tr,
-              leading: Icons.account_circle,
-              trailing: Text(
-                "${controller.name}",
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              iconSize: 30,
+    return GetBuilder<CheckoutControllerImp>(builder: (controller) {
+      return CustomAccountContainer(
+          child: Column(
+        children: [
+          //name
+          CustomAccountTile(
+            title: 'check6'.tr,
+            leading: Icons.account_circle,
+            trailing: Text(
+              "${controller.name}",
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
-            CustomAccountTile(
-              title: 'check7'.tr,
-              leading: Icons.phone_android,
-              trailing: Text(
-                "${controller.phone}",
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              iconSize: 30,
+            iconSize: 30,
+          ),
+          //phone
+          CustomAccountTile(
+            title: 'check7'.tr,
+            leading: Icons.phone_android,
+            trailing: Text(
+              "${controller.phone}",
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
-            Stack(
-              children: [
-                ListTile(
-                  title: Row(
-                    children: [
-                      Text("hp9".tr,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(fontWeight: FontWeight.bold)),
-                      Container(
+            iconSize: 30,
+          ),
+          //location
+          Stack(
+            children: [
+              ListTile(
+                title: Row(
+                  children: [
+                    Text("hp9".tr,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.bold)),
+                    Container(
                         margin: const EdgeInsets.symmetric(horizontal: 5),
                         padding: const EdgeInsets.all(2),
                         color: AppColor.primaryColor,
                         child: Text(
                           "check16".tr,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColor.white
-                          ),
-                        )
-                      )
-                    ],
-                  ),
-                  leading: const Icon(
-                    Icons.location_on,
-                    color: AppColor.primaryColor,
-                    size: 30,
-                  ),
-                  subtitle: controller.location != null
-                  ? Text(
-                    "${controller.location!.city}, ${controller.location!.street}",
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ): null,
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: AppColor.white),
+                        ))
+                  ],
                 ),
-                Positioned.fill(
-                    child: Material(
-                        color: Colors.transparent, 
-                        child: InkWell(onTap: () {
-                          controller.goToLocationPage();
-                        })))
-              ],
-            )
-          ],
-        ));
-      }
-    );
+                leading: const Icon(
+                  Icons.location_on,
+                  color: AppColor.primaryColor,
+                  size: 30,
+                ),
+                subtitle: controller.location != null
+                    ? Text(
+                        "${controller.location!.city}, ${controller.location!.street}",
+                        style: Theme.of(context).textTheme.bodySmall,
+                      )
+                    : null,
+                trailing: const Icon(Icons.arrow_forward_ios_rounded),
+              ),
+              Positioned.fill(
+                  child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(onTap: () {
+                        controller.goToLocationPage();
+                      })))
+            ],
+          )
+        ],
+      ));
+    });
   }
 }

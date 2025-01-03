@@ -19,6 +19,8 @@ class HomePage extends StatelessWidget {
       backgroundColor: AppColor.background,
       body: GetBuilder<HomePageControllerImp>(
           builder: (controller) => RefreshIndicator(
+            color: AppColor.primaryColor,
+            backgroundColor: AppColor.background,
                 onRefresh: () => controller.getCategories(),
                 child: HandlingDataView(
                   statusRequest: controller.statusRequest,

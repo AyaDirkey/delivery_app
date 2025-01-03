@@ -104,14 +104,14 @@ class CheckoutControllerImp extends CheckoutController{
   goToLocationPage() async {
     var result = await Get.toNamed(AppRoute.location, arguments: {
       'latitude': location?.latitude,
-      'longitude': location?.longtitude
+      'longitude': location?.longitude
     });
     if(result != null){
       location = LocationModel();
       location!.city = result["city"];
       location!.street = result['street'];
       location!.latitude = result['latitude'];
-      location!.longtitude = result['longitude'];
+      location!.longitude = result['longitude'];
       update();
     }
   }
