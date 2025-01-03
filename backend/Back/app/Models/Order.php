@@ -35,9 +35,9 @@ class Order extends Model
         return $this->belongsTo(Location::class, 'location_id');
     }
 
-    public function products()
+    public function breakTable()
     {
-        return $this->belongsToMany(Product::class, 'break_tables', 'order_id', 'product_id');
+        return $this->hasMany(BreakTable::class, 'order_id');
     }
 
     public function relations()

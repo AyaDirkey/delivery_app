@@ -29,11 +29,12 @@ class UserController extends APIController
         $user = User::firstWhere('id', $request->user()->id);
 
         $attributes = $request->validate($request->rules());
-        $attributes['location_id'] = $this->location($request->location);
+        $attributes['location_id'] = $this->location(json_decode($request->location, true));
         $this->removeImages('user_id', $request->user()->id);
-        $blah = $this->addImages($request->image, 'user_id', $request->user()->id, 'users');
+        $this->addImages($request->image, 'user_id', $request->user()->id, 'users');
         User::where('id', $request->user()->id)->update($attributes);
-        $user = User::find($request->id);
+        $user = User::with(['location','images'])
+            ->firstWhere($request->id);
         return $this->ok(
             __('profile updated successfully'),
             $user
