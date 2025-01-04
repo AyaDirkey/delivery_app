@@ -86,14 +86,16 @@ class EditAccountControllerImp extends EditAccountController {
       if (statusRequest == StatusRequest.success) {
         if (response["status"] == 200) {
           await appServices.sharedPreference
-              .setString("first_name", firstNameController!.text);
+              .setString("first_name", response["data"]["first_name"]);
           await appServices.sharedPreference
-              .setString("last_name", lastNameController!.text);
-          if(locationModel != null){
-            Map location = locationModel!.toJson();
+              .setString("last_name", response["data"]["last_name"]);
+          if(response["data"]["location"] != null){
             appServices.sharedPreference
-              .setString("location", jsonEncode(location));
-            
+              .setString("location", jsonEncode(response["data"]["location"]));
+          if(response["data"]["images"].isNotEmpty){
+             appServices.sharedPreference
+              .setString("image", response["data"]["images"][0]["path"]);
+          }
             Get.back(result: true);
           }
         

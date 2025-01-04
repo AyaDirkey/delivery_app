@@ -37,7 +37,7 @@ class AccountpageControllerImp extends AccountPageController {
   initialData() async{
     firstName = appServices.sharedPreference.getString("first_name");
     lastName = appServices.sharedPreference.getString("last_name");
-    profilePicture = appServices.sharedPreference.getString("profile_picture");
+    profilePicture = appServices.sharedPreference.getString("image");
     phoneNumber = appServices.sharedPreference.getString("number");
     email = appServices.sharedPreference.getString("email");
     String? location = appServices.sharedPreference.getString("location");
