@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/get_dialog.dart';
+import 'package:frontend/core/functions/get_price.dart';
 import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/linkapi.dart';
-import 'package:frontend/view/widget/custom_button.dart';
+import 'package:frontend/core/shared/custom_button.dart';
 import 'package:frontend/view/widget/home/homepage/products/custom_discount_container.dart';
 import 'package:frontend/view/widget/home/homepage/products/custome_quantity_hori_container.dart';
 import 'package:frontend/view/widget/home/homepage/products/cutome_product_price.dart';
@@ -124,7 +125,6 @@ class ProductDetails extends StatelessWidget {
                             child: CustomButton(
                               onPressed: () {
                                 controller.clickAddButton();
-                         
                                 bottomSnackBar(
                                   "Product Added",
                                   "${translateDatabase(controller.productDetails!.name, controller.productDetails!.nameAr)} ${"hp6".tr}",
@@ -138,7 +138,7 @@ class ProductDetails extends StatelessWidget {
                                 Navigator.pop(context);
                               },
                               text:
-                                  "${"hp4".tr} ${controller.totalprice!.toInt()} ${"syp".tr}",
+                                  "${"hp4".tr} ${getPriceString(controller.totalprice!)} ${"syp".tr}",
                               isDisabled: controller.quantity == 0,
                             ),
                           ),

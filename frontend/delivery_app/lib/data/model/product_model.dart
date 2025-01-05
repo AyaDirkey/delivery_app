@@ -16,6 +16,7 @@ class ProductModel {
   int? isFavorite;
   CategoriesModel? categoriesModel;
   ShopModel? shopModel;
+  double? orderPrice;
 
   ProductModel(
     {this.id,
@@ -29,7 +30,8 @@ class ProductModel {
     this.quantity,
     this.isFavorite,
     this.categoriesModel,
-    this.shopModel}
+    this.shopModel,
+    this.orderPrice}
   );
 
   ProductModel.fromJson(Map json) {

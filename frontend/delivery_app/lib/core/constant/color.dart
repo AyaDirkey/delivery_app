@@ -4,6 +4,11 @@ class AppColor {
   static const Color primaryColor = Color(0xFFff7c36);
   static const Color whitePrimaryColor = Color(0xFFFFD4C6);
 
+  static const Color background = Color(0xFFFAF9F6);
+  static const Color tileColor = Color(0xFFFFFFFF);
+  static const Color shadowColor = Color(0xFF000000);
+
+
   static const Color redColor = Color(0xFFf33a26);
   static const Color greenColor = Color(0xFF4CAF50);
   static const Color yellowColor = Color(0xFFFFD700);
@@ -17,7 +22,7 @@ class AppColor {
 
   static const Color darkGray = Color(0xFF272727);
   static const Color darkGray2 = Color(0xFF1A1A1A);
-  static const Color background = Color(0xFFFFFFFF);
+ 
   static const Color blackTransparent = Color(0x56000000);
   static const Color transparentdark = Color(0x1A000000);
 

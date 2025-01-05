@@ -20,7 +20,6 @@ class ShopDetailsPage extends StatelessWidget {
       backgroundColor: AppColor.background,
       appBar: AppBar(
           backgroundColor: AppColor.background,
-          foregroundColor: AppColor.primaryColor,
           centerTitle: true,
           title: Text("${translateDatabase(controller.shopDetails.name, controller.shopDetails.nameAr)}"),
           titleTextStyle: Theme.of(context)

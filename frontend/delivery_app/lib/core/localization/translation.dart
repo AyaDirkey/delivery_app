@@ -24,7 +24,7 @@ class AppTranslation extends Translations {
           "onboaridng6":
               "We can accurately estimate delivery times and ensure that your orders arrive when you need them.",
           "onboarding7": "Continue",
-          "onboarding8": "Share Location",
+          "onboarding8": "Get Started!",
 
           //map
           "map1": "Search Place...",
@@ -119,7 +119,7 @@ class AppTranslation extends Translations {
           //checkout
           "check1": "Checkout",
           "check2": "Order Details",
-          "check3": "How would you like to pay?",
+          "check3": "Payment Method",
           "check4": "Order Summary",
           "check5": "Order Now",
           "check6": "Name",
@@ -190,7 +190,7 @@ class AppTranslation extends Translations {
           "onboaridng6":
               "يمكننا تقدير أوقات التسليم بدقة والتأكد من وصول طلباتك عندما تحتاجها.",
           "onboarding7": "تابع",
-          "onboarding8": "مشاركة الموقع",
+          "onboarding8": "فلنبدأ!",
 
           //خريطة
           "map1": "ابحث عن مكان...",
@@ -284,7 +284,7 @@ class AppTranslation extends Translations {
           //checkout
           "check1": "الدفع",
           "check2": "تفاصيل الطلب",
-          "check3": "كيف ترغب في الدفع؟",
+          "check3": "طريقة الدفع",
           "check4": "ملخص الطلب",
           "check5": "اطلب الآن",
           "check6": "الاسم",

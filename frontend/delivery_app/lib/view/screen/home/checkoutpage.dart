@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/checkout_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/custom_button.dart';
+import 'package:frontend/core/shared/custom_button.dart';
 import 'package:frontend/view/widget/home/checkout/order_details.dart';
 import 'package:frontend/view/widget/home/checkout/order_summary.dart';
 import 'package:frontend/view/widget/home/checkout/payment_method.dart';
@@ -17,14 +17,13 @@ class CheckoutPage extends StatelessWidget {
       backgroundColor: AppColor.background,
       appBar: AppBar(
           backgroundColor: AppColor.background,
-          foregroundColor: AppColor.primaryColor,
+          foregroundColor: AppColor.gray,
           centerTitle: true,
           title: Text("check1".tr),
           titleTextStyle: Theme.of(context).textTheme.titleLarge),
       body: GetBuilder<CheckoutControllerImp>(
-          builder: (controller) => Container(
-              padding: const EdgeInsets.all(15),
-              child: ListView(
+          builder: (controller) => ListView(
+                padding: const EdgeInsets.all(15),
                 children: [
                   //Order Details
                   Text(
@@ -42,16 +41,20 @@ class CheckoutPage extends StatelessWidget {
                     "check4".tr,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  const OrderSummary(),
+                  OrderSummary(
+                    subtotal: controller.subtotal!,
+                    deliveryfree: controller.deliveryFee!,
+                    total: controller.total!,
+                    productsCount: controller.productsList.length,
+                  ),
                   CustomButton(
-                    text: "check5".tr, 
-                    onPressed: (){
-                      controller.order();
-                    }, 
-                    isDisabled: controller.location == null
-                  )
+                      text: "check5".tr,
+                      onPressed: () {
+                        controller.order();
+                      },
+                      isDisabled: controller.location == null)
                 ],
-              ))),
+              )),
     );
   }
 }

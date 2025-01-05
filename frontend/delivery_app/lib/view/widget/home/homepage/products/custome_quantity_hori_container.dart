@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/product_details_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:get/get.dart';
 
 class CustomeQuantityHorizontalContainer extends StatelessWidget{
@@ -14,7 +15,10 @@ class CustomeQuantityHorizontalContainer extends StatelessWidget{
           builder: (controller) => Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30),
-            color: AppColor.lightGray2,
+            color: AppColor.tileColor,
+            boxShadow: [
+              appBoxShadow()
+            ]
           ),
           padding:const EdgeInsets.symmetric(vertical: 5),
           child: Row(

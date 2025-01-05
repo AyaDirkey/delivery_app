@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/account/accountpage_controller.dart';
+import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/view/widget/home/acountpage/custom_account_tile.dart';
 import 'package:get/get.dart';
@@ -11,7 +12,9 @@ class Settings extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<AccountpageControllerImp>(
       builder: (controller) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          
           Stack(
             children: [
               //language
@@ -22,18 +25,13 @@ class Settings extends StatelessWidget {
                   controller.getLang(),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                iconSize: 30,
               ),
               Positioned.fill(
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: (){
-                      controller.goToLanguagePage();
-                    }
-                  )
-                )
-              )
+                  child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(onTap: () {
+                        controller.goToLanguagePage();
+                      })))
             ],
           ),
           const Divider(),
@@ -43,19 +41,17 @@ class Settings extends StatelessWidget {
               CustomAccountTile(
                 title: 'acc8'.tr,
                 leading: Icons.logout,
-                trailing: const Text(""),
-                iconSize: 30,
+                trailing: null,
+                color: AppColor.primaryColor
               ),
               Positioned.fill(
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: (){
-                      confirmDialog("acc10", (){controller.logout();});
-                    }
-                  )
-                )
-              )
+                  child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(onTap: () {
+                        confirmDialog("acc10", () {
+                          controller.logout();
+                        });
+                      })))
             ],
           ),
         ],

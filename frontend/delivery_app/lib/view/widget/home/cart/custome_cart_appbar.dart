@@ -21,10 +21,11 @@ class CustomeCartAppbar extends GetView<CartpageControllerImp> implements Prefer
               icon: const Icon(
                 Icons.delete_outline,
                 size: 30,
+                color: AppColor.primaryColor,
               ))
         ],
         backgroundColor: AppColor.background,
-        foregroundColor: AppColor.primaryColor,
+        foregroundColor: AppColor.gray,
         centerTitle: true,
         title: Text("cart1".tr),
         titleTextStyle: Theme.of(context).textTheme.titleLarge);

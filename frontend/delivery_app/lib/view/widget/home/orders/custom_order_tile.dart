@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/data/model/orders_model.dart';
 import 'package:get/get.dart';
 
@@ -18,12 +19,7 @@ class CustomOrderTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           color: AppColor.background,
           boxShadow: [
-            BoxShadow(
-              color: AppColor.black.withOpacity(0.4),
-              offset: const Offset(0, 2),
-              blurRadius: 5,
-              spreadRadius: 2,
-            )
+            appBoxShadow()
           ]),
       child: Stack(
         children: [

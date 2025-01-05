@@ -117,4 +117,10 @@ class EditAccountControllerImp extends EditAccountController {
     update();
   }
   
+  @override
+void dispose() {
+  firstNameController?.dispose();
+  lastNameController?.dispose();
+  super.dispose();
+}
 }

@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_credit_card/flutter_credit_card.dart';
 import 'package:frontend/controller/paymentpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/custom_button.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
+import 'package:frontend/core/shared/custom_button.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
@@ -46,13 +47,10 @@ class PaymentPage extends StatelessWidget {
             Container(
               margin: const EdgeInsets.all(2),
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(color: AppColor.background, boxShadow: [
-                BoxShadow(
-                  color: AppColor.black.withOpacity(0.4),
-                  offset: const Offset(0, 3),
-                  blurRadius: 3,
-                  spreadRadius: 1,
-                )
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: AppColor.tileColor, boxShadow: [
+                appBoxShadow()
               ]),
               child: Form(
                 key: controller.formsate,
@@ -173,15 +171,10 @@ class CustomCreditCardTextField extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
                 color: AppColor
-                    .background, // Background color of the TextFormField
-                borderRadius: BorderRadius.circular(5),
+                    .tileColor, // Background color of the TextFormField
+                borderRadius: BorderRadius.circular(10),
                 boxShadow: [
-                  BoxShadow(
-                    color: AppColor.black.withOpacity(0.3), // Shadow color
-                    spreadRadius: 2,
-                    blurRadius: 2,
-                    offset: const Offset(0, 2),
-                  )
+                 appBoxShadow()
                 ]),
             child: TextFormField(
               obscureText: isObscure,

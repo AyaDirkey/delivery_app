@@ -12,9 +12,9 @@ class ProductsList extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: 2,
         shrinkWrap: true,
-        mainAxisSpacing: 20,
-        crossAxisSpacing: 10,
-        childAspectRatio: 0.6,
+        mainAxisSpacing: 7,
+        crossAxisSpacing: 7,
+        childAspectRatio: 0.65,
         children: List.generate(
           productsList.length,
           (index) {

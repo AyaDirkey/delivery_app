@@ -55,7 +55,7 @@ class PaymentTile extends StatelessWidget {
       leading: Icon(
         icon,
         size: 30,
-        color: AppColor.primaryColor,
+        color: AppColor.gray,
       ),
       trailing: Checkbox(
         shape: const CircleBorder(),

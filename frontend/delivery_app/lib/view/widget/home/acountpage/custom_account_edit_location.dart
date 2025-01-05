@@ -27,7 +27,7 @@ class CustomAccountEditLocation extends StatelessWidget {
                             margin: const EdgeInsets.symmetric(horizontal: 7),
                             child: const Icon(
                               Icons.location_on,
-                              color: AppColor.primaryColor,
+                              color: AppColor.gray,
                             )),
                         Text(
                           "hp9".tr,
@@ -55,7 +55,7 @@ class CustomAccountEditLocation extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.bold)),
                 leading: const Icon(
                   Icons.circle,
-                  color: AppColor.primaryColor,
+                  color: AppColor.gray,
                   size: 10,
                 ),
                 subtitle: Text(
@@ -80,7 +80,7 @@ class CustomAccountEditLocation extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.bold)),
                 leading: const Icon(
                   Icons.circle,
-                  color: AppColor.primaryColor,
+                  color: AppColor.gray,
                   size: 10,
                 ),
                 subtitle: Text(

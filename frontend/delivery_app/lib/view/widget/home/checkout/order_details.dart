@@ -22,7 +22,6 @@ class OrderDetails extends StatelessWidget {
               "${controller.name}",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            iconSize: 30,
           ),
           //phone
           CustomAccountTile(
@@ -32,7 +31,6 @@ class OrderDetails extends StatelessWidget {
               "${controller.phone}",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            iconSize: 30,
           ),
           //location
           Stack(
@@ -60,7 +58,7 @@ class OrderDetails extends StatelessWidget {
                 ),
                 leading: const Icon(
                   Icons.location_on,
-                  color: AppColor.primaryColor,
+                  color: AppColor.gray,
                   size: 30,
                 ),
                 subtitle: controller.location != null

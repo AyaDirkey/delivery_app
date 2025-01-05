@@ -15,7 +15,10 @@ class CustomeProductTileTitle extends StatelessWidget {
         scrollDirection: Axis.vertical,
         child: Text(
           name,
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.bold
+          ),
+          textAlign: TextAlign.center,
         ),
       ),
     );

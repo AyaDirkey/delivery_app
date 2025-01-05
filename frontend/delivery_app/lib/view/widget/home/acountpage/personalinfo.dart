@@ -20,7 +20,6 @@ class PersonalInfo extends StatelessWidget {
               controller.email!,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            iconSize: 30,
           ),
           const Divider(),
           //location
@@ -33,13 +32,11 @@ class PersonalInfo extends StatelessWidget {
                     ? Icons.arrow_drop_up
                     : Icons.arrow_drop_down,
                 color: AppColor.gray,
-                size: 30,
               ),
               onPressed: () {
                 controller.changeLocationExpanded();
               },
             ),
-            iconSize: 30,
           ),
           AnimatedSize(
             duration: const Duration(milliseconds: 300),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/view/widget/home/homepage/products/products_list.dart';
 import 'package:frontend/view/widget/home/homepage/shops/shop_tile.dart';
 import 'package:get/get.dart';
@@ -112,12 +113,7 @@ class CustomSearchTap extends StatelessWidget {
       decoration: BoxDecoration(
         color: isActive ? AppColor.primaryColor : AppColor.lightGray2,
         boxShadow: [
-          BoxShadow(
-            color: AppColor.black.withOpacity(0.4),
-            offset: const Offset(0, 3),
-            blurRadius: 4,
-            spreadRadius: 1,
-          ),
+          appBoxShadow()
         ],
       ),
       child: MaterialButton(

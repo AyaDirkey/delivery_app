@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/shareloaction_controller.dart';
-import 'package:frontend/view/widget/custom_button.dart';
+import 'package:frontend/core/shared/custom_button.dart';
 import 'package:frontend/view/widget/location/custom_searchlocation.dart';
 import 'package:frontend/view/widget/location/custom_map.dart';
 import 'package:get/get.dart';

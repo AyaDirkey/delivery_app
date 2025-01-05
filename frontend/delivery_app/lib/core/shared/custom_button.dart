@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -14,8 +15,10 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(30),
-          
+        boxShadow: [
+          appBoxShadow()
+        ],
+          borderRadius: BorderRadius.circular(20),
           gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.center,

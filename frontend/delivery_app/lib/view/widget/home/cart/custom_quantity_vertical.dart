@@ -12,41 +12,43 @@ class CustomeQuantityVerticalContainer extends StatelessWidget{
     return Builder(
       builder: (context) {
         return GetBuilder<CartpageControllerImp>(
-          builder: (controller) => Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              CustomQuantityIcon(
-                icon: Icons.add, 
-                onPressed: (){
-                  controller.addQuantity(index);
-                }),
-                SizedBox(
-                  height: 30,
-                  child: TextFormField(
-                    cursorHeight: 30,
-                    cursorColor: AppColor.primaryColor,
-                    controller: controller.textEditingControllerList[index],
-                    keyboardType: TextInputType.number,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    decoration: const InputDecoration(
-                        border: InputBorder.none, 
-                      ),
-                    onFieldSubmitted: (value) {
-                      int? newValue = int.tryParse(value);
-                      if (newValue != null) {
-                        controller.setQuantity(newValue, index);
+          builder: (controller) => Container(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomQuantityIcon(
+                  icon: Icons.add, 
+                  onPressed: (){
+                    controller.addQuantity(index);
+                  }),
+                  Center(
+                    child: TextFormField(
+                      cursorHeight: 30,
+                      textAlignVertical: TextAlignVertical.center,
+                      cursorColor: AppColor.primaryColor,
+                      controller: controller.textEditingControllerList[index],
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      decoration: const InputDecoration(
+                          border: InputBorder.none, 
+                        ),
+                      onFieldSubmitted: (value) {
+                        int? newValue = int.tryParse(value);
+                        if (newValue != null) {
+                          controller.setQuantity(newValue, index);
+                        }
                       }
-                    }
+                    ),
                   ),
-                ),
-              CustomQuantityIcon(
-                icon: Icons.remove, 
-                onPressed: () {
-                  controller.removeQuantity(index);
-                },)
-            ],
+                CustomQuantityIcon(
+                  icon: Icons.remove, 
+                  onPressed: () {
+                    controller.removeQuantity(index);
+                  },)
+              ],
+            ),
           ));
       }
     );

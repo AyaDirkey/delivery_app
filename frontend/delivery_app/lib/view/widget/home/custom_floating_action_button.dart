@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/floating_action_button_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/constant/routes.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:get/get.dart';
 
 class CustomFloatingActionButton extends StatelessWidget{
@@ -38,11 +39,7 @@ class CustomFloatingActionButton extends StatelessWidget{
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30),
                       boxShadow: [
-                        BoxShadow(
-                          color: AppColor.black.withOpacity(0.2),
-                          offset: const Offset(2, 2),
-                          blurRadius: 1
-                        )
+                        appBoxShadow()
                       ],
                       color: AppColor.white
                     ),

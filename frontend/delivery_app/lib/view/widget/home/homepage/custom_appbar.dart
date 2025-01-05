@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 
 class CustomHomePageAppbBar extends StatelessWidget{
   final String searchHintText;
@@ -29,12 +30,7 @@ class CustomHomePageAppbBar extends StatelessWidget{
               color: Colors.white,
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
-                BoxShadow(
-                  color: AppColor.black.withOpacity(0.4), 
-                  offset: const Offset(0, 3), 
-                  blurRadius: 4,
-                  spreadRadius: 1, 
-                ),
+                appBoxShadow()
               ],
               ),
               child: TextFormField(

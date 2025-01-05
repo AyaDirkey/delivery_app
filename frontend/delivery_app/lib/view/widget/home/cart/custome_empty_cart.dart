@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/cartpage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:get/get.dart';
 
 class CustomeEmptyCart extends GetView<CartpageControllerImp> {
@@ -19,12 +20,7 @@ class CustomeEmptyCart extends GetView<CartpageControllerImp> {
                 color: AppColor.background,
                 borderRadius: BorderRadius.circular(50),
                 boxShadow: [
-                  BoxShadow(
-                    color: AppColor.black.withOpacity(0.4),
-                    offset: const Offset(0, 2),
-                    blurRadius: 5,
-                    spreadRadius: 2,
-                  )
+                  appBoxShadow()
                 ] // Border color
                 ),
             child: const Icon(

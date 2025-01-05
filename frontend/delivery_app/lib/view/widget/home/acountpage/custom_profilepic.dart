@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 
@@ -34,12 +34,7 @@ class CustomProfilePicture extends StatelessWidget {
             borderRadius: BorderRadius.circular(100),
             color: AppColor.background,
             boxShadow: [
-              BoxShadow(
-                color: AppColor.black.withOpacity(0.4),
-                offset: const Offset(0, 3),
-                blurRadius: 4,
-                spreadRadius: 1,
-              ),
+              appBoxShadow()
             ]),
         child: CircleAvatar(
           radius: radius,

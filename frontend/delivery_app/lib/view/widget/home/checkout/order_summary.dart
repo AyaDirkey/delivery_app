@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/checkout_controller.dart';
+import 'package:frontend/core/shared/custom_price.dart';
 import 'package:frontend/view/widget/home/acountpage/custom_account_container.dart';
 import 'package:get/get.dart';
 
-class OrderSummary extends GetView<CheckoutControllerImp>{
-  const OrderSummary({super.key});
+class OrderSummary extends StatelessWidget {
+  final double subtotal;
+  final double deliveryfree;
+  final double total;
+  final int productsCount;
+  const OrderSummary({
+    super.key,
+    required this.subtotal,
+    required this.deliveryfree,
+    required this.total,
+    required this.productsCount,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +28,12 @@ class OrderSummary extends GetView<CheckoutControllerImp>{
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             subtitle: Text(
-              "${controller.productsList.length} ${"check15".tr}",
+              "$productsCount ${"check15".tr}",
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            trailing: Text(
-              "${controller.subtotal} ${"syp".tr}",
-              style: Theme.of(context).textTheme.bodyMedium,
+            trailing: CustomPrice(
+              price: subtotal, 
+              isBold: false,
             ),
           ),
           //Delivery fee
@@ -32,9 +42,9 @@ class OrderSummary extends GetView<CheckoutControllerImp>{
               "deliveryfee".tr,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            trailing: Text(
-              "${controller.deliveryFee} ${"syp".tr}",
-              style: Theme.of(context).textTheme.bodyMedium,
+            trailing: CustomPrice(
+              price: deliveryfree, 
+              isBold: false,
             ),
           ),
           const Divider(),
@@ -42,12 +52,16 @@ class OrderSummary extends GetView<CheckoutControllerImp>{
           ListTile(
             title: Text(
               "total".tr,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
-            trailing: Text(
-              "${controller.total} ${"syp".tr}",
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            trailing: CustomPrice(
+              price: total, 
+              isBold: true,
+            )
+           
           )
         ],
       ),

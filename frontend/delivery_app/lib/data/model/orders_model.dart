@@ -6,13 +6,18 @@ class OrdersModel {
   String? payMethod;
   double? totalPrice;
   LocationModel? locationModel;
+  DateTime? created;
+  DateTime? modified;
 
   OrdersModel(
     {this.id, 
     this.status,
     this.payMethod,
     this.totalPrice,
-    this.locationModel}
+    this.locationModel,
+    this.created,
+    this.modified,
+    }
   );
 
   OrdersModel.fromJson(Map json) {

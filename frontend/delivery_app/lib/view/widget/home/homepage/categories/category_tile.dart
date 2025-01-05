@@ -4,6 +4,7 @@ import 'package:frontend/controller/homepage/category_products_controller.dart';
 import 'package:frontend/controller/homepage/homepage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/translate_database.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/data/model/categories_model.dart';
 import 'package:frontend/linkapi.dart';
 import 'package:get/get.dart';
@@ -40,10 +41,7 @@ class CategoryTile extends GetView<HomePageControllerImp> {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                     boxShadow: [
-                      BoxShadow(
-                          blurRadius: 3,
-                          color: AppColor.black.withOpacity(0.4),
-                          offset: const Offset(0, 4))
+                      appBoxShadow()
                     ],
                     borderRadius: BorderRadius.circular(30),
                     gradient: LinearGradient(

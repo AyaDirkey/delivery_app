@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 
 class CustomAccountContainer extends StatelessWidget {
   final Widget child;
@@ -9,17 +10,12 @@ class CustomAccountContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
         padding: const EdgeInsets.all(5),
-        margin: const EdgeInsets.only(top: 10, bottom: 30, left: 2, right: 2),
+        margin: const EdgeInsets.only(top: 10, bottom: 30),
         decoration: BoxDecoration(
-            color: AppColor.background,
-            borderRadius: BorderRadius.circular(10),
+            color: AppColor.tileColor,
+            borderRadius: BorderRadius.circular(20),
             boxShadow: [
-              BoxShadow(
-                color: AppColor.black.withOpacity(0.4),
-                offset: const Offset(0, 3),
-                blurRadius: 4,
-                spreadRadius: 1,
-              ),
+              appBoxShadow()
             ]),
         child: child);
   }

@@ -49,7 +49,6 @@ class OrderDetailsAppbar extends GetView<OrderDetailsControllerImp>
                 })
         ],
         backgroundColor: AppColor.background,
-        foregroundColor: AppColor.primaryColor,
         centerTitle: true,
         title: Text("Order Details".tr),
         titleTextStyle: Theme.of(context).textTheme.titleLarge);
