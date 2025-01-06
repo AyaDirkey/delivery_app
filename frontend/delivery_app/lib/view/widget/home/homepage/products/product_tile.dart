@@ -67,7 +67,7 @@ class ProductTile extends StatelessWidget {
           Visibility(
             visible: productModel.discount != 0,
             child: Banner(
-              message: "%${(productModel.discount! * 100).toInt()} ${"off".tr}", 
+              message: "%${(productModel.discount!).toInt()} ${"off".tr}", 
               location: BannerLocation.topStart,
               color: AppColor.primaryColor,
             ),
@@ -76,7 +76,7 @@ class ProductTile extends StatelessWidget {
             //     height: 60,
             //     child: CustomDiscountContainer(
             //         discountText:
-            //             "%${(productModel.discount! * 100).toInt()} \n ${"off".tr}")),
+            //             "%${(productModel.discount!).toInt()} \n ${"off".tr}")),
           ),
           Positioned.fill(
               child: Material(
@@ -89,7 +89,7 @@ class ProductTile extends StatelessWidget {
                 //Get.toNamed(AppRoute.productDetailsPage, arguments: {"productDetails": productModel});
                 showModalBottomSheet(
                     isScrollControlled: true,
-                    backgroundColor: AppColor.background,
+                    backgroundColor: AppColor.tileColor,
                     shape: const RoundedRectangleBorder(
                       borderRadius:
                           BorderRadius.vertical(top: Radius.circular(20)),

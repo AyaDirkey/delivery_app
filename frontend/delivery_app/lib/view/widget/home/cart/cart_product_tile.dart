@@ -126,7 +126,7 @@ class CartProductTile extends StatelessWidget {
               visible: productModel.discount != 0,
               child: Banner(
                 message:
-                    "%${(productModel.discount! * 100).toInt()} ${"off".tr}",
+                    "%${(productModel.discount!)} ${"off".tr}",
                 location: BannerLocation.topStart,
                 color: AppColor.primaryColor,
               ),

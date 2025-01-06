@@ -49,7 +49,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   initialData(ProductModel model) {
     productDetails = model;
     quantity = 0;
-      price = productDetails!.price! * (1 - productDetails!.discount!);
+      price = productDetails!.price! * (100 - productDetails!.discount!);
       totalprice = 0;
     quantityTextController.text = quantity.toString();
     pageImageController = PageController();
@@ -117,7 +117,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
           }
           model.totalPrice =
               model.demandedQuantity! * model.price!;
-          model.totalPrice = model.totalPrice! * (1 - model.discount!);
+          model.totalPrice = model.totalPrice! * (100 - model.discount!);
           cartJson['data'][i] = model.toJson();
           await appServices.sharedPreference
               .setString("cart", jsonEncode(cartJson));

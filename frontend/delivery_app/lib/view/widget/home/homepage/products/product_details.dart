@@ -28,6 +28,7 @@ class ProductDetails extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  //product image
                   const SizedBox(
                     height: 220,
                     child: CustomeProductImage(),
@@ -190,7 +191,7 @@ class CustomeProductImage extends GetView<ProductDetailsControllerImp> {
               height: 80,
               child: CustomDiscountContainer(
                   discountText:
-                      "%${(controller.productDetails!.discount! * 100).toInt()} \n ${"off".tr}")),
+                      "%${(controller.productDetails!.discount!).toInt()} \n ${"off".tr}")),
         ),
       ],
     );

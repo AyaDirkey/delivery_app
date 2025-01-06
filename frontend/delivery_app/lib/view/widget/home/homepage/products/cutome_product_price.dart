@@ -22,7 +22,7 @@ class CutomeProductPrice extends StatelessWidget {
               isCrossedLine: true,
             ),
             CustomPrice(
-              price: price * (1 - discount),
+              price: (price * (100 - discount) / 100),
               isBold: true,
               priceColor: AppColor.primaryColor,
             ),

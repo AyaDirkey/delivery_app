@@ -137,7 +137,7 @@ class CartpageControllerImp extends CartPageController {
   @override
   setPrice(index) {
     productsList[index].totalPrice = productsList[index].price! * productsList[index].demandedQuantity!;
-    productsList[index].totalPrice = productsList[index].totalPrice! * (1 - productsList[index].discount!);
+    productsList[index].totalPrice = productsList[index].totalPrice! * (100 - productsList[index].discount!);
   }
 
 

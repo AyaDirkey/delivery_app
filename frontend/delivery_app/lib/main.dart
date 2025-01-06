@@ -6,8 +6,7 @@ import 'package:frontend/core/services/services.dart';
 import 'routes.dart';
 import 'package:get/get.dart';
 
-void main() async{
-
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initialServices();
 
@@ -31,4 +30,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
