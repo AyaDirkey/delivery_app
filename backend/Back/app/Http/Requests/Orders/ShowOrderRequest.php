@@ -16,6 +16,7 @@ class ShowOrderRequest extends FormRequest
             return true;
         }
         $order = Order::firstWhere('id', '=', $this->id);
+        if(is_null($order))return true;
         if ($order->user_id == $this->user()->id) {
             return true;
         }
