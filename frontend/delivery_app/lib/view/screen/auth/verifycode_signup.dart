@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/auth/verifycodeSignup_controller.dart';
+import 'package:frontend/controller/auth/verifycode_signup_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';

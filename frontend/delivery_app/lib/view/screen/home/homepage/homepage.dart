@@ -16,53 +16,52 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(HomePageControllerImp());
     return Scaffold(
-      backgroundColor: AppColor.background,
-      body: GetBuilder<HomePageControllerImp>(
-          builder: (controller) => RefreshIndicator(
-            color: AppColor.primaryColor,
-            backgroundColor: AppColor.background,
+        backgroundColor: AppColor.background,
+        body: SafeArea(
+          child: GetBuilder<HomePageControllerImp>(
+            builder: (controller) => RefreshIndicator(
+                color: AppColor.primaryColor,
+                backgroundColor: AppColor.background,
                 onRefresh: () => controller.getCategories(),
                 child: HandlingDataView(
                   statusRequest: controller.statusRequest,
-                  widget: Container(
+                  widget: ListView(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
-                    child: ListView(
-                      children: [
-                        CustomHomePageAppbBar(
-                          searchHintText: "hp1".tr,
-                          onFieldSubmitted: (value) {
-                            if(value != ""){
-                              controller.onSearch();
-                              controller.search();
-                            }
-                          },
-                          onSearchIconPressed : (){
-                            if(controller.searchController!.text != ""){
-                              controller.onSearch();
-                              controller.search();
-                            }
-                          },
-                          onChanged: (value) {
-                            controller.checkSearch(value);
-                          },
-                          onPressedNotification: () {},
-                          searchcontroller: controller.searchController!,
-                        ),
-                        !controller.isSearching
-                        ? Column(
-                          children: [
-                            const CategoriesList(),
-                            controller.selectedCategory == -1
-                            ? const ShopsHomePageWidget()
-                            : const CategoryProductsHomepageWidget()
-                          ],
-                        )
-                        : const SearchHomepage()
-                      ],
-                    ),
+                    children: [
+                      CustomHomePageAppbBar(
+                        searchHintText: "hp1".tr,
+                        onFieldSubmitted: (value) {
+                          if (value != "") {
+                            controller.onSearch();
+                            controller.search();
+                          }
+                        },
+                        onSearchIconPressed: () {
+                          if (controller.searchController!.text != "") {
+                            controller.onSearch();
+                            controller.search();
+                          }
+                        },
+                        onChanged: (value) {
+                          controller.checkSearch(value);
+                        },
+                        onPressedNotification: () {},
+                        searchcontroller: controller.searchController!,
+                      ),
+                      !controller.isSearching
+                          ? Column(
+                              children: [
+                                const CategoriesList(),
+                                controller.selectedCategory == -1
+                                    ? const ShopsHomePageWidget()
+                                    : const CategoryProductsHomepageWidget()
+                              ],
+                            )
+                          : const SearchHomepage()
+                    ],
                   ),
-                ),
-              )),
-    );
+                )),
+          ),
+        ));
   }
 }

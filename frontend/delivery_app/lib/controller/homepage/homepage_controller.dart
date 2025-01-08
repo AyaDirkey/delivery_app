@@ -5,6 +5,7 @@ import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/categories.dart';
 import 'package:frontend/data/datasource/static/remote/home/user.dart';
+import 'package:frontend/data/model/page_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
@@ -18,15 +19,19 @@ abstract class HomePageController extends GetxController {
   search();
   changeSearchType(int type);
   goToShopDetailsPage(int index);
+  goToPage(String url);
+  _scrollListener();
 }
 
 class HomePageControllerImp extends HomePageController {
-  CategoriesData categoriesData = CategoriesData(Get.find()); 
+  CategoriesData categoriesData = CategoriesData(Get.find());
   UserData userData = UserData(Get.find());
 
   AppServices appServices = Get.find();
 
-  StatusRequest statusRequest= StatusRequest.none;
+  StatusRequest statusRequest = StatusRequest.none;
+
+  ScrollController homePageSscrollController = ScrollController();
 
   TextEditingController? searchController;
   bool isSearching = false;
@@ -38,101 +43,130 @@ class HomePageControllerImp extends HomePageController {
   List<ShopModel> shopsSearch = [];
   int searchType = 0;
 
+  PageModel? pageModel;
+
+  PageModel? categoryPageModel;
+  ScrollController categoryScrollController = ScrollController();
+  bool isLoadingMoreCategories = false;
+
   @override
-  checkSearch(value){
-    if(value == ""){
+  checkSearch(value) {
+    if (value == "") {
       isSearching = false;
     }
     update();
   }
 
   @override
-  onSearch(){
-    if(searchController!.text != ""){
+  onSearch() {
+    if (searchController!.text != "") {
       isSearching = true;
       search();
-    }
-    else{
+    } else {
       isSearching = false;
     }
     update();
   }
 
   @override
-  initialData(){
+  initialData() {
     getCategories();
     selectedCategory = -1;
     searchController = TextEditingController();
-  }
-
-   @override
-  setSelectedCategory(int index) {
-    selectedCategory = index;
-    update();
+    categoryScrollController.addListener(_scrollListener);
   }
 
   @override
-  Future<void> getCategories() async{
-    statusRequest = StatusRequest.loading;
+  setSelectedCategory(int index) {
+    selectedCategory = index;
+    update(); 
+  }
+
+  @override
+  Future<void> getCategories({String? url}) async {
+    if (url == null) {
+      statusRequest = StatusRequest.loading;
+    }
+    else{
+      isLoadingMoreCategories = true;
+    }
+    
     update();
-    var response = await categoriesData.getCategories();
+    var response = await categoriesData.getCategories(url: url);
     //print("=============================== Controller categories $response ");
     statusRequest = handlingData(response);
-      if(statusRequest == StatusRequest.success){
+    if (statusRequest == StatusRequest.success) {
+      if (url == null) {
         categoriesList.clear();
-        categoriesList.addAll(response["data"]["data"]);
-        print(categoriesList);
       }
-      else {
-      }
-      update();
+      categoryPageModel = PageModel.fromJson(response["data"]);
+      categoriesList.addAll(response["data"]["data"]);
+      print(categoriesList);
+    } else {}
+    
+    isLoadingMoreCategories = false;
+    update();
   }
 
   @override
   void onInit() {
-    
     initialData();
     super.onInit();
   }
-  
+
   @override
-  search() async{
-    statusRequest = StatusRequest.loading;
-      update();
-      var response = await userData.search("${searchController?.text}", "${await appServices.getToken()}");
-      print("=============================== Controller categories $response ");
-      statusRequest = handlingData(response);
-        if(statusRequest == StatusRequest.success){
-          shopsSearch.clear();
-          productsSearch.clear();
-          List productsData = response["data"]["products"]["data"];
-          List shopsData = response["data"]["shops"]["data"];
-          productsSearch.addAll(productsData.map((element) => ProductModel.fromJson(element)));
-          shopsSearch.addAll(shopsData.map((element) => ShopModel.fromJson(element)));
-          
-          if(shopsSearch.isNotEmpty){
-            searchType = 1;
-          }
-          else if(productsSearch.isNotEmpty){
-            searchType = 2;
-          }
-          else{
-            searchType = 0;
-            
-          }
-        }
-        else {
-        }
-        update();
+  void onClose() {
+    categoryScrollController.removeListener(_scrollListener);
+    categoryScrollController.dispose();
+    super.onClose();
   }
-  
+
+  @override
+  search({String? url}) async {
+    
+    update(); 
+    statusRequest = StatusRequest.loading;
+    update();
+    var response = await userData.search(
+        "${searchController?.text}", "${await appServices.getToken()}",
+        url: url);
+    print("=============================== Controller search $response ");
+    statusRequest = handlingData(response);
+    if (statusRequest == StatusRequest.success) {
+      if (response["status"] == 200) {
+        shopsSearch.clear();
+        productsSearch.clear();
+
+        pageModel = PageModel.fromJson(response["data"]["products"]);
+
+        List productsData = response["data"]["products"]["data"];
+        List shopsData = response["data"]["shops"]["data"];
+        productsSearch.addAll(
+            productsData.map((element) => ProductModel.fromJson(element)));
+        shopsSearch
+            .addAll(shopsData.map((element) => ShopModel.fromJson(element)));
+
+        if (shopsSearch.isNotEmpty) {
+          searchType = 1;
+        } else if (productsSearch.isNotEmpty) {
+          searchType = 2;
+        } else {
+          searchType = 0;
+        }
+      } else {
+        statusRequest = StatusRequest.failure;
+      }
+    } else {}
+    update();
+  }
+
   @override
   changeSearchType(int type) {
     searchType = type;
     update();
   }
-  
- @override
+
+  @override
   goToShopDetailsPage(int index) {
     Get.toNamed(AppRoute.shopDetailsPage, arguments: {
       "shopId": shopsSearch[index].id,
@@ -140,7 +174,21 @@ class HomePageControllerImp extends HomePageController {
       "shopNameAr": shopsSearch[index].nameAr
     });
   }
-  
 
+  @override
+  goToPage(String url) {
+    search(url: url);
+    update();
+  }
 
+  @override
+  _scrollListener() {
+    if (categoryScrollController.position.pixels ==
+        categoryScrollController.position.maxScrollExtent) {
+      if (categoryPageModel?.nextPageUrl != null && !isLoadingMoreCategories) {
+        isLoadingMoreCategories = true;
+        getCategories(url: categoryPageModel?.nextPageUrl); // Load next page
+      }
+    }
+  }
 }

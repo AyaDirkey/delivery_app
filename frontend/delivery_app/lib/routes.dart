@@ -9,6 +9,7 @@ import 'package:frontend/view/screen/home/checkoutpage.dart';
 import 'package:frontend/view/screen/home/homepage/shop_details_page.dart';
 import 'package:frontend/view/screen/home/homscreen.dart';
 import 'package:frontend/view/screen/home/languagepage.dart';
+import 'package:frontend/view/screen/home/orders/edit_order_page.dart';
 import 'package:frontend/view/screen/home/orders/order_details_page.dart';
 import 'package:frontend/view/screen/home/paymentpage.dart';
 import 'package:frontend/view/screen/location.dart';
@@ -48,6 +49,8 @@ import 'package:get/get_navigation/src/routes/get_route.dart';
   GetPage(name: AppRoute.checkout, page: () => const CheckoutPage()),
   GetPage(name: AppRoute.paymentPage, page: () => const PaymentPage()),
   GetPage(name: AppRoute.orderDetails, page: () => const OrderDetailsPage()),
+  GetPage(name: AppRoute.editOrder, page: () => const EditOrderPage()),
+
 
   GetPage(name: AppRoute.editAcountPage, page: () => const EditAccountPage()),
 

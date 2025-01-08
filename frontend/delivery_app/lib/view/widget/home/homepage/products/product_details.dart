@@ -60,7 +60,7 @@ class ProductDetails extends StatelessWidget {
                       )),
                   //Product Price
                   CutomeProductPrice(
-                    fontSize: 20,
+                    fontSize: 30,
                     price: controller.productDetails!.price!,
                     discount: controller.productDetails!.discount!,
                   ),

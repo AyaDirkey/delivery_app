@@ -13,12 +13,13 @@ class CustomProfilePicture extends StatelessWidget {
   final File? imagefile;
   final String name;
   final double radius;
+  final void Function()? onLongPress;
   const CustomProfilePicture(
       {super.key,
       required this.image,
       required this.name,
       required this.radius,
-      this.imagefile});
+      this.imagefile, this.onLongPress});
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +29,7 @@ class CustomProfilePicture extends StatelessWidget {
           Get.to(FullScreenImageView(image: image, imagefile: imagefile ));
         }
       },
+      onLongPress: onLongPress,
       child: Container(
         margin: const EdgeInsets.all(10),
         decoration: BoxDecoration(

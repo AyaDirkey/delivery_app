@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/auth/forgetpassword/verifycoderesetpassword_controller%20copy.dart';
+import 'package:frontend/controller/auth/forgetpassword/verifycoderesetpassword_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';

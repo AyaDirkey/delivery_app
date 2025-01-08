@@ -10,6 +10,7 @@ class ProductModel {
   List? images;
   double? price;
   double? discount;
+  double? finalPrice;
   int? quantity;
   int? demandedQuantity;
   double? totalPrice;
@@ -27,6 +28,7 @@ class ProductModel {
     this.descriptionAr,
     this.price,
     this.discount,
+    this.finalPrice,
     this.quantity,
     this.isFavorite,
     this.categoriesModel,
@@ -43,6 +45,7 @@ class ProductModel {
     images = json['images'];
     price = json['price'].toDouble();
     discount = json['discount'].toDouble();
+    finalPrice = price! * (100 - discount!) / 100;
     quantity = json['quantity'];
     demandedQuantity = json['demandedQuantity'];
     totalPrice = json['totalPrice'];

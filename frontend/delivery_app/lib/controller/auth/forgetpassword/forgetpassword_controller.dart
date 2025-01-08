@@ -18,11 +18,9 @@ class ForgetPasswordControllerImp extends ForgetPasswordController {
   checkphone() {
     var formdata = formsate.currentState;
     if(formdata!.validate()){
-      print("valid");
       Get.offNamed(AppRoute.verfiyCodeResetPassord);
     }
     else {
-      print("Not Valid");
     }
   }
 

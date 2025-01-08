@@ -34,9 +34,16 @@ class UserData {
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-  search(String word, String token) async {
+  search(String word, String token, {String? url}) async {
+    String link = "";
+    if(url != null){
+      link += url;
+    }
+    else{
+      link = AppLink.search;
+    }
     var response = await crud.postData(
-        AppLink.search,
+        link,
         {
           "word": word,
         },
@@ -58,7 +65,6 @@ class UserData {
         await MultipartFile.fromFile(image.path);
       
     }
-    print(formDataMap);
     var response = await crud.postMultiData(
         AppLink.update, FormData.fromMap(formDataMap),
         token: token);

@@ -4,9 +4,12 @@ import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/data/datasource/static/remote/home/shops.dart';
 import 'package:get/get.dart';
 
+import '../../data/model/page_model.dart';
+
 abstract class ShopsController extends GetxController {
   goToShopDetailsPage(int index);
   getShops();
+  goToPage(String url);
 }
 
 class ShopsControllerImp extends ShopsController {
@@ -16,14 +19,18 @@ class ShopsControllerImp extends ShopsController {
 
   List shopsList = [];
 
+  PageModel? pageModel;
+
   @override
-  getShops() async {
+  Future<void> getShops({String? url}) async {
     statusRequest = StatusRequest.loading;
     update();
-    var response = await shopsData.getShops();
-    print("=============================== Controller shops $response ");
+    var response = await shopsData.getShops(url: url);
+    print("=============================== Controller shops $response");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
+      shopsList.clear();
+      pageModel = PageModel.fromJson(response["data"]);
       shopsList.addAll(response["data"]["data"]);
       print(shopsList);
     } else {}
@@ -44,4 +51,11 @@ class ShopsControllerImp extends ShopsController {
       "shopNameAr": shopsList[index]["arabic_name"]
     });
   }
+  
+  @override
+  goToPage(String url) {
+    getShops(url: url);
+    update();    
+  }
+
 }

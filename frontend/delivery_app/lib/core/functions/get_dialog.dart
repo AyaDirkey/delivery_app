@@ -1,9 +1,6 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 warningDialog(String text) {
   return Get.defaultDialog(

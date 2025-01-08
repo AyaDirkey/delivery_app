@@ -9,6 +9,7 @@ import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/signup.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 //import 'package:http/http.dart' as http;
 
 abstract class SignUpController extends GetxController {
@@ -48,7 +49,7 @@ class SignUpControllerImp extends SignUpController {
       update();
       var response = await signupData.postdata(firstName.text, lastName.text,
           email.text, "0${convertNumber(phone.text)}", password.text);
-      print("=============================== Controller $response ");
+      developer.log("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if (statusRequest == StatusRequest.success) {
         if (response["status"] == 200) {

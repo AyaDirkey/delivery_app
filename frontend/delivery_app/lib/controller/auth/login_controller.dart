@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
@@ -8,6 +10,7 @@ import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/login.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class LoginController extends GetxController {
   login();
@@ -63,7 +66,7 @@ class LoginControllerImp extends LoginController {
         response = await loginData.postdataEmail(email.text, password.text);
       }
 
-      print("=============================== Controller $response ");
+      developer.log("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if (statusRequest == StatusRequest.success) {
         if (response["status"] == 200) {
@@ -87,6 +90,10 @@ class LoginControllerImp extends LoginController {
              await appServices.sharedPreference
               .setString("image", response["data"]["user"]["images"][0]["path"]);
           }
+          if(response["data"]["user"]["location"] != null){
+            await appServices.sharedPreference
+              .setString("location", jsonEncode(response["data"]["user"]["location"]));
+          }
           await appServices.saveToken(response['data']['token']);
           if (response['data']['user']["email_verified_at"] == null) {
             Get.toNamed(AppRoute.verfiyCodeSignUp);
@@ -107,7 +114,7 @@ class LoginControllerImp extends LoginController {
       } 
       update();
     } else {
-      print("Not Valid");
+      developer.log("Not Valid");
     }
   }
 

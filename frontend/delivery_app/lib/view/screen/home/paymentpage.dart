@@ -5,7 +5,6 @@ import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/core/shared/custom_button.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class PaymentPage extends StatelessWidget {
   const PaymentPage({super.key});
@@ -35,7 +34,6 @@ class PaymentPage extends StatelessWidget {
                 onCreditCardWidgetChange: (CreditCardBrand brand) {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     controller.changeBrandName(brand.brandName);
-                    print("***************${brand.brandName}");
                   });
                 }, // Callback for anytime credit card brand is changed
                 cardBgColor: AppColor.primaryColor,

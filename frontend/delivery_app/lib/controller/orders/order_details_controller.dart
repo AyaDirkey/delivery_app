@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 abstract class OrderDetailsController extends GetxController {
   showOrder();
   cancelOrder();
+  goToEditOrder();
 }
 
 class OrderDetailsControllerImp extends OrderDetailsController {
@@ -39,6 +40,7 @@ class OrderDetailsControllerImp extends OrderDetailsController {
               ProductModel productModel = ProductModel.fromJson(element["product"]);
               productModel.demandedQuantity = element["quantity"];
               productModel.orderPrice = element["product_price"]?.toDouble();
+              productModel.totalPrice = productModel.demandedQuantity! * productModel.finalPrice!;
               return productModel;
             }));
       } else {
@@ -76,5 +78,13 @@ class OrderDetailsControllerImp extends OrderDetailsController {
       }
     }
     update();
+  }
+  
+  @override
+  goToEditOrder() {
+    Get.toNamed(AppRoute.editOrder, arguments: {
+      "productsList": productsList,
+      "orderModel": orderModel
+    });
   }
 }

@@ -14,7 +14,7 @@ String getPriceString(double price) {
   if (hasDecimal(price)) {
     return "$price";
   } else {
-    return "${price.toInt()} ";
+    return "${price.toInt()}";
   }
 }
 

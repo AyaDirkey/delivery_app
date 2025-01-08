@@ -1,43 +1,57 @@
+import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/categories.dart';
 import 'package:frontend/data/model/categories_model.dart';
+import 'package:frontend/data/model/page_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
 
-abstract class CategoryProductsController extends GetxController{
+abstract class CategoryProductsController extends GetxController {
   initialData();
-  getCategoryProducts(); 
+  getCategoryProducts();
   setCategoryDetails(CategoriesModel? category);
+  goToPage(String url);
 }
 
-class CategoryProductsControllerImp extends CategoryProductsController{
-  StatusRequest statusRequest= StatusRequest.none;
+class CategoryProductsControllerImp extends CategoryProductsController {
+  StatusRequest statusRequest = StatusRequest.none;
 
   CategoriesData categoriesData = CategoriesData(Get.find());
   AppServices appServices = Get.find();
-  
+
   List<ProductModel> productsList = [];
   CategoriesModel? categoriesModel;
 
-  @override
-  initialData(){
-  }
+  PageModel? pageModel; 
 
   @override
-  getCategoryProducts() async{
+  initialData() {}
+
+  @override
+  getCategoryProducts({String? url}) async {
     statusRequest = StatusRequest.loading;
     update();
-    var response = await categoriesData.showCategory(categoriesModel!.id!,"${await appServices.getToken()}");
-    print("=============================== Controller category $response ");
+    var response = await categoriesData.showCategory(
+        categoriesModel!.id!, "${await appServices.getToken()}",
+        url: url);
+    debugPrint(
+        "=============================== Controller category $response ");
     statusRequest = handlingData(response);
-    if(statusRequest == StatusRequest.success){
-      List responseData = response["data"]["products"]["data"];
-      productsList.addAll(responseData.map((element) => ProductModel.fromJson(element)));
-      print(productsList);
+    if (statusRequest == StatusRequest.success) {
+      if (response["status"] == 200) {
+        pageModel = PageModel.fromJson(response["data"]["products"]);
+        List responseData = response["data"]["products"]["data"];
+        productsList.addAll(
+            responseData.map((element) => ProductModel.fromJson(element)));
+        print(productsList);
+      }
+      else{
+        statusRequest = StatusRequest.failure;
+      }
     }
-    update();  
+    update();
   }
 
   @override
@@ -45,15 +59,20 @@ class CategoryProductsControllerImp extends CategoryProductsController{
     initialData();
     super.onInit();
   }
-  
+
   @override
   setCategoryDetails(CategoriesModel? category) {
     categoriesModel = category;
-    if(categoriesModel != null){
+    if (categoriesModel != null) {
       productsList.clear();
       getCategoryProducts();
     }
     update();
   }
 
+  @override
+  goToPage(String url) {
+    getCategoryProducts(url: url);
+    update();    
+  }
 }

@@ -17,7 +17,7 @@ class OrderDetailsAppbar extends GetView<OrderDetailsControllerImp>
                 color: AppColor.background,
                 onSelected: (value) {
                   if (value == 'edit') {
-                    // _editOrder(context);
+                    controller.goToEditOrder();
                   } else if (value == 'cancel') {
                     confirmDialog(
                         "Are you sure you want to cancel your order??", () {

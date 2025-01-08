@@ -3,7 +3,6 @@ import 'package:frontend/controller/checkout_controller.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/home/acountpage/custom_account_container.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 class PaymentMethod extends StatelessWidget {
   const PaymentMethod({super.key});

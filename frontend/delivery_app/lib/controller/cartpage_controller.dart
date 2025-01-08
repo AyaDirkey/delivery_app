@@ -16,7 +16,7 @@ abstract class CartPageController extends GetxController{
   editCart();
   bool canPop();
   clearCart();
-  double getSubtotal();
+  getSubtotal();
   double getTotal();
   removeProduct(int index);
   insertProduct(int index, ProductModel removedItem);
@@ -67,7 +67,7 @@ class CartpageControllerImp extends CartPageController {
   }
   
   @override
-  removeQuantity(int index) {
+  removeQuantity(int index) { 
     if(textEditingControllerList[index].text == ""){
       textEditingControllerList[index].text = productsList[index].demandedQuantity.toString();
     }
@@ -78,6 +78,7 @@ class CartpageControllerImp extends CartPageController {
         productsList[index].demandedQuantity= quantity;
         textEditingControllerList[index].text = quantity.toString();
         setPrice(index);
+        subtotal = subtotal! - productsList[index].finalPrice!; 
       }
     }
     update();
@@ -95,6 +96,7 @@ class CartpageControllerImp extends CartPageController {
         productsList[index].demandedQuantity = quantity;
         textEditingControllerList[index].text = quantity.toString();
         setPrice(index);
+        subtotal = subtotal! + productsList[index].finalPrice!; 
       }
     }
    
@@ -103,6 +105,7 @@ class CartpageControllerImp extends CartPageController {
   
   @override
   setQuantity(int value, int index) {
+    subtotal = subtotal! - productsList[index].totalPrice!; 
     if(value <= 1){
       textEditingControllerList[index].text = "1";
     }
@@ -115,6 +118,7 @@ class CartpageControllerImp extends CartPageController {
     }
     productsList[index].demandedQuantity = int.parse(textEditingControllerList[index].text);
     setPrice(index);
+    subtotal = subtotal! + productsList[index].totalPrice!; 
     update();
   }
   
@@ -136,8 +140,7 @@ class CartpageControllerImp extends CartPageController {
   
   @override
   setPrice(index) {
-    productsList[index].totalPrice = productsList[index].price! * productsList[index].demandedQuantity!;
-    productsList[index].totalPrice = productsList[index].totalPrice! * (100 - productsList[index].discount!);
+    productsList[index].totalPrice = productsList[index].finalPrice! * productsList[index].demandedQuantity!;
   }
 
 
@@ -150,12 +153,11 @@ class CartpageControllerImp extends CartPageController {
   }
   
   @override
-  double getSubtotal() {
+  getSubtotal() {
     subtotal = 0;
     for(var product in productsList){
       subtotal = subtotal! + product.totalPrice!;
     }    
-    return subtotal!;
   }
   
   @override
@@ -165,13 +167,16 @@ class CartpageControllerImp extends CartPageController {
   
   @override
   removeProduct(int index) {
+    subtotal = subtotal! - productsList[index].totalPrice!;
     productsList.removeAt(index);
+   
     update();
   }
   
   @override
   insertProduct(index, removedItem) {
     productsList.insert(index, removedItem);
+    subtotal = subtotal! + productsList[index].totalPrice!;
     update();
   }
   

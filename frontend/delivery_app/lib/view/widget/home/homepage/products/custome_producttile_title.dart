@@ -7,6 +7,7 @@ class CustomeProductTileTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      alignment: Alignment.center,
       constraints: const BoxConstraints(
         maxHeight: 50,
       ),

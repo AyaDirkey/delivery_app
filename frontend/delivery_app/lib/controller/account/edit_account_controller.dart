@@ -16,6 +16,7 @@ abstract class EditAccountController extends GetxController {
   goToLocationPage();
   updateProfile();
   pickImage();
+  deleteProfilePicture();
 }
 
 class EditAccountControllerImp extends EditAccountController {
@@ -81,20 +82,20 @@ class EditAccountControllerImp extends EditAccountController {
           locationModel?.toJson(), 
           imagefile,
           "${await appServices.getToken()}");
-      print("=============================== Controller $response ");
+      debugPrint("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if (statusRequest == StatusRequest.success) {
         if (response["status"] == 200) {
-          await appServices.sharedPreference
+          appServices.sharedPreference
               .setString("first_name", response["data"]["first_name"]);
-          await appServices.sharedPreference
+          appServices.sharedPreference
               .setString("last_name", response["data"]["last_name"]);
           if(response["data"]["location"] != null){
-            await appServices.sharedPreference
+            appServices.sharedPreference
               .setString("location", jsonEncode(response["data"]["location"]));
           }
           if(response["data"]["images"].isNotEmpty){
-             await appServices.sharedPreference
+             appServices.sharedPreference
               .setString("image", response["data"]["images"][0]["path"]);
           }
             Get.back(result: true);
@@ -124,4 +125,11 @@ void dispose() {
   lastNameController?.dispose();
   super.dispose();
 }
+
+  @override
+  deleteProfilePicture() {
+    imagefile = null;
+    profilePicture = null;
+    update();
+  }
 }

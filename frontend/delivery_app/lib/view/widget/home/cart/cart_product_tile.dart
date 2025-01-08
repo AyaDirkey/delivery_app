@@ -12,11 +12,19 @@ class CartProductTile extends StatelessWidget {
   final int index;
   final ProductModel productModel;
   final void Function()? onTap;
+  final void Function()? quantityAddOnPressed;
+  final void Function()? quantityRemoveOnPressed;
+  final void Function(String)? quantityOnFieldSubmitted;
+  final TextEditingController quantityTextEditingController;
   const CartProductTile(
       {super.key,
       required this.index,
       required this.productModel,
-      required this.onTap});
+      required this.onTap,
+      this.quantityAddOnPressed,
+      this.quantityRemoveOnPressed,
+      this.quantityOnFieldSubmitted,
+      required this.quantityTextEditingController});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +42,7 @@ class CartProductTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 //discount
-                
+
                 Container(
                   decoration: BoxDecoration(
                       gradient: const LinearGradient(
@@ -47,19 +55,19 @@ class CartProductTile extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10)),
                   height: 130,
                   width: 130,
-                  child:
-                      productModel.images != null && productModel.images!.isNotEmpty
-                          ? Image.network(
-                              "${AppLink.images}/${productModel.images?[0]["path"]}",
-                              fit: BoxFit.contain,
-                            )
-                          : Center(
-                              child: Text(
-                              "hp7".tr,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            )),
+                  child: productModel.images != null &&
+                          productModel.images!.isNotEmpty
+                      ? Image.network(
+                          "${AppLink.images}/${productModel.images?[0]["path"]}",
+                          fit: BoxFit.contain,
+                        )
+                      : Center(
+                          child: Text(
+                          "hp7".tr,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        )),
                 ),
-          
+
                 Expanded(
                   flex: 5,
                   child: Container(
@@ -100,7 +108,8 @@ class CartProductTile extends StatelessWidget {
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall
-                                            ?.copyWith(fontWeight: FontWeight.bold),
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.bold),
                                       ),
                                       const Icon(
                                         Icons.arrow_forward_sharp,
@@ -116,21 +125,27 @@ class CartProductTile extends StatelessWidget {
                     ),
                   ),
                 ),
-          
+
                 Expanded(
-                    flex: 1, child: CustomeQuantityVerticalContainer(index: index)),
+                    flex: 1,
+                    child: CustomeQuantityVerticalContainer(
+                      index: index,
+                      textEditingController: quantityTextEditingController,
+                      onFieldSubmitted: quantityOnFieldSubmitted,
+                      addOnPressed: quantityAddOnPressed,
+                      removeOnPressed: quantityRemoveOnPressed,
+                    )),
               ],
             ),
           ),
           Visibility(
-              visible: productModel.discount != 0,
-              child: Banner(
-                message:
-                    "%${(productModel.discount!)} ${"off".tr}",
-                location: BannerLocation.topStart,
-                color: AppColor.primaryColor,
-              ),
+            visible: productModel.discount != 0,
+            child: Banner(
+              message: "%${(productModel.discount!)} ${"off".tr}",
+              location: BannerLocation.topStart,
+              color: AppColor.primaryColor,
             ),
+          ),
         ],
       ),
     );

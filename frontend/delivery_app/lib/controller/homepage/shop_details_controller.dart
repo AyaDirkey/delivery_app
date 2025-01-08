@@ -3,15 +3,17 @@ import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/shops.dart';
+import 'package:frontend/data/model/page_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
 
-abstract class ShopDetailsController extends GetxController{
+abstract class ShopDetailsController extends GetxController {
   getProducts();
   initialData();
   onImageChanged(int index);
   nextImage();
+  goToPage(String url);
 }
 
 class ShopDetailsControllerImp extends ShopDetailsController {
@@ -29,6 +31,8 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   late ShopModel shopDetails;
   List<ProductModel> productsList = [];
 
+  PageModel? pageModel;
+
   @override
   onImageChanged(int index) {
     currentImage.value = index;
@@ -36,28 +40,37 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   }
 
   @override
-  nextImage(){
+  nextImage() {
     pageImageController.animateToPage(currentImage.value,
-          duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
+        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
   }
 
   @override
-  Future<void> getProducts() async{
+  Future<void> getProducts({String? url}) async {
     statusRequest = StatusRequest.loading;
     update();
-    var response = await shopsData.showShop(shopId!, "${await appServices.getToken()}");
+    var response =
+        await shopsData.showShop(shopId!, "${await appServices.getToken()}", url: url);
     print("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
-    if(statusRequest == StatusRequest.success){
-      productsList.clear();
-      shopDetails = (ShopModel.fromJson(response["data"]["shop"]));
-      List responseData = response["data"]["products"]["data"];
-      productsList.addAll(responseData.map((element) => ProductModel.fromJson(element)));
-      print(productsList);
+    if (statusRequest == StatusRequest.success) {
+      if (response["status"] == 200) {
+        productsList.clear();
+
+        pageModel = PageModel.fromJson(response["data"]["products"]);
+
+        shopDetails = (ShopModel.fromJson(response["data"]["shop"]));
+        List responseData = response["data"]["products"]["data"];
+        productsList.addAll(
+            responseData.map((element) => ProductModel.fromJson(element)));
+      }
+      else{
+        statusRequest = StatusRequest.failure;
+      }
     }
-    update();  
+    update();
   }
-  
+
   @override
   initialData() {
     shopId = Get.arguments["shopId"];
@@ -72,6 +85,12 @@ class ShopDetailsControllerImp extends ShopDetailsController {
   void onInit() {
     initialData();
     super.onInit();
+  }
+  
+  @override
+  goToPage(String url) {
+    getProducts(url: url);
+    update();    
   }
 
 }

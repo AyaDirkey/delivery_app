@@ -3,6 +3,7 @@ import 'package:frontend/controller/homepage/shop_details_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/translate_database.dart';
+import 'package:frontend/core/shared/custom_page_navigator.dart';
 import 'package:frontend/view/widget/home/custom_floating_action_button.dart';
 import 'package:frontend/view/widget/home/custome_title.dart';
 import 'package:frontend/view/widget/home/homepage/products/products_list.dart';
@@ -19,21 +20,19 @@ class ShopDetailsPage extends StatelessWidget {
       floatingActionButton: const CustomFloatingActionButton(),
       backgroundColor: AppColor.background,
       appBar: AppBar(
-          backgroundColor: AppColor.background,
-          centerTitle: true,
-          title: Text("${translateDatabase(controller.shopDetails.name, controller.shopDetails.nameAr)}"),
-          titleTextStyle: Theme.of(context)
-              .textTheme
-              .titleLarge,
+        backgroundColor: AppColor.background,
+        centerTitle: true,
+        title: Text(
+            "${translateDatabase(controller.shopDetails.name, controller.shopDetails.nameAr)}"),
+        titleTextStyle: Theme.of(context).textTheme.titleLarge,
       ),
       body: RefreshIndicator(
         onRefresh: () => controller.getProducts(),
         child: GetBuilder<ShopDetailsControllerImp>(
             builder: (controller) => HandlingDataView(
-              statusRequest: controller.statusRequest,
-              widget: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: ListView(
+                  statusRequest: controller.statusRequest,
+                  widget: ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
                     children: [
                       const ShopImages(),
                       Text(
@@ -42,8 +41,16 @@ class ShopDetailsPage extends StatelessWidget {
                       ),
                       const CustomeTitle(title: "hp8"),
                       ProductsList(productsList: controller.productsList),
+                      if(controller.pageModel != null)
+                      if(controller.pageModel != null && controller.pageModel!.lastPage! > 1)
+                      Center(
+                        child: CustomPageNavigator(
+                          pageModel: controller.pageModel!,
+                          goToPage: controller.goToPage,
+                        ),
+                      )
                     ],
-                  )),
+                  ),
                 )),
       ),
     );

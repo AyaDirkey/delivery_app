@@ -1,7 +1,7 @@
 import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:either_dart/either.dart';
+import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/checkinternet.dart';
 import 'package:http/http.dart' as http;
@@ -23,8 +23,8 @@ class Crud {
           Uri.parse(linkurl),
           body: jsonEncode(data)
         );
-        print("+++++++++++++++++${response.statusCode}");
-        print("+++++++++++++++++${jsonDecode(response.body)}");
+        debugPrint("+++++++++++++++++${response.statusCode}");
+        debugPrint("+++++++++++++++++${jsonDecode(response.body)}");
         if(response.statusCode == 200 || response.statusCode == 201) {
           
           Map responsebody = jsonDecode(response.body);
@@ -59,8 +59,8 @@ class Crud {
           linkurl,
           data: formData
         );
-        print("+++++++++++++++++${response.statusCode}");
-        print("+++++++++++++++++${response.data}");
+        debugPrint("+++++++++++++++++${response.statusCode}");
+        debugPrint("+++++++++++++++++${response.data}");
         if(response.statusCode == 200 || response.statusCode == 201) {
           
           Map responsebody = response.data;

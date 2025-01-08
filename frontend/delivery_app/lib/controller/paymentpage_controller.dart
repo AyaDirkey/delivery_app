@@ -27,9 +27,10 @@ class PaymentPageControllerImp extends PaymentPageController {
   AppServices appServices = Get.find();
   StatusRequest statusRequest = StatusRequest.none;
   FloatingActionButtonControllerImp floatingActionButtonController = Get.find();
-  
+
   List productsList = [];
   LocationModel? locationModel;
+  int? orderId;
 
   GlobalKey<FormState> formsate = GlobalKey<FormState>();
   RxString cardNumber = ''.obs;
@@ -48,8 +49,10 @@ class PaymentPageControllerImp extends PaymentPageController {
   void onInit() {
     productsList = Get.arguments["productsList"];
     locationModel = Get.arguments["locationModel"];
+    orderId = Get.arguments["orderId"];
     super.onInit();
   }
+
   @override
   bool validateCreditCardInfo(String ccNum, String expDate, String cvv) {
     ccNum = ccNum.replaceAll(' ', '');
@@ -84,10 +87,9 @@ class PaymentPageControllerImp extends PaymentPageController {
     bool valid = validateCreditCardInfo(
         cardNumber.value, expiryDate.value, cvvCode.value);
     if (valid) {
-      if(cardHolderName.value == ''){
+      if (cardHolderName.value == '') {
         warningDialog("${"check14".tr} ${"check12".tr}.");
-      }
-      else{
+      } else {
         storeOrder();
       }
     }
@@ -126,7 +128,6 @@ class PaymentPageControllerImp extends PaymentPageController {
     }
   }
 
-  
   @override
   changeBrandName(CardType? brand) {
     if (brand != null) {
@@ -135,37 +136,34 @@ class PaymentPageControllerImp extends PaymentPageController {
   }
 
   @override
-  storeOrder() async{
+  storeOrder() async {
     statusRequest = StatusRequest.loading;
     update();
     List orderProducts = [];
-    for(var product in productsList){
-      orderProducts.add({
-        "id": product.id,
-        "quantity": product.demandedQuantity
-      });
+    for (var product in productsList) {
+      orderProducts
+          .add({"id": product.id, "quantity": product.demandedQuantity});
     }
-    var response = await orderData.storeOrder(orderProducts, locationModel!.toJson(), "credit","${await appServices.getToken()}");
+    var response = await orderData.storeOrder(orderId, orderProducts,
+        locationModel!.toJson(), "credit", "${await appServices.getToken()}");
     print("=============================== Controller $response ");
     statusRequest = handlingData(response);
-    if(statusRequest == StatusRequest.success){
-      if(response["status"] == 200){
+    if (statusRequest == StatusRequest.success) {
+      if (response["status"] == 200) {
         // List responseData = response["data"];
-        await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
+        await appServices.sharedPreference
+            .setString('cart', jsonEncode({"data": []}));
         floatingActionButtonController.setProductsCount(0);
         Get.offAllNamed(AppRoute.homePage);
-      }
-      else if(response["status"] == 0){
-        confirmDialog(
-          "check18", 
-          ()async{
-            await appServices.sharedPreference.setString('cart', jsonEncode({"data": []}));
-            floatingActionButtonController.setProductsCount(0);
-            Get.offAllNamed(AppRoute.cartPage);
-          }
-        );
+      } else if (response["status"] == 0) {
+        confirmDialog("check18", () async {
+          await appServices.sharedPreference
+              .setString('cart', jsonEncode({"data": []}));
+          floatingActionButtonController.setProductsCount(0);
+          Get.offAllNamed(AppRoute.cartPage);
+        });
       }
     }
-    update(); 
+    update();
   }
 }

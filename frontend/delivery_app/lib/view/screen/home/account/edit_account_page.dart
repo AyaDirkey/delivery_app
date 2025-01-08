@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/account/edit_account_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/functions/valid_input.dart';
 import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/core/shared/custom_button.dart';
@@ -28,6 +29,14 @@ class EditAccountPage extends StatelessWidget {
                     image: controller.profilePicture,
                     name: controller.firstName!,
                     radius: 80,
+                    onLongPress: () {
+                      confirmDialog(
+                          "Are you sure you want to delete your picture?",
+                          () {
+                            controller.deleteProfilePicture();
+                            Get.back();
+                          });
+                    },
                     imagefile: controller.imagefile,
                   ),
                   Positioned(

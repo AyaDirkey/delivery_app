@@ -49,7 +49,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   initialData(ProductModel model) {
     productDetails = model;
     quantity = 0;
-      price = productDetails!.price! * (100 - productDetails!.discount!);
+      price = productDetails!.finalPrice!;
       totalprice = 0;
     quantityTextController.text = quantity.toString();
     pageImageController = PageController();
@@ -100,7 +100,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   Future<void> addToCart() async {
     String? cart = appServices.sharedPreference.getString("cart");
     if (cart == null) {
-      await appServices.sharedPreference
+      appServices.sharedPreference
           .setString('cart', jsonEncode({"data": []}));
     }
     Map cartJson = jsonDecode(cart!);
@@ -116,8 +116,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
                 model.demandedQuantity! + quantity!;
           }
           model.totalPrice =
-              model.demandedQuantity! * model.price!;
-          model.totalPrice = model.totalPrice! * (100 - model.discount!);
+              model.demandedQuantity! * model.finalPrice!;
           cartJson['data'][i] = model.toJson();
           await appServices.sharedPreference
               .setString("cart", jsonEncode(cartJson));

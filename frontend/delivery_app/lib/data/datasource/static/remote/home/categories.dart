@@ -5,13 +5,27 @@ class CategoriesData {
   Crud crud;
   CategoriesData(this.crud);
 
-  getCategories() async{
-    var response = await crud.postData(AppLink.categories, {});
+  getCategories({String? url}) async{
+    String link = "";
+    if(url != null){
+      link += url;
+    }
+    else{
+      link = AppLink.categories;
+    }
+    var response = await crud.postData(link, {});
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-   showCategory(int id, String token) async{
-    var response = await crud.postData(AppLink.showCategory, {
+   showCategory(int id, String token, {String? url}) async{
+    String link = "";
+    if(url != null){
+      link += url;
+    }
+    else{
+      link = AppLink.showCategory;
+    }
+    var response = await crud.postData(link, {
       "id" : "$id"
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);

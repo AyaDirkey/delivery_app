@@ -26,11 +26,9 @@ class ResetPasswordControllerImp extends ResetPasswordController {
   resetpassword() {
     var formdata = formsate.currentState;
     if(formdata!.validate()){
-      print("valid");
       Get.offNamed(AppRoute.successResetpassword);
     }
     else {
-      print("Not Valid");
     }
      
   }

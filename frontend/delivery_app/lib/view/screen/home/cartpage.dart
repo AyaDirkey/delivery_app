@@ -36,88 +36,99 @@ class Cartpage extends StatelessWidget {
             builder: (controller) => controller.productsList.isEmpty
                 ? const CustomeEmptyCart()
                 : ListView(
-                  padding: const EdgeInsets.all(15),
-                  children: [
-                    ...List.generate(
-                        controller.productsList.length,
-                        (index) {
-                          ProductModel productModel =
-                              controller.productsList[index];
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 30),
-                            child: Dismissible(
-                              key: Key("${productModel.id}"),
-                              direction: DismissDirection.endToStart,
-                              onDismissed: (direction) {
-                                controller.removeProduct(index);
-                                bottomSnackBar("cart6",
-                                    "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}",
-                                    textButton: TextButton(
-                                        onPressed: () {
-                                          controller.insertProduct(
-                                              index, productModel);
-                                          Get.back();
-                                        },
-                                        child: Text(
-                                          "undo".tr,
-                                          style: const TextStyle(
-                                              color: AppColor.redColor),
-                                        )));
-                                // ScaffoldMessenger.of(context)
-                                //     .showSnackBar(SnackBar(
-                                //   content: Text(
-                                //       "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}"),
-                                //   action: SnackBarAction(
-                                //     onPressed: () {
-                                //       controller.insertProduct(
-                                //           index, productModel);
-                                //     },
-                                //     label: 'undo'.tr,
-                                //   ),
-                                // ));
-                              },
-                              background: Container(
-                                color: AppColor.primaryColor,
-                                alignment: Directionality.of(context) ==
-                                        TextDirection.rtl
-                                    ? Alignment.centerLeft
-                                    : Alignment.centerRight,
-                                padding: const EdgeInsets.all(20),
-                                child: const Icon(
-                                  Icons.delete,
-                                  color: AppColor.white,
-                                  size: 30,
-                                ),
+                    padding: const EdgeInsets.all(15),
+                    children: [
+                      ...List.generate(controller.productsList.length, (index) {
+                        ProductModel productModel =
+                            controller.productsList[index];
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 30),
+                          child: Dismissible(
+                            key: Key("${productModel.id}"),
+                            direction: DismissDirection.endToStart,
+                            onDismissed: (direction) {
+                              controller.removeProduct(index);
+                              bottomSnackBar("cart6",
+                                  "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}",
+                                  textButton: TextButton(
+                                      onPressed: () {
+                                        controller.insertProduct(
+                                            index, productModel);
+                                        Get.back();
+                                      },
+                                      child: Text(
+                                        "undo".tr,
+                                        style: const TextStyle(
+                                            color: AppColor.redColor),
+                                      )));
+                              // ScaffoldMessenger.of(context)
+                              //     .showSnackBar(SnackBar(
+                              //   content: Text(
+                              //       "${translateDatabase(productModel.name, productModel.nameAr)} ${"cart5".tr}"),
+                              //   action: SnackBarAction(
+                              //     onPressed: () {
+                              //       controller.insertProduct(
+                              //           index, productModel);
+                              //     },
+                              //     label: 'undo'.tr,
+                              //   ),
+                              // ));
+                            },
+                            background: Container(
+                              color: AppColor.primaryColor,
+                              alignment: Directionality.of(context) ==
+                                      TextDirection.rtl
+                                  ? Alignment.centerLeft
+                                  : Alignment.centerRight,
+                              padding: const EdgeInsets.all(20),
+                              child: const Icon(
+                                Icons.delete,
+                                color: AppColor.white,
+                                size: 30,
                               ),
-                              child: CartProductTile(
+                            ),
+                            child: CartProductTile(
                                 index: index,
                                 productModel: productModel,
                                 onTap: () {
                                   controller.goToShop(index);
                                 },
-                              ),
-                            ),
-                          );
-                        }),
-                    //Calculate total price
-                    OrderSummary(
-                      subtotal: controller.getSubtotal(),
-                      deliveryfree: controller.deliveryFee!,
-                      total: controller.getTotal(),
-                      productsCount: controller.productsList.length,
-                    ),
-                    //Go To checkout
-                    SizedBox(
-                      width: 300,
-                      child: CustomButton(
-                          text: "cart10".tr,
-                          onPressed: () {
-                            controller.goToCheckout();
-                          },
-                          isDisabled: false),
-                    )
-                  ],
-                )),
+                                quantityOnFieldSubmitted: (value) {
+                                  int? newValue = int.tryParse(value);
+                                  if (newValue != null) {
+                                    controller.setQuantity(newValue, index);
+                                  }
+                                },
+                                quantityTextEditingController:
+                                    controller.textEditingControllerList[index],
+                                quantityAddOnPressed: () {
+                                  controller.addQuantity(index);
+                                },
+                                quantityRemoveOnPressed: () {
+                                  controller.removeQuantity(index);
+                                }),
+                          ),
+                        );
+                      }),
+                      //Calculate total price
+                      OrderSummary(
+                        subtotal: controller.subtotal ?? 0,
+                        deliveryfree: controller.deliveryFee!,
+                        total: controller.getTotal(),
+                        productsCount: controller.productsList.length,
+                      ),
+                      //Go To checkout
+                      SizedBox(
+                        width: 300,
+                        child: CustomButton(
+                            text: "cart10".tr,
+                            onPressed: () {
+                              controller.goToCheckout();
+                            },
+                            isDisabled: false),
+                      )
+                    ],
+                  )),
       ),
     );
   }
