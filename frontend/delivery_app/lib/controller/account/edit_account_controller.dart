@@ -90,10 +90,11 @@ class EditAccountControllerImp extends EditAccountController {
           await appServices.sharedPreference
               .setString("last_name", response["data"]["last_name"]);
           if(response["data"]["location"] != null){
-            appServices.sharedPreference
+            await appServices.sharedPreference
               .setString("location", jsonEncode(response["data"]["location"]));
+          }
           if(response["data"]["images"].isNotEmpty){
-             appServices.sharedPreference
+             await appServices.sharedPreference
               .setString("image", response["data"]["images"][0]["path"]);
           }
             Get.back(result: true);
@@ -102,7 +103,7 @@ class EditAccountControllerImp extends EditAccountController {
         } else {
           statusRequest = StatusRequest.failure;
         }
-      }
+      
     }
   }
 

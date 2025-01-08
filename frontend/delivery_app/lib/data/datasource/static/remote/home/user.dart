@@ -55,9 +55,8 @@ class UserData {
     }
     if (image != null) {
       formDataMap['image[]'] = 
-        await MultipartFile.fromFile(image.path,
-            filename: "profile_picture.jpg")
-      ;
+        await MultipartFile.fromFile(image.path);
+      
     }
     print(formDataMap);
     var response = await crud.postMultiData(

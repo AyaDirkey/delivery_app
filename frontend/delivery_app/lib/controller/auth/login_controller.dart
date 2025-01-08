@@ -83,9 +83,9 @@ class LoginControllerImp extends LoginController {
             appServices.sharedPreference
                 .setInt("location_id", response['data']['user']['location_id']);
           }
-          if (response['data']['user']['profile_picture'] != null) {
-            appServices.sharedPreference
-                .setString("profile_picture", response['data']['user']['profile_picture']);
+          if(response["data"]["user"]["images"].isNotEmpty){
+             await appServices.sharedPreference
+              .setString("image", response["data"]["user"]["images"][0]["path"]);
           }
           await appServices.saveToken(response['data']['token']);
           if (response['data']['user']["email_verified_at"] == null) {

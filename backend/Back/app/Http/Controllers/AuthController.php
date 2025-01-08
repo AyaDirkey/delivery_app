@@ -27,7 +27,8 @@ class AuthController extends APIController
             return $this->error(__("Invalid credentials"), 0);
         }
 
-        $user = User::firstWhere('number', $attributes['number']);
+        $user = User::with(['images','location'])
+            ->firstWhere('number', $attributes['number']);
         $user->fcm_token=$request->fcm_token;
 
         $abilities = Abilities::getAbilities($user);
