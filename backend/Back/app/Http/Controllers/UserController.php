@@ -36,7 +36,7 @@ class UserController extends APIController
         }
         User::where('id', $request->user()->id)->update($attributes);
         $user = User::with(['location','images'])
-            ->firstWhere($request->id);
+            ->find($request->user()->id);
         return $this->ok(
             __('profile updated successfully'),
             $user
