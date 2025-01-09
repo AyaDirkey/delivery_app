@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/data/model/bottom_appbar_model.dart';
-import 'package:frontend/view/screen/home/account/accountpage.dart';
-import 'package:frontend/view/screen/home/favoritepage.dart';
-import 'package:frontend/view/screen/home/homepage/homepage.dart';
-import 'package:frontend/view/screen/home/orders/orderspage.dart';
+import 'package:frontend/view/screen/home/shared/account/accountpage.dart';
+import 'package:frontend/view/screen/home/user/favoritepage.dart';
+import 'package:frontend/view/screen/home/user/homepage/homepage.dart';
+import 'package:frontend/view/screen/home/user/orders/orderspage.dart';
 import 'package:get/get.dart';
 
 abstract class HomeScreenController extends GetxController {

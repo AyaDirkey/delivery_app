@@ -1,4 +1,4 @@
-import 'package:frontend/controller/floating_action_button_controller.dart';
+import 'package:frontend/controller/home/user/floating_action_button_controller.dart';
 import 'package:frontend/core/class/crud.dart';
 import 'package:get/get.dart';
 

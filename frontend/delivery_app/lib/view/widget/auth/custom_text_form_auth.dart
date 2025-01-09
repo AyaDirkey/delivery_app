@@ -58,14 +58,14 @@ class CustomTextFormAuth extends StatelessWidget {
           ),
           suffixIconColor: AppColor.gray,
           border:
-            OutlineInputBorder(borderRadius: BorderRadius.circular(30)),
+            OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(20),
             borderSide: const BorderSide(color: AppColor.primaryColor),
           ),
           enabledBorder:
               OutlineInputBorder(
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: BorderRadius.circular(20),
                 borderSide: const BorderSide(color: AppColor.gray)
               )),
           

@@ -3,8 +3,8 @@ import 'package:frontend/controller/auth/forgetpassword/resetpassword_controller
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/valid_input.dart';
+import 'package:frontend/core/shared/custom_button.dart';
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
-import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
 import 'package:frontend/view/widget/auth/custom_text_body_auth.dart';
 import 'package:frontend/view/widget/auth/custom_text_form_auth.dart';
 import 'package:frontend/view/widget/auth/custom_text_title_auth.dart';
@@ -51,8 +51,9 @@ class ResetPassword extends StatelessWidget {
                         // mycontroller: ,
                       )
                   ),
-                  CustomButtomAuth(
+                  CustomButton(
                       text: "forgotpass6".tr,
+                      isDisabled: false,
                       onPressed: () {
                         controller.resetpassword();
                       }),

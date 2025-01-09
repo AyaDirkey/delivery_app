@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:frontend/controller/auth/forgetpassword/forgetpassword_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/core/functions/valid_input.dart'; 
+import 'package:frontend/core/functions/valid_input.dart';
+import 'package:frontend/core/shared/custom_button.dart'; 
 import 'package:frontend/view/widget/auth/custom_appbar.dart';
-import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
 import 'package:frontend/view/widget/auth/custom_text_body_auth.dart';
 import 'package:frontend/view/widget/auth/custom_text_form_auth.dart';
 import 'package:frontend/view/widget/auth/custom_text_title_auth.dart';
@@ -45,7 +45,10 @@ class ForgetPassword extends StatelessWidget {
                     labeltext: "login11".tr,
                     // mycontroller: ,
                   ),
-                  CustomButtomAuth(text: "forgotpass3".tr, onPressed: () {
+                  CustomButton(
+                    text: "forgotpass3".tr, 
+                    isDisabled: false,
+                    onPressed: () {
                     controller.checkphone() ; 
                   }),
                   const SizedBox(height: 40),

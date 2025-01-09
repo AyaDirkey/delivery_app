@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
-import 'package:frontend/view/widget/auth/custom_buttonauth.dart';
+import 'package:frontend/core/shared/custom_button.dart';
 import 'package:get/get.dart';
 
 class CustomeSuccesspage extends StatelessWidget{
@@ -36,7 +36,8 @@ class CustomeSuccesspage extends StatelessWidget{
           const Spacer(),
           SizedBox(
             width: double.infinity,
-            child: CustomButtomAuth(
+            child: CustomButton(
+              isDisabled: false,
                 text: "successpage2".tr,
                 onPressed: onPressed
             ),

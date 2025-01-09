@@ -49,7 +49,7 @@ class CustomeVerifypage extends StatelessWidget {
           texttwo: "otp4".tr,
           onTap: () {},
         ),
-        /*CustomButtomAuth(text: "ReSend".tr, onPressed: () {
+        /*CustomButton(text: "ReSend".tr, isDiabled: false, onPressed: () {
             controller.goNextPage() ; 
           }),*/
       ]),

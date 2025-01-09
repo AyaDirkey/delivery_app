@@ -17,6 +17,7 @@ abstract class LoginController extends GetxController {
   goToSignUp();
   goToForgetPassword();
   changeLoginMethod(String method);
+  setDriver();
 }
 
 class LoginControllerImp extends LoginController {
@@ -35,6 +36,14 @@ class LoginControllerImp extends LoginController {
   StatusRequest statusRequest = StatusRequest.none;
 
   String? loginMethod;
+
+  bool isDriver = false;
+
+  @override
+  setDriver(){
+    isDriver = !isDriver;
+    update();
+  }
 
   showPassword() {
     isShowPassword = isShowPassword ? false : true;
@@ -82,6 +91,7 @@ class LoginControllerImp extends LoginController {
               .setString("email", response['data']['user']['email']);
           appServices.sharedPreference
               .setString("number", response['data']['user']['number']);
+          
           if (response['data']['user']['location_id'] != null) {
             appServices.sharedPreference
                 .setInt("location_id", response['data']['user']['location_id']);
