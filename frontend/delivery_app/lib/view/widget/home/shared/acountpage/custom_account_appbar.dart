@@ -34,6 +34,7 @@ class CustomAccountAppbar extends StatelessWidget
           Positioned(
             top: Get.width / 5,
             child: Container(
+              padding: const EdgeInsets.all(10),
               width: 150,
               height: 150,
               decoration: BoxDecoration(

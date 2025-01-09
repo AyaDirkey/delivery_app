@@ -168,7 +168,17 @@ class AppTranslation extends Translations {
           "ba2": "Fav",
           "ba3": "Order",
           "ba4": "Account",
+          "ba5": "Pending",
+          "ba6": "Delivering",
+          "ba7": "Map",
+
+          //driver home
+          "drv1": "Orders are pending",
+          "drv2": "See details",
+          "drv3": "",
+          "drv4": "",
         },
+
         "ar": {
           "cancel": "إلغاء",
           "confirm": "تأكيد",
@@ -333,6 +343,15 @@ class AppTranslation extends Translations {
           "ba2": "مفضلة",
           "ba3": "طلبات",
           "ba4": "حسابك",
+          "ba5": "طلبيات ",
+          "ba6": "توصيل",
+          "ba7": "خريطة",
+
+          //driver home
+          "drv1": "طلبيات قيد الانتظار",
+          "drv2": "تفاصيل",
+          "drv3": "",
+          "drv4": "",
         }
       };
 }

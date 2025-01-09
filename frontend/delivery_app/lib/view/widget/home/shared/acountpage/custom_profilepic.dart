@@ -31,7 +31,6 @@ class CustomProfilePicture extends StatelessWidget {
       },
       onLongPress: onLongPress,
       child: Container(
-        margin: const EdgeInsets.all(10),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
             color: AppColor.background,
@@ -57,21 +56,15 @@ class CustomProfilePicture extends StatelessWidget {
                     color: AppColor.whitePrimaryColor,
                     borderRadius: BorderRadius.circular(100),
                   ),
-                  child: Container(
-                    margin: Directionality.of(context) == TextDirection.rtl
-                        ? const EdgeInsets.only(top: 20)
-                        : null,
+                  child: Center(
                     child: Text(
                       name[0].toUpperCase(),
-                      style: const TextStyle(
-                          fontSize: 60.0,
+                      style: TextStyle(
+                          fontSize: radius,
                           color: AppColor.primaryColor,
                           fontWeight: FontWeight.bold,
                           shadows: [
-                            Shadow(
-                                blurRadius: 3.0,
-                                color: AppColor.black,
-                                offset: Offset(2.0, 2.0))
+                            appBoxShadow(offset: 1)
                           ]),
                     ),
                   ),

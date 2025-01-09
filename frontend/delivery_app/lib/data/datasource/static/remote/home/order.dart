@@ -18,14 +18,28 @@ class OrderData {
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-   getOrders(String token) async{
-    var response = await crud.postData(AppLink.getOrders, {
+   getOrders(String token, {String? url}) async{
+     String link = "";
+    if(url != null){
+      link += url;
+    }
+    else{
+      link = AppLink.getOrders;
+    }
+    var response = await crud.postData(link, {
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-  showOrder(int id, String token) async{
-    var response = await crud.postData(AppLink.showOrder, {
+  showOrder(int id, String token, {String? url}) async{
+    String link = "";
+    if(url != null){
+      link += url;
+    }
+    else{
+      link = AppLink.showOrder;
+    }
+    var response = await crud.postData(link, {
       'id': id
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);

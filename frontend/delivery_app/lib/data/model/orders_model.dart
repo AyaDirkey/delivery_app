@@ -1,4 +1,5 @@
 import 'package:frontend/data/model/location_model.dart';
+import 'package:frontend/data/model/user_model.dart';
 
 class OrdersModel {
   int? id;
@@ -6,6 +7,8 @@ class OrdersModel {
   String? payMethod;
   double? totalPrice;
   LocationModel? locationModel;
+  UserModel? userModel;
+
   DateTime? created;
   DateTime? modified;
 
@@ -17,6 +20,7 @@ class OrdersModel {
     this.locationModel,
     this.created,
     this.modified,
+    this.userModel
     }
   );
 
@@ -28,6 +32,9 @@ class OrdersModel {
     if(json['location'] != null){
       locationModel = LocationModel.fromJson(json['location']);
     }
+     if(json['user'] != null){
+      userModel = UserModel.fromJson(json['user']);
+    }
   }
 
   Map toJson(){
@@ -36,7 +43,8 @@ class OrdersModel {
     data['status'] = status;
     data['pay_method'] = payMethod;
     data['total_price'] = totalPrice;
-    data["location"] = locationModel;
+    data["location"] = locationModel?.toJson();
+    data["user"] = userModel?.toJson();
     return data;
   }
 

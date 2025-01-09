@@ -16,7 +16,9 @@ class CustomBottomAppBarHome extends StatelessWidget{
         shape: const CircularNotchedRectangle(),
         notchMargin: 10,
         child: Row (children: [
-          ...List.generate(controller.bottomAppBarList.length + 1, (index) {
+          ...List.generate(
+            controller.bottomAppBarList.length + 1, 
+            (index) {
             int i = index > 2 ? index - 1 : index;
             return index == 2 ? 
               const Spacer() 

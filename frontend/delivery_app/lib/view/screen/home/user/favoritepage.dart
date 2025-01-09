@@ -11,6 +11,7 @@ class FavoritePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return GetBuilder<FavoriteControllerImp>(
         builder: (controller) => RefreshIndicator(
               onRefresh: () => controller.getFavorites(),
