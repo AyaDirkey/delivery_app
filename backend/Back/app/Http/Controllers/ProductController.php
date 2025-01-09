@@ -28,10 +28,6 @@ class ProductController extends APIController
             $products
         );
     }
-
-
-
-
     public function show(ShowProductRequest $request)
     {
         $user_id = $this->checkUserID($request);
@@ -48,13 +44,8 @@ class ProductController extends APIController
             $product
         );
     }
-
-
-
-
     public function store(StoreProductRequest $request)
     {
-
         $attributes = $request->validate($request->rules());
         $shop = Shop::where('name', $request->input('shop_name'))->first();
         $category = Category::where('name', $request->input('category_name'))->first();
@@ -73,9 +64,6 @@ class ProductController extends APIController
         );
 
     }
-
-
-
     public function update(UpdateProductRequest $request)
     {
         $attributes = $request->validate($request->rules());
@@ -93,17 +81,11 @@ class ProductController extends APIController
             $product
         );
     }
-
-
-
-
     public function destroy(DeleteProductRequest $request)
     {
         $product = Product::firstWhere('id', $request->id);
-
         $product->quantity = -99999;
         $product->save();
         return $this->message(__('product deleted'));
     }
-
 }

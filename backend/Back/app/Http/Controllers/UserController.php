@@ -24,8 +24,6 @@ class UserController extends APIController
         'quantity' => null,
         'product_price' => null
     ];
-
-
     public function update(UserUpdateRequest $request)
     {
         $user = User::firstWhere('id', $request->user()->id);
@@ -44,9 +42,6 @@ class UserController extends APIController
             $user
         );
     }
-
-
-
     public function favourites(Request $request)
     {
         $products = $request->user()->favourites;
@@ -55,8 +50,6 @@ class UserController extends APIController
             $products
         );
     }
-
-
     public function addFavourite(AddFavouriteRequest $request)
     {
         $user_id = $request->user()->id;
@@ -74,8 +67,6 @@ class UserController extends APIController
         BreakTable::create($attributes);
         return $this->message(__('product added to favourites'));
     }
-
-
     public function removeFavourite(RemoveFavouriteRequest $request)
     {
         $user_id = $request->user()->id;

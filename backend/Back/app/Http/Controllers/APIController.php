@@ -15,11 +15,6 @@ class APIController extends Controller
     use ImagesFunctions;
     use LocationFunctions;
     use ProductsFunctions;
-    /*protected $imagesService;
-
-    public function __construct(ImagesService $imagesService){
-        $this->$imagesService=$imagesService;
-    }*/
 
     public function isAble($ability, $targetModel){
         return $this->authorize($ability, $targetModel);

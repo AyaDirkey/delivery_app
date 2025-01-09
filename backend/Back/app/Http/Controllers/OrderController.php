@@ -17,7 +17,6 @@ use App\Models\BreakTable;
 
 class OrderController extends APIController
 {
-
     public function index(Request $request)
     {
         if ($request->user()->tokenCan(Abilities::ADMIN)) {
@@ -30,7 +29,7 @@ class OrderController extends APIController
         }
         $orders = Order::with(['user', 'location'])
             ->Where('user_id', $request->user()->id)
-            ->orderBy('created_at','desc')
+            ->orderBy('created_at', 'desc')
             ->paginate(10);
 
         return $this->ok(
@@ -38,9 +37,9 @@ class OrderController extends APIController
             $orders
         );
     }
-
-    public function driverIndex(DriverIndexOrderRequest $request){
-        $orders = Order::with(['user','location','breakTable.product','breakTable.product.images'])
+    public function driverIndex(DriverIndexOrderRequest $request)
+    {
+        $orders = Order::with(['user', 'location', 'breakTable.product', 'breakTable.product.images'])
             ->where('status', '=', 'Pending')
             ->get();
         return $this->ok(
@@ -50,7 +49,7 @@ class OrderController extends APIController
     }
     public function show(ShowOrderRequest $request)
     {
-        $order = Order::with(['user','location','breakTable.product','breakTable.product.images'])
+        $order = Order::with(['user', 'location', 'breakTable.product', 'breakTable.product.images'])
             ->firstWhere('id', $request->id);
         return $this->ok(
             __('order details sent'),
@@ -59,15 +58,15 @@ class OrderController extends APIController
             ]
         );
     }
-
     public function store(StoreOrderRequest $request)
     {
-        if(!is_null($request->id)){
+        if (!is_null($request->id)) {
             $order = Order::find($request->id);
-            if($order->status != 'pending'){
+            if ($order->status != 'pending') {
                 return $this->error(
                     'order is already on the way',
-                    1);
+                    1
+                );
             }
             self::updateCancel($request->id);
         }
@@ -93,11 +92,8 @@ class OrderController extends APIController
             $order
         );
     }
-
-
     public function cancel(CancelOrderRequest $request)
     {
-
         $order = Order::with('relations')->find('id', $request->id);
 
         $this->cancelBookedProducts($order->relations);
@@ -109,9 +105,6 @@ class OrderController extends APIController
             $message
         );
     }
-
-
-
     public function updateOrderStatus(UpdateOrderStatusRequest $request)
     {
         $order = Order::firstWhere('id', $request->id);
@@ -127,9 +120,9 @@ class OrderController extends APIController
             $order
         );
     }
-
-    protected function updateCancel($id){
-    $order = Order::with('relations')->firstWhere('id', $id);
+    protected function updateCancel($id)
+    {
+        $order = Order::with('relations')->firstWhere('id', $id);
 
         $this->cancelBookedProducts($order->relations);
 
@@ -140,10 +133,10 @@ class OrderController extends APIController
             $message
         );
     }
-
-    public function pick(PickOrderRequest $request){
+    public function pick(PickOrderRequest $request)
+    {
         $order = Order::find($request->id);
-        if($order['status'] != 'pending'){
+        if ($order['status'] != 'pending') {
             return $this->error(
                 'someone picked this order',
                 0
@@ -151,7 +144,7 @@ class OrderController extends APIController
         }
         $order->status = 'delivering';
         $order->save();
-        $request->user()->delivering=$order->id;
+        $request->user()->delivering = $order->id;
         $request->user()->save();
         return $this->ok(
             'order picked',

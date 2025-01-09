@@ -44,7 +44,6 @@ class AuthController extends APIController
             ]
         );
     }
-
     public function emailLogin(EmailLoginUserRequest $request){
         $attributes = $request->validate($request->rules());
 
@@ -70,16 +69,12 @@ class AuthController extends APIController
             ]
         );
     }
-
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
         Auth::logout();
         return $this->message(__("logout succesfully"));
     }
-
-
-
     public function register(RegisterUserRequest $request)
     {
         $attributes = $request->validate($request->rules());
@@ -102,7 +97,6 @@ class AuthController extends APIController
             ]
         );
     }
-
     public function resendCode(ResendCodeRequest $request){
         $otp=Rand(10000,99999);
         $user=User::firstWhere('id',$request->user()->id);
@@ -111,7 +105,6 @@ class AuthController extends APIController
         $user->notify(new EmailVerificationNotification($otp));
         return $this->message(__('a new verification code is sent'));
     }
-
     public function verify(VerifyAccountRequest $request){
         // Verify OTP 
         if ($request->otp == $request->user()->otp) { 
@@ -133,7 +126,6 @@ class AuthController extends APIController
             );
         }
     }
-    
     public function resetPasswordCode(ResetPasswordCodeRequest $request){
         $otp=Rand(10000,99999);
         $user=User::firstWhere('email',$request->email);
@@ -142,7 +134,6 @@ class AuthController extends APIController
         $user->notify(new EmailVerificationNotification($otp));
         return $this->message(__('a verification code is sent'));
     }
-
     public function resetPassword(ResetPasswordRequest $request){
         $user=User::firstWhere('email',$request->email);
         if($user->password_otp!=$request->otp){

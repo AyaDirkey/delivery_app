@@ -17,11 +17,8 @@ class CategoryController extends APIController
             $categories
         );
     }
-
-
     public function show(ShowCategoryRequest $request)
     {
-
         $category = Category::where('id', '=', $request->id)->with('images')->get()[0];
 
         $user_id = $this->checkUserID($request);
@@ -41,13 +38,7 @@ class CategoryController extends APIController
                 'products' => $products,
             ]
         );
-
-
     }
-
-
-
-
     public function store(StoreCategoryRequest $request)
     {
         $attributes = $request->validate($request->rules());

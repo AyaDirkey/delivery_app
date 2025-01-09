@@ -12,19 +12,15 @@ class ShopController extends APIController
     public function index()
     {
         $shops = Shop::with(['images','location'])->paginate(10);
-
         return $this->ok(
             __('shops sent'),
             $shops
         );
     }
-
-
     public function show(ShowShopRequest $request)
     {
         $shop = Shop::with(['images','location'])
             ->find($request->id);
-
         $user_id = $this->checkUserID($request);
         $products = Product::with(['images', 'category', 'shop'])
             ->where('shop_id', '=', $request->id)
@@ -42,10 +38,7 @@ class ShopController extends APIController
                 'products' => $products,
             ]
         );
-
     }
-
-
     public function store(StoreShopRequest $request)
     {
         $attributes = $request->validate($request->rules());
@@ -62,5 +55,4 @@ class ShopController extends APIController
             ]
         );
     }
-
 }
