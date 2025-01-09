@@ -17,7 +17,8 @@ class Order extends Model
         'total_price',
         'location_id',
         'user_id',
-        'pay_method'
+        'pay_method',
+        'driver_id'
     ];
 
     protected $hidden = [
@@ -30,6 +31,10 @@ class Order extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    public function driver()
+    {
+        return $this->belongsTo(User::class, 'driver_id');
+    }
     public function location()
     {
         return $this->belongsTo(Location::class, 'location_id');

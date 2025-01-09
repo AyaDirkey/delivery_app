@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Driver;
 
+use App\Permissions\Abilities;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PickOrderRequest extends FormRequest
@@ -11,7 +12,7 @@ class PickOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->delivering==0;
+        return $this->user()->tokenCan(Abilities::DRIVER);
     }
 
     /**

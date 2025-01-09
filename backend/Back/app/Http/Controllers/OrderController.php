@@ -7,6 +7,7 @@ use App\Http\Requests\Orders\CancelOrderRequest;
 use App\Http\Requests\Orders\ShowOrderRequest;
 use App\Http\Requests\Orders\StoreOrderRequest;
 use App\Http\Requests\Orders\UpdateOrderStatusRequest;
+use App\Http\Requests\ShowAcceptedOrdersRequest;
 use App\Models\Location;
 use App\Permissions\Abilities;
 use App\Services\FirebaseService;
@@ -39,7 +40,7 @@ class OrderController extends APIController
     }
     public function driverIndex(DriverIndexOrderRequest $request)
     {
-        $orders = Order::with(['user', 'location', 'breakTable.product', 'breakTable.product.images'])
+        $orders = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
             ->where('status', '=', 'Pending')
             ->get();
         return $this->ok(
@@ -49,13 +50,22 @@ class OrderController extends APIController
     }
     public function show(ShowOrderRequest $request)
     {
-        $order = Order::with(['user', 'location', 'breakTable.product', 'breakTable.product.images'])
+        $order = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
             ->firstWhere('id', $request->id);
         return $this->ok(
             __('order details sent'),
             [
                 'order' => $order,
             ]
+        );
+    }
+    public function showAcceptedOrders(ShowAcceptedOrdersRequest $request){
+        $orders = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
+            ->where('driver_id', '=', $request->user()->id)
+            ->get();
+        return $this->ok(
+            'driver orders sent',
+            $orders
         );
     }
     public function store(StoreOrderRequest $request)
@@ -135,7 +145,8 @@ class OrderController extends APIController
     }
     public function pick(PickOrderRequest $request)
     {
-        $order = Order::find($request->id);
+        $order = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
+            ->find($request->id);
         if ($order['status'] != 'pending') {
             return $this->error(
                 'someone picked this order',
@@ -143,9 +154,8 @@ class OrderController extends APIController
             );
         }
         $order->status = 'delivering';
+        $order->driver_id = $request->user()->id;
         $order->save();
-        $request->user()->delivering = $order->id;
-        $request->user()->save();
         return $this->ok(
             'order picked',
             $order
