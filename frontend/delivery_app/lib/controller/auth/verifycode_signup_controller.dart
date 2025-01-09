@@ -5,6 +5,7 @@ import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/auth/veriftcode_signup.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class VerifyCodeControllerSignup extends GetxController {
   checkCode(String verificationCode);
@@ -26,7 +27,7 @@ class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {
       verificationCode, 
       "${await appServices.getToken()}"
     );
-    print("=============================== Controller $response ");
+    developer.log("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if(statusRequest == StatusRequest.success){
         if(response["status"] == 200){
@@ -43,11 +44,6 @@ class VerifyCodeControllerSignupImp extends VerifyCodeControllerSignup {
     @override
   goToSuccessSignUp() {
     Get.offAllNamed(AppRoute.successSignup);
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
   }
 
 }

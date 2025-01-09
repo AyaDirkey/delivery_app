@@ -7,6 +7,7 @@ import 'package:frontend/data/datasource/static/remote/home/order.dart';
 import 'package:frontend/data/model/orders_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class OrderDetailsController extends GetxController {
   showOrder();
@@ -29,7 +30,7 @@ class OrderDetailsControllerImp extends OrderDetailsController {
     update();
     var response = await orderData.showOrder(
         orderModel!.id!, "${await appServices.getToken()}");
-    print("=============================== Controller $response ");
+    developer.log("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {
@@ -63,7 +64,7 @@ class OrderDetailsControllerImp extends OrderDetailsController {
     update();
     var response = await orderData.cancelOrder(
         orderModel!.id!, "${await appServices.getToken()}");
-    print("=============================== Controller $response ");
+    developer.log("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {

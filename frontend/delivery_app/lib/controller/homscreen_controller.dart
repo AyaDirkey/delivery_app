@@ -15,7 +15,7 @@ abstract class HomeScreenController extends GetxController {
 class HomeScreenControllerImp extends HomeScreenController {
   int currentPage = 0;
   AppServices appServices = Get.find();
-  bool isDriver = false;
+  bool? isDriver;
 
   List<BottomAppBarModel> bottomAppBarListUser = [
     BottomAppBarModel(
@@ -82,18 +82,18 @@ class HomeScreenControllerImp extends HomeScreenController {
 
   @override
   void onInit() {
-    if (isDriver) {
+    String? type = appServices.sharedPreference.getString("type");
+    if(type == "D"){
+      isDriver = true;
+    }
+    else {
+      isDriver = false;  
+    }
+    if (isDriver!) {
       bottomAppBarList = bottomAppBarListDriver;
     } else {
       bottomAppBarList = bottomAppBarListUser;
     }
-    // String? type = appServices.sharedPreference.getString("type");
-    // if(type == "U"){
-    //   isDriver = false;
-    // }
-    // else if(type == "D"){
-    //   isDriver = true;  
-    // }
     super.onInit();
   }
 }

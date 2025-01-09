@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/class/statusrequest.dart';
 import 'package:frontend/core/functions/checkinternet.dart';
 import 'package:http/http.dart' as http;
+import 'dart:developer' as developer;
 
 class Crud {
 
@@ -38,7 +39,7 @@ class Crud {
         return const Left(StatusRequest.offlinefaliure);
       }
     }catch(e){
-      print(e);
+      developer.log("Error $e");
       return const Left(StatusRequest.serverException);
     }
   } 
@@ -74,7 +75,7 @@ class Crud {
         return const Left(StatusRequest.offlinefaliure);
       }
     }catch(e){
-      print(e);
+      developer.log("Error $e");
       return const Left(StatusRequest.serverException);
     }
   } 

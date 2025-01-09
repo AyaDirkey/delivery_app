@@ -5,6 +5,7 @@ import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/user.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class FavoriteController extends GetxController{
   getFavorites();
@@ -28,13 +29,13 @@ class FavoriteControllerImp extends FavoriteController {
     statusRequest = StatusRequest.loading;
     update();
     var response = await userData.getFavorites("${await appServices.getToken()}");
-    print("=============================== Controller shops $response ");
+    developer.log("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
       productsList.clear();
       List responseData = response["data"];
       productsList.addAll(responseData.map((element) => ProductModel.fromJson(element)));
-      print(productsList);
+      developer.log("$productsList");
     }
     update(); 
   }
@@ -57,7 +58,7 @@ class FavoriteControllerImp extends FavoriteController {
     update();
     var response = await userData.addFavorite(
       product.id!, "${await appServices.getToken()}");
-    print("=============================== Controller $response ");
+    developer.log("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
       productsList.add(product);
@@ -71,7 +72,7 @@ class FavoriteControllerImp extends FavoriteController {
     update();
     var response = await userData.removeFavorite(
       productid, "${await appServices.getToken()}");
-    print("=============================== Controller $response ");
+    developer.log("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
       productsList.removeWhere((element) => element.id == productid);

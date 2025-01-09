@@ -13,6 +13,7 @@ import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/order.dart';
 import 'package:frontend/data/model/location_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class PaymentPageController extends GetxController {
   validateCard();
@@ -146,7 +147,7 @@ class PaymentPageControllerImp extends PaymentPageController {
     }
     var response = await orderData.storeOrder(orderId, orderProducts,
         locationModel!.toJson(), "credit", "${await appServices.getToken()}");
-    print("=============================== Controller $response ");
+    developer.log("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {

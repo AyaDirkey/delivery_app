@@ -10,6 +10,7 @@ import 'package:frontend/data/datasource/static/remote/home/user.dart';
 import 'package:frontend/data/model/location_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'dart:developer' as developer;
 
 abstract class EditAccountController extends GetxController {
   initialData();
@@ -82,7 +83,7 @@ class EditAccountControllerImp extends EditAccountController {
           locationModel?.toJson(), 
           imagefile,
           "${await appServices.getToken()}");
-      debugPrint("=============================== Controller $response ");
+      developer.log("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if (statusRequest == StatusRequest.success) {
         if (response["status"] == 200) {

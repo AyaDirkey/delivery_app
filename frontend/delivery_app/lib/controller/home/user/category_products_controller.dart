@@ -7,6 +7,7 @@ import 'package:frontend/data/model/categories_model.dart';
 import 'package:frontend/data/model/page_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class CategoryProductsController extends GetxController {
   initialData();
@@ -45,7 +46,7 @@ class CategoryProductsControllerImp extends CategoryProductsController {
         List responseData = response["data"]["products"]["data"];
         productsList.addAll(
             responseData.map((element) => ProductModel.fromJson(element)));
-        print(productsList);
+        developer.log("$productsList");
       }
       else{
         statusRequest = StatusRequest.failure;

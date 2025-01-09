@@ -6,6 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:http/http.dart' as http;
+import 'dart:developer' as developer;
 
 abstract class ShareloactionController extends GetxController {
   confirmLocation();
@@ -58,10 +59,10 @@ class ShareloactionControllerImp extends ShareloactionController {
          }
         }
       } else {
-        print('Failed to load data: ${response.statusCode}');
+        developer.log('Failed to load data: ${response.statusCode}');
       }
     } catch (e) {
-      print('Error: $e');
+      developer.log('Error: $e');
     }
   }
 
@@ -95,7 +96,7 @@ class ShareloactionControllerImp extends ShareloactionController {
       currentLocation = currentLatln;
       update();
     } catch (e) {
-      print(e);
+      developer.log("$e");
     }
   }
 
@@ -156,7 +157,7 @@ class ShareloactionControllerImp extends ShareloactionController {
     if (currentLocation != null) {
       await reverseGeocode(
           currentLocation!.latitude, currentLocation!.longitude);
-      print(
+      developer.log(
           "*****City $city *** $street");
 
       Get.back(result: {

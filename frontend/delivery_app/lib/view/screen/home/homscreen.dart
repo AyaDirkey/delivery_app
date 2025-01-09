@@ -13,18 +13,18 @@ class Homscreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     HomeScreenControllerImp controller = Get.put(HomeScreenControllerImp());
-    if (!controller.isDriver) {
+    if (!controller.isDriver!) {
       Get.put(FavoriteControllerImp());
     }
     return GetBuilder<HomeScreenControllerImp>(
       builder: (controller) => Scaffold(
         backgroundColor: AppColor.background,
         floatingActionButton:
-            controller.isDriver ? null : const CustomFloatingActionButton(),
-        floatingActionButtonLocation: controller.isDriver
+            controller.isDriver! ? null : const CustomFloatingActionButton(),
+        floatingActionButtonLocation: controller.isDriver!
             ? null
             : FloatingActionButtonLocation.centerDocked,
-        bottomNavigationBar: controller.isDriver
+        bottomNavigationBar: controller.isDriver!
             ? const CustomButtomappbarDriver()
             : const CustomBottomAppBarHome(),
         body: controller.bottomAppBarList

@@ -99,10 +99,11 @@ class ProductDetailsControllerImp extends ProductDetailsController {
   Future<void> addToCart() async {
     String? cart = appServices.sharedPreference.getString("cart");
     if (cart == null) {
+      cart = jsonEncode({"data": []});
       appServices.sharedPreference
-          .setString('cart', jsonEncode({"data": []}));
+          .setString('cart', cart);
     }
-    Map cartJson = jsonDecode(cart!);
+    Map cartJson = jsonDecode(cart);
     if (cartJson['data'].length != 0) {
       for (int i = 0; i < cartJson['data'].length; i++) {
         // Here edit instead of name, id

@@ -5,6 +5,7 @@ import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/order.dart';
 import 'package:frontend/data/model/orders_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class OrdersPageController extends GetxController{
   getOrders();
@@ -24,14 +25,13 @@ class OrdersPageControllerImp extends OrdersPageController {
     statusRequest = StatusRequest.loading;
     update();
     var response = await orderData.getOrders("${await appServices.getToken()}");
-    print("=============================== Controller shops $response ");
+    developer.log("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if(statusRequest == StatusRequest.success){
       if(response["status"] == 200){
         ordersList.clear();
         List responseData = response["data"]["data"];
         ordersList.addAll(responseData.map((element) => OrdersModel.fromJson(element)));
-        print(ordersList);
       }
       else{
         statusRequest = StatusRequest.failure;

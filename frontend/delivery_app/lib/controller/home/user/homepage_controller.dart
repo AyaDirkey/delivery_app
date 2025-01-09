@@ -9,6 +9,7 @@ import 'package:frontend/data/model/page_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class HomePageController extends GetxController {
   initialData();
@@ -20,7 +21,6 @@ abstract class HomePageController extends GetxController {
   changeSearchType(int type);
   goToShopDetailsPage(int index);
   goToPage(String url);
-  _scrollListener();
 }
 
 class HomePageControllerImp extends HomePageController {
@@ -101,7 +101,6 @@ class HomePageControllerImp extends HomePageController {
       }
       categoryPageModel = PageModel.fromJson(response["data"]);
       categoriesList.addAll(response["data"]["data"]);
-      print(categoriesList);
     } else {}
     
     isLoadingMoreCategories = false;
@@ -130,7 +129,7 @@ class HomePageControllerImp extends HomePageController {
     var response = await userData.search(
         "${searchController?.text}", "${await appServices.getToken()}",
         url: url);
-    print("=============================== Controller search $response ");
+    developer.log("=============================== Controller search $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {
@@ -181,7 +180,6 @@ class HomePageControllerImp extends HomePageController {
     update();
   }
 
-  @override
   _scrollListener() {
     if (categoryScrollController.position.pixels ==
         categoryScrollController.position.maxScrollExtent) {

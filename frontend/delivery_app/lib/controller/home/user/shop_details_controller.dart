@@ -7,6 +7,7 @@ import 'package:frontend/data/model/page_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:frontend/data/model/shop_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class ShopDetailsController extends GetxController {
   getProducts();
@@ -51,7 +52,7 @@ class ShopDetailsControllerImp extends ShopDetailsController {
     update();
     var response =
         await shopsData.showShop(shopId!, "${await appServices.getToken()}", url: url);
-    print("=============================== Controller shops $response ");
+    developer.log("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {

@@ -9,6 +9,7 @@ import 'package:frontend/data/datasource/static/remote/home/order.dart';
 import 'package:frontend/data/model/location_model.dart';
 import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
+import 'dart:developer' as developer;
 
 abstract class CheckoutController extends GetxController {
   initialData();
@@ -48,7 +49,7 @@ class CheckoutControllerImp extends CheckoutController {
     }
     var response = await orderData.storeOrder(orderId, orderProducts,
         location!.toJson(), paymentMethod!, "${await appServices.getToken()}");
-    print("=============================== Controller $response ");
+    developer.log("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {

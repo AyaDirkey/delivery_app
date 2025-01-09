@@ -7,7 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:frontend/firebase_options.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'dart:developer' as developer;
 
 
 class AppServices extends GetxService {
@@ -31,7 +31,7 @@ class AppServices extends GetxService {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
     await messaging.requestPermission();
     String? fcmToken = await messaging.getToken();
-    print(fcmToken);
+    developer.log("FCM TOKEN $fcmToken");
     FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
     FirebaseMessaging.onMessage.listen((RemoteMessage message){
       // show local notification
