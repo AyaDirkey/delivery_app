@@ -25,22 +25,24 @@ class EditAccountPage extends StatelessWidget {
               customProfilePicture: Stack(
                 children: [
                   //image
-                  CustomProfilePicture(
-                    image: controller.profilePicture,
-                    name: controller.firstName!,
-                    radius: 80,
-                    onLongPress: () {
-                      confirmDialog(
-                          "Are you sure you want to delete your picture?", () {
-                        controller.deleteProfilePicture();
-                        Get.back();
-                      });
-                    },
-                    imagefile: controller.imagefile,
+                  Center(
+                    child: CustomProfilePicture(
+                      image: controller.profilePicture,
+                      name: controller.firstName!,
+                      radius: 60,
+                      onLongPress: () {
+                        confirmDialog(
+                            "Are you sure you want to delete your picture?", () {
+                          controller.deleteProfilePicture();
+                          Get.back();
+                        });
+                      },
+                      imagefile: controller.imagefile,
+                    ),
                   ),
                   Positioned(
-                    bottom: 10,
-                    right: 10,
+                    bottom: 0,
+                    right: 0,
                     child: InkWell(
                       onTap: () {
                         controller.pickImage();

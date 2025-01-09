@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/bottom_appbar_model.dart';
 import 'package:frontend/view/screen/home/driver/pending_orders_page.dart';
 import 'package:frontend/view/screen/home/shared/account/accountpage.dart';
@@ -13,8 +14,8 @@ abstract class HomeScreenController extends GetxController {
 
 class HomeScreenControllerImp extends HomeScreenController {
   int currentPage = 0;
-
-  bool isDriver = true;
+  AppServices appServices = Get.find();
+  bool isDriver = false;
 
   List<BottomAppBarModel> bottomAppBarListUser = [
     BottomAppBarModel(
@@ -86,6 +87,13 @@ class HomeScreenControllerImp extends HomeScreenController {
     } else {
       bottomAppBarList = bottomAppBarListUser;
     }
+    // String? type = appServices.sharedPreference.getString("type");
+    // if(type == "U"){
+    //   isDriver = false;
+    // }
+    // else if(type == "D"){
+    //   isDriver = true;  
+    // }
     super.onInit();
   }
 }

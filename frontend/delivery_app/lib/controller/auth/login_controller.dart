@@ -91,6 +91,8 @@ class LoginControllerImp extends LoginController {
               .setString("email", response['data']['user']['email']);
           appServices.sharedPreference
               .setString("number", response['data']['user']['number']);
+          appServices.sharedPreference
+              .setString("type", response['data']['user']['type']);
           
           if (response['data']['user']['location_id'] != null) {
             appServices.sharedPreference

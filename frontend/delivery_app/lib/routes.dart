@@ -4,7 +4,7 @@ import 'package:frontend/view/screen/auth/login.dart';
 import 'package:frontend/view/screen/auth/success_signup.dart';
 import 'package:frontend/view/screen/auth/verifycode_signup.dart';
 import 'package:frontend/view/screen/home/shared/account/edit_account_page.dart';
-import 'package:frontend/view/screen/home/cartPage.dart';
+import 'package:frontend/view/screen/home/user/cartpage.dart';
 import 'package:frontend/view/screen/home/user/checkoutpage.dart';
 import 'package:frontend/view/screen/home/user/homepage/shop_details_page.dart';
 import 'package:frontend/view/screen/home/homscreen.dart';

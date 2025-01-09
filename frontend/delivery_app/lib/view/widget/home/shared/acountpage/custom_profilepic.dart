@@ -56,7 +56,10 @@ class CustomProfilePicture extends StatelessWidget {
                     color: AppColor.whitePrimaryColor,
                     borderRadius: BorderRadius.circular(100),
                   ),
-                  child: Center(
+                  child: Container(
+                    margin: Directionality.of(context) == TextDirection.rtl
+                        ? EdgeInsets.only(top: radius/3)
+                        : null,
                     child: Text(
                       name[0].toUpperCase(),
                       style: TextStyle(
@@ -64,7 +67,7 @@ class CustomProfilePicture extends StatelessWidget {
                           color: AppColor.primaryColor,
                           fontWeight: FontWeight.bold,
                           shadows: [
-                            appBoxShadow(offset: 1)
+                            appBoxShadow(offset: radius/30)
                           ]),
                     ),
                   ),

@@ -24,7 +24,7 @@ class PendingOrdersPage extends StatelessWidget {
                 children: [
                   CustomDriverAppbar(
                     name: "${controller.name}",
-                    profilePicture: controller.profilePicture!,
+                    profilePicture: controller.profilePicture,
                     onPressedNotification: () {},
                   ),
                   CustomeTitle(title: "${controller.ordersList.length} ${"drv1".tr}"),
