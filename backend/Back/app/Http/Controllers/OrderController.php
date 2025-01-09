@@ -1,6 +1,8 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Driver\DriverIndexOrderRequest;
+use App\Http\Requests\Driver\PickOrderRequest;
 use App\Http\Requests\Orders\CancelOrderRequest;
 use App\Http\Requests\Orders\ShowOrderRequest;
 use App\Http\Requests\Orders\StoreOrderRequest;
@@ -28,6 +30,7 @@ class OrderController extends APIController
         }
         $orders = Order::with(['user', 'location'])
             ->Where('user_id', $request->user()->id)
+            ->orderBy('created_at','desc')
             ->paginate(10);
 
         return $this->ok(
@@ -36,22 +39,19 @@ class OrderController extends APIController
         );
     }
 
+    public function driverIndex(DriverIndexOrderRequest $request){
+        $orders = Order::with(['user','location','breakTable.product','breakTable.product.images'])
+            ->where('status', '=', 'Pending')
+            ->get();
+        return $this->ok(
+            'pending orders sent',
+            $orders
+        );
+    }
     public function show(ShowOrderRequest $request)
     {
-        $order = Order::with(['user','location','breakTable.product','breakTable.product.images'])->firstWhere('id', $request->id);
-
-        // $products = $order->breakTable->map(function ($break) {
-        //     return [
-        //         'product_id' => $break->product->id,
-        //         'name' => $break->product->name,
-        //         'quantity' => $break->quantity,
-        //         'price' => $break->price,
-        //     ];
-        // });
-
-        // $order->products = $products;
-        // $order = Order::with(['user', 'location', 'breakTable.products', 'breakTable.products.images'])
-        //     ->firstWhere('id', $request->id);
+        $order = Order::with(['user','location','breakTable.product','breakTable.product.images'])
+            ->firstWhere('id', $request->id);
         return $this->ok(
             __('order details sent'),
             [
@@ -63,6 +63,12 @@ class OrderController extends APIController
     public function store(StoreOrderRequest $request)
     {
         if(!is_null($request->id)){
+            $order = Order::find($request->id);
+            if($order->status != 'pending'){
+                return $this->error(
+                    'order is already on the way',
+                    1);
+            }
             self::updateCancel($request->id);
         }
         $check = $this->checkQuantity($request->products);
@@ -92,7 +98,7 @@ class OrderController extends APIController
     public function cancel(CancelOrderRequest $request)
     {
 
-        $order = Order::with('relations')->firstWhere('id', $request->id);
+        $order = Order::with('relations')->find('id', $request->id);
 
         $this->cancelBookedProducts($order->relations);
 
@@ -132,6 +138,24 @@ class OrderController extends APIController
 
         return $this->message(
             $message
+        );
+    }
+
+    public function pick(PickOrderRequest $request){
+        $order = Order::find($request->id);
+        if($order['status'] != 'pending'){
+            return $this->error(
+                'someone picked this order',
+                0
+            );
+        }
+        $order->status = 'delivering';
+        $order->save();
+        $request->user()->delivering=$order->id;
+        $request->user()->save();
+        return $this->ok(
+            'order picked',
+            $order
         );
     }
 }

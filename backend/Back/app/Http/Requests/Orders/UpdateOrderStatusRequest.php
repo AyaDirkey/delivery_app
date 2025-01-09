@@ -16,7 +16,7 @@ class UpdateOrderStatusRequest extends FormRequest
         $order = Order::firstWhere('id', $this->id);
         if ($order->status == "Delivered")
             return false;
-        return $this->user()->tokenCan(Abilities::ADMIN);
+        return $this->user()->tokenCan(Abilities::DRIVER);
     }
 
     /**
@@ -28,7 +28,7 @@ class UpdateOrderStatusRequest extends FormRequest
     {
         return [
             'id' => ['required', 'exists:orders,id'],
-            'status' => ['required', 'in:Pending|Delivering|Delivered']
+            'status' => ['required', 'in:Pending,Delivering,Delivered']
         ];
     }
 }

@@ -21,7 +21,8 @@ return new class extends Migration
             $table->string('password_otp')->nullable();
             $table->timestamp('email_verified_at')->nullable(); 
             $table->string('password');
-            $table->boolean('is_admin')->default(false);
+            $table->enum('type',['U', 'A', 'D'])->default('U');
+            $table->integer('delivering')->default(0);
             $table->foreignIdFor(Location::class, 'location_id')->nullable();
             $table->rememberToken();
             $table->timestamps();

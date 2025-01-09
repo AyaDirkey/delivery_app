@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             'last_name' => 'admin',
             'number' => '0000000000',
             'password' => Hash::make('admin123'),
-            'is_admin' => true
+            'type' => 'A'
         ]);
         // \App\Models\User::factory()->create([
         //     'name' => 'Test User',

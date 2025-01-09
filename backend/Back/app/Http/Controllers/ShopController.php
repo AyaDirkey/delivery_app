@@ -11,7 +11,7 @@ class ShopController extends APIController
 {
     public function index()
     {
-        $shops = Shop::with('images')->paginate(10);
+        $shops = Shop::with(['images','location'])->paginate(10);
 
         return $this->ok(
             __('shops sent'),
@@ -22,7 +22,8 @@ class ShopController extends APIController
 
     public function show(ShowShopRequest $request)
     {
-        $shop = Shop::where('id', '=', $request->id)->with('images')->get()[0];
+        $shop = Shop::with(['images','location'])
+            ->find($request->id);
 
         $user_id = $this->checkUserID($request);
         $products = Product::with(['images', 'category', 'shop'])
@@ -48,6 +49,8 @@ class ShopController extends APIController
     public function store(StoreShopRequest $request)
     {
         $attributes = $request->validate($request->rules());
+        $attributes['location_id'] = $this->location(json_decode($request->location, true));
+
         $shop = Shop::create($attributes);
         $images = $this->addImages($request->images, 'shop_id', $shop->id, 'shops');
 

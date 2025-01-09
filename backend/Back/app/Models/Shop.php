@@ -14,6 +14,7 @@ class Shop extends Model
         'description',
         'arabic_name',
         'arabic_description',
+        'location_id'
     ];
 
     protected $hidden = [
@@ -29,5 +30,10 @@ class Shop extends Model
     public function images()
     {
         return $this->hasMany(Image::class, 'shop_id');
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(Location::class, 'location_id');
     }
 }

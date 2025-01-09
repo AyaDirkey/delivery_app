@@ -35,6 +35,7 @@ class RegisterUserRequest extends FormRequest
             'number' => ['required', 'string', 'min:10', 'max:10', 'unique:users,number'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
+            'fcm_token' => ['sometimes', 'string']
         ];
     }
 

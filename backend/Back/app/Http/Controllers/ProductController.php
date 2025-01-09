@@ -87,7 +87,7 @@ class ProductController extends APIController
         $this->removeImages('product_id', $request->id);
         $this->addImages($request->images, 'product_id', $request->id, 'products');
         Product::where('id', $request->id)->update($attributes);
-        $product = Product::firstWhere('id', '=', $request->id);
+        $product = Product::find($request->id);
         return $this->ok(
             __('product updated successfully'),
             $product

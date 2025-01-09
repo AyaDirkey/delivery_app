@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SearchRequest;
+use App\Http\Requests\User\AddDriverRequest;
 use App\Http\Requests\User\AddFavouriteRequest;
 use App\Http\Requests\User\RemoveFavouriteRequest;
 use App\Models\User;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\BreakTable;
 use Illuminate\Http\Request;
 use App\Http\Requests\User\UserUpdateRequest;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends APIController
 {
@@ -30,8 +32,10 @@ class UserController extends APIController
 
         $attributes = $request->validate($request->rules());
         $attributes['location_id'] = $this->location(json_decode($request->location, true));
-        $this->removeImages('user_id', $request->user()->id);
-        $this->addImages($request->image, 'user_id', $request->user()->id, 'users');
+        if(!is_null($request->images)){
+            $this->removeImages('user_id', $request->user()->id);
+            $this->addImages($request->image, 'user_id', $request->user()->id, 'users');
+        }
         User::where('id', $request->user()->id)->update($attributes);
         $user = User::with(['location','images'])
             ->firstWhere($request->id);
@@ -116,6 +120,19 @@ class UserController extends APIController
                 'products' => $products,
                 'shops' => $shops
             ]
+        );
+    }
+
+    public function addDriver(AddDriverRequest $request){
+        $attributes = $request->validate($request->rules());
+        $attributes['type'] = 'D';
+        $attributes['password'] = Hash::make($attributes['password']);
+        $user = User::create($attributes);
+        $user->email_verified_at = now();
+        $user->save();
+        return $this->ok(
+            'driver added successfully',
+            $user
         );
     }
 }

@@ -20,8 +20,7 @@ class AuthController extends APIController
 {
     public function numberLogin(NumberLoginUserRequest $request)
     {
-        $attributes['number']= $request->number;
-        $attributes['password']= $request->password;
+        $attributes = $request->validate($request->rules());
 
         if (!Auth::attempt($attributes)) {
             return $this->error(__("Invalid credentials"), 0);
@@ -30,7 +29,7 @@ class AuthController extends APIController
         $user = User::with(['images','location'])
             ->firstWhere('number', $attributes['number']);
         $user->fcm_token=$request->fcm_token;
-
+        $user->save();
         $abilities = Abilities::getAbilities($user);
         return $this->ok(
             __("login succesfully"),
@@ -47,8 +46,7 @@ class AuthController extends APIController
     }
 
     public function emailLogin(EmailLoginUserRequest $request){
-        $attributes['email']= $request->email;
-        $attributes['password']= $request->password;
+        $attributes = $request->validate($request->rules());
 
         if (!Auth::attempt($attributes)) {
             return $this->error(__("Invalid credentials"), 0);
@@ -56,6 +54,7 @@ class AuthController extends APIController
 
         $user = User::firstWhere('email', $attributes['email']);
         $user->fcm_token=$request->fcm_token;
+        $user->save();
         $abilities = Abilities::getAbilities($user);
         return $this->ok(
             __("login succesfully"),

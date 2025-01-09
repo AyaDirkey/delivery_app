@@ -24,6 +24,7 @@ class UserFactory extends Factory
             'number' => '093' . $this->faker->numerify('#######'),
             'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             'otp' => null,
+            'type' => array_column(['U', 'D'],array_rand(['U', 'D']))
         ];
     }
 

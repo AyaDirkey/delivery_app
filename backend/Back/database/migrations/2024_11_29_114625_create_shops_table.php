@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-
+use App\Models\Location;
 return new class extends Migration
 {
     /**
@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('description');
             $table->string('arabic_name');
             $table->text('arabic_description');
+            $table->foreignIdFor(Location::class, 'location_id')->nullable();
             $table->timestamps();
         });
     }
