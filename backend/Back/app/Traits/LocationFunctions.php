@@ -13,10 +13,13 @@ trait LocationFunctions
         if (is_null($attributes)) {
             return null;
         }
-        $location = Location::firstOrCreate(
+        $location = Location::whereAll(
             ['longitude', 'latitude', 'city', 'street'],
             $attributes
         );
+        if(is_null($location)){
+            $location = Location::create($attributes);
+        }
         return $location->id;
     }
 }
