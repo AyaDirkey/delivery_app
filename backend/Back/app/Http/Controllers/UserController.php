@@ -30,7 +30,7 @@ class UserController extends APIController
 
         $attributes = $request->validate($request->rules());
         $attributes['location_id'] = $this->location(json_decode($request->location, true));
-        if(!is_null($request->images)){
+        if(!is_null($request->image)){
             $this->removeImages('user_id', $request->user()->id);
             $this->addImages($request->image, 'user_id', $request->user()->id, 'users');
         }
