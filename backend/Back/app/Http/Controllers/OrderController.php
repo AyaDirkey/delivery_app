@@ -44,13 +44,8 @@ class OrderController extends APIController
             'user',
             'driver',
             'location',
-            'products' => function ($query) {
-                $query->join('shops', 'products.shop_id', '=', 'shops.id')
-                    ->orderBy('shops.name')
-                    ->select('products.*');
-            },
-            'products.images',
-            'products.shop'
+            'breakTable.product.images',
+            'breakTable.product.shop'
         ])
             ->where('status', '=', 'Pending')
             ->get();
@@ -65,13 +60,8 @@ class OrderController extends APIController
             'user',
             'driver',
             'location',
-            'products' => function ($query) {
-                $query->join('shops', 'products.shop_id', '=', 'shops.id')
-                    ->orderBy('shops.name')
-                    ->select('products.*');
-            },
-            'products.images',
-            'products.shop'
+            'breakTable.product.images',
+            'breakTable.product.shop'
         ])
             ->firstWhere('id', $request->id);
         return $this->ok(
@@ -87,13 +77,8 @@ class OrderController extends APIController
             'user',
             'driver',
             'location',
-            'products' => function ($query) {
-                $query->join('shops', 'products.shop_id', '=', 'shops.id')
-                    ->orderBy('shops.name')
-                    ->select('products.*');
-            },
-            'products.images',
-            'products.shop'
+            'breakTable.product.images',
+            'breakTable.product.shop'
         ])
             ->where('driver_id', '=', $request->user()->id)
             ->get();
@@ -183,13 +168,8 @@ class OrderController extends APIController
             'user',
             'driver',
             'location',
-            'products' => function ($query) {
-                $query->join('shops', 'products.shop_id', '=', 'shops.id')
-                    ->orderBy('shops.name')
-                    ->select('products.*');
-            },
-            'products.images',
-            'products.shop'
+            'breakTable.product.images',
+            'breakTable.product.shop'
         ])
             ->find($request->id);
         if ($order['status'] != 'pending') {

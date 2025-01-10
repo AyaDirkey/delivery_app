@@ -42,7 +42,11 @@ class Order extends Model
 
     public function breakTable()
     {
-        return $this->hasMany(BreakTable::class, 'order_id');
+        return $this->hasMany(BreakTable::class, 'order_id')
+            ->orderBy(
+                Product::select('shop_id')
+                    ->whereColumn('products.id', 'break_tables.product_id')
+            );
     }
 
     public function relations()
