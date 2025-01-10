@@ -20,6 +20,10 @@ class ShowOrderRequest extends FormRequest
         if ($order->user_id == $this->user()->id) {
             return true;
         }
+        if($this->user()->tokenCan(Abilities::DRIVER)){
+            if($order->status=='pending')return true;
+            if($order->driver_id == $this->user()->id)return true;
+        }
         return false;
     }
 
