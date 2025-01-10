@@ -35,10 +35,10 @@ class OrderDetailsControllerImp extends OrderDetailsController {
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {
         productsList.clear();
-        List responseData = response["data"]["order"]["products"];
+        List responseData = response["data"]["order"]["break_table"];
         productsList.addAll(
             responseData.map((element) {
-              ProductModel productModel = ProductModel.fromJson(element);
+              ProductModel productModel = ProductModel.fromJson(element["product"]);
               productModel.demandedQuantity = element["quantity"];
               productModel.orderPrice = element["product_price"]?.toDouble();
               productModel.totalPrice = productModel.demandedQuantity! * productModel.finalPrice!;

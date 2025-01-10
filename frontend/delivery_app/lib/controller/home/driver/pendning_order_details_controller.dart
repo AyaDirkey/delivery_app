@@ -1,4 +1,5 @@
 import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/functions/get_dialog.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/order.dart';
@@ -63,23 +64,19 @@ class PendningOrderDetailsControllerImp extends PendningOrderDetailsController {
   acceptOrder() async {
     statusRequest = StatusRequest.loading;
     update();
-    var response = await orderData.showOrder(
+    var response = await orderData.pickOrder(
         orderModel!.id!, "${await appServices.getToken()}");
     developer.log("=============================== Controller $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {
-        productsList.clear();
-        List responseData = response["data"]["order"]["break_table"];
-        productsList.addAll(responseData.map((element) {
-          ProductModel productModel = ProductModel.fromJson(element["product"]);
-          productModel.demandedQuantity = element["quantity"];
-          productModel.orderPrice = element["product_price"]?.toDouble();
-          productModel.totalPrice =
-              productModel.demandedQuantity! * productModel.finalPrice!;
-          return productModel;
-        }));
-      } else {
+        Get.back(result: true);
+      } 
+      else if(response["status"] == 0){
+        await warningDialog("Sorry another driver already picked this order.");
+        Get.back(result: true);
+      }
+      else {
         statusRequest = StatusRequest.failure;
       }
     }

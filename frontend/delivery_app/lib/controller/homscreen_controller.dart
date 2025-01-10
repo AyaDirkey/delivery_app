@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/bottom_appbar_model.dart';
+import 'package:frontend/view/screen/home/driver/delivering_orders_page.dart';
 import 'package:frontend/view/screen/home/driver/pending_orders_page.dart';
 import 'package:frontend/view/screen/home/shared/account/accountpage.dart';
 import 'package:frontend/view/screen/home/user/favoritepage.dart';
@@ -56,7 +57,7 @@ class HomeScreenControllerImp extends HomeScreenController {
       title: "ba6",
       icon: Icons.delivery_dining_outlined,
       selectedIcon: Icons.delivery_dining,
-      widget: const AccountPage(),
+      widget: const DeliveringOrdersPage(),
     ),
      BottomAppBarModel(
       title: "ba7",

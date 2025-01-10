@@ -77,15 +77,8 @@ class OrderData {
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
 
-  pickOrder(int id, String token, {String? url}) async{
-    String link = "";
-    if(url != null){
-      link = url;
-    }
-    else{
-      link = AppLink.pickOrder;
-    }
-    var response = await crud.postData(link, {
+  pickOrder(int id, String token) async{
+    var response = await crud.postData(AppLink.pickOrder, {
       'id': id
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);

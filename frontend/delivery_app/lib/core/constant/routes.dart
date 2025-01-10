@@ -27,6 +27,7 @@ class AppRoute {
   static const String orderDetails = "/orderDetails";
   static const String editOrder = "/editOrder";
   static const String pendingOrderDetails = "/pendingOrderDetails";
+  static const String deliveringOrderDetails = "/deliveringOrderDetails";
 
   static const String editAcountPage = "/editAcountPage";
 }

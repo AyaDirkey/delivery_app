@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/home/driver/pending_orders_controller.dart';
+import 'package:frontend/controller/home/driver/delivering_orders_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/refresh_indicator.dart';
@@ -13,11 +13,11 @@ class DeliveringOrdersPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(PendingOrdersControllerImp());
+    Get.put(DeliveringOrdersControllerImp());
     return Scaffold(
         backgroundColor: AppColor.background,
         body: SafeArea(
-          child: GetBuilder<PendingOrdersControllerImp>(builder: (controller) {
+          child: GetBuilder<DeliveringOrdersControllerImp>(builder: (controller) {
             return HandlingDataView(
               statusRequest: controller.statusRequest,
               widget: AppRefreshIndicator(

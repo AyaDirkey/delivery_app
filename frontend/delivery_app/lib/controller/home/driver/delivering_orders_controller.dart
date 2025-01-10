@@ -1,4 +1,5 @@
 import 'package:frontend/core/class/statusrequest.dart';
+import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/functions/handlingdata_controller.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/datasource/static/remote/home/order.dart';
@@ -9,6 +10,7 @@ import 'dart:developer' as developer;
 abstract class DeliveringOrdersController extends GetxController{
   initialData();
   getPendingOrders();
+  goToOrderDetails(int index);
 }
 
 class DeliveringOrdersControllerImp extends DeliveringOrdersController{
@@ -60,5 +62,11 @@ class DeliveringOrdersControllerImp extends DeliveringOrdersController{
       }
     }
     update();
+  }
+  
+  @override
+  goToOrderDetails(int index) {
+    Get.toNamed(AppRoute.deliveringOrderDetails,
+        arguments: {"orderModel": ordersList[index]});
   }
 }

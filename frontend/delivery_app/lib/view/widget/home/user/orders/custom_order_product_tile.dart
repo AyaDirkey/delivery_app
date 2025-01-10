@@ -9,7 +9,8 @@ import 'package:get/get.dart';
 class CustomOrderProductTile extends StatelessWidget {
   final ProductModel productModel;
   final void Function()? onTap;
-  const CustomOrderProductTile({super.key, required this.productModel, this.onTap});
+  const CustomOrderProductTile(
+      {super.key, required this.productModel, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -64,9 +65,10 @@ class CustomOrderProductTile extends StatelessWidget {
                     //quantity
                     Text(
                       "quantity: ${productModel.demandedQuantity}",
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 14
-                      ),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(fontSize: 14),
                     ),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -80,28 +82,29 @@ class CustomOrderProductTile extends StatelessWidget {
                                       productModel.demandedQuantity!),
                                   isBold: true),
                         ),
-                        SizedBox(
-                          width: double.infinity,
-                          child: InkWell(
-                              onTap: onTap,
-                              child: Row(
-                                children: [
-                                  Text(
-                                    "${translateDatabase(productModel.shopModel?.name, productModel.shopModel?.nameAr)}",
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall
-                                        ?.copyWith(fontWeight: FontWeight.bold),
-                                  ),
-                                  if(onTap != null)
-                                  const Icon(
-                                    Icons.arrow_forward_sharp,
-                                    color: AppColor.primaryColor,
-                                    size: 15,
-                                  ),
-                                ],
-                              )),
-                        ),
+                        if (onTap != null)
+                          SizedBox(
+                            width: double.infinity,
+                            child: InkWell(
+                                onTap: onTap,
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      "${translateDatabase(productModel.shopModel?.name, productModel.shopModel?.nameAr)}",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.bold),
+                                    ),
+                                    const Icon(
+                                      Icons.arrow_forward_sharp,
+                                      color: AppColor.primaryColor,
+                                      size: 15,
+                                    ),
+                                  ],
+                                )),
+                          ),
                       ],
                     ),
                   ],
