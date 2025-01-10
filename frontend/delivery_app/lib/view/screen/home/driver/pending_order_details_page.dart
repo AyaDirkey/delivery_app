@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/controller/home/driver/pedning_order_details_controller.dart';
+import 'package:frontend/controller/home/driver/pendning_order_details_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/refresh_indicator.dart';
@@ -12,8 +12,8 @@ class PendingOrderDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(PedningOrderDetailsControllerImp());
-    return GetBuilder<PedningOrderDetailsControllerImp>(builder: (controller) {
+    Get.put(PendningOrderDetailsControllerImp());
+    return GetBuilder<PendningOrderDetailsControllerImp>(builder: (controller) {
       return Scaffold(
         backgroundColor: AppColor.background,
         appBar: AppBar(

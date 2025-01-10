@@ -7,13 +7,13 @@ import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
 import 'dart:developer' as developer;
 
-abstract class PedningOrderDetailsController extends GetxController {
+abstract class PendningOrderDetailsController extends GetxController {
   showOrder();
   declineOrder();
   acceptOrder();
 }
 
-class PedningOrderDetailsControllerImp extends PedningOrderDetailsController {
+class PendningOrderDetailsControllerImp extends PendningOrderDetailsController {
   StatusRequest statusRequest = StatusRequest.none;
   AppServices appServices = Get.find();
   OrderData orderData = OrderData(Get.find());

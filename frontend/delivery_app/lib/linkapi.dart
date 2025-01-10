@@ -34,6 +34,8 @@ class AppLink {
   static const String showOrder = "$orders/show";
   static const String cancelOrder = "$orders/cancel";
   static const String driverIndex = "$orders/driverIndex";
-  static const String showDriverOrders = "$orders/showDriverOrders";
+  static const String showAcceptedOrders = "$orders/showAcceptedOrders";
+  static const String pickOrder = "$orders/pick";
+
 
 }

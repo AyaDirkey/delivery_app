@@ -21,7 +21,7 @@ class OrderData {
    getOrders(String token, {String? url}) async{
      String link = "";
     if(url != null){
-      link += url;
+      link = url;
     }
     else{
       link = AppLink.getOrders;
@@ -34,7 +34,7 @@ class OrderData {
   showOrder(int id, String token, {String? url}) async{
     String link = "";
     if(url != null){
-      link += url;
+      link = url;
     }
     else{
       link = AppLink.showOrder;
@@ -53,14 +53,40 @@ class OrderData {
   }
 
   driverIndex(String token, {String? url}) async{
-     String link = "";
+    String link = "";
     if(url != null){
-      link += url;
+      link = url;
     }
     else{
       link = AppLink.driverIndex;
     }
     var response = await crud.postData(link, {
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
+  showAcceptedOrders(String token, {String? url}) async{
+    String link = "";
+    if(url != null){
+      link = url;
+    }
+    else{
+      link = AppLink.showAcceptedOrders;
+    }
+    var response = await crud.postData(link, {
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
+
+  pickOrder(int id, String token, {String? url}) async{
+    String link = "";
+    if(url != null){
+      link = url;
+    }
+    else{
+      link = AppLink.pickOrder;
+    }
+    var response = await crud.postData(link, {
+      'id': id
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
