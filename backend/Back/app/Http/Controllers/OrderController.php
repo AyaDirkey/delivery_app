@@ -74,7 +74,7 @@ class OrderController extends APIController
     public function showAcceptedOrders(ShowAcceptedOrdersRequest $request)
     {
         $orders = Order::with([
-            'user',
+            'user.images',
             'driver',
             'location',
             'breakTable.product.images',
