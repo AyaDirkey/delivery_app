@@ -7,7 +7,7 @@ use App\Http\Requests\Orders\CancelOrderRequest;
 use App\Http\Requests\Orders\ShowOrderRequest;
 use App\Http\Requests\Orders\StoreOrderRequest;
 use App\Http\Requests\Orders\UpdateOrderStatusRequest;
-use App\Http\Requests\ShowAcceptedOrdersRequest;
+use App\Http\Requests\Driver\ShowAcceptedOrdersRequest;
 use App\Models\Location;
 use App\Permissions\Abilities;
 use App\Services\FirebaseService;
