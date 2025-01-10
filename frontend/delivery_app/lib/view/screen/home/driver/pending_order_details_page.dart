@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/controller/home/driver/pedning_order_details_controller.dart';
+import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/refresh_indicator.dart';
+import 'package:frontend/view/widget/home/driver/custom_order_driver_button.dart';
+import 'package:frontend/view/widget/home/user/orders/custom_order_product_tile.dart';
 import 'package:get/get.dart';
 
 class PendingOrderDetailsPage extends StatelessWidget {
@@ -7,14 +12,58 @@ class PendingOrderDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColor.background,
-      appBar: AppBar(
-        title: Text("check2".tr),
-      ),
-      body: ListView(
-        
-      ),
-    );
+    Get.put(PedningOrderDetailsControllerImp());
+    return GetBuilder<PedningOrderDetailsControllerImp>(builder: (controller) {
+      return Scaffold(
+        backgroundColor: AppColor.background,
+        appBar: AppBar(
+            backgroundColor: AppColor.background,
+            centerTitle: true,
+            title: Text("check2".tr),
+            titleTextStyle: Theme.of(context).textTheme.titleLarge),
+        body: AppRefreshIndicator(
+          onRefresh: () => controller.showOrder(),
+          child: HandlingDataView(
+              statusRequest: controller.statusRequest,
+              widget: ListView(
+                padding: const EdgeInsets.all(15),
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      CustomOrderDriverButton(
+                        text: "Decline",
+                        color: AppColor.redColor,
+                        width: 150,
+                        onPressed: () {
+                          controller.declineOrder();
+                        },
+                      ),
+                      CustomOrderDriverButton(
+                        text: "Accept",
+                        color: AppColor.greenColor,
+                        width: 150,
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  ...List.generate(
+                    controller.productsList.length,
+                    (index) {
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 20),
+                        child: CustomOrderProductTile(
+                            productModel: controller.productsList[index]),
+                      );
+                    },
+                  )
+                ],
+              )),
+        ),
+      );
+    });
   }
 }

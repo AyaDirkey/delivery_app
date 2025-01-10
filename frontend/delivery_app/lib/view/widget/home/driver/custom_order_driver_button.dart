@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/shared/box_shadow.dart';
 
 class CustomOrderDriverButton extends StatelessWidget {
   final String text;
@@ -21,7 +22,7 @@ class CustomOrderDriverButton extends StatelessWidget {
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: color,
-          // boxShadow: [appBoxShadow()]
+          boxShadow: [appBoxShadow()]
       ),
       child: MaterialButton(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

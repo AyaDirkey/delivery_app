@@ -3,6 +3,7 @@ import 'package:frontend/controller/home/user/orders/orderspage_controller.dart'
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/box_shadow.dart';
+import 'package:frontend/core/shared/refresh_indicator.dart';
 import 'package:frontend/view/widget/home/user/orders/custom_order_tile.dart';
 import 'package:get/get.dart';
 
@@ -13,9 +14,7 @@ class OrdersPage extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(OrdersPageControllerImp());
     return GetBuilder<OrdersPageControllerImp>(
-        builder: (controller) => RefreshIndicator(
-            backgroundColor: AppColor.white,
-            color: AppColor.primaryColor,
+        builder: (controller) => AppRefreshIndicator( 
             onRefresh: () => controller.getOrders(),
             child: HandlingDataView(
                 statusRequest: controller.statusRequest,

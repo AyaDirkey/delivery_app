@@ -4,6 +4,7 @@ import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/functions/translate_database.dart';
 import 'package:frontend/core/shared/custom_page_navigator.dart';
+import 'package:frontend/core/shared/refresh_indicator.dart';
 import 'package:frontend/view/widget/home/custom_floating_action_button.dart';
 import 'package:frontend/view/widget/home/custome_title.dart';
 import 'package:frontend/view/widget/home/user/homepage/products/products_list.dart';
@@ -26,7 +27,7 @@ class ShopDetailsPage extends StatelessWidget {
             "${translateDatabase(controller.shopDetails.name, controller.shopDetails.nameAr)}"),
         titleTextStyle: Theme.of(context).textTheme.titleLarge,
       ),
-      body: RefreshIndicator(
+      body: AppRefreshIndicator(
         onRefresh: () => controller.getProducts(),
         child: GetBuilder<ShopDetailsControllerImp>(
             builder: (controller) => HandlingDataView(

@@ -8,7 +8,8 @@ import 'package:get/get.dart';
 
 class CustomOrderProductTile extends StatelessWidget {
   final ProductModel productModel;
-  const CustomOrderProductTile({super.key, required this.productModel});
+  final void Function()? onTap;
+  const CustomOrderProductTile({super.key, required this.productModel, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +64,9 @@ class CustomOrderProductTile extends StatelessWidget {
                     //quantity
                     Text(
                       "quantity: ${productModel.demandedQuantity}",
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontSize: 14
+                      ),
                     ),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -80,7 +83,7 @@ class CustomOrderProductTile extends StatelessWidget {
                         SizedBox(
                           width: double.infinity,
                           child: InkWell(
-                              onTap: () {},
+                              onTap: onTap,
                               child: Row(
                                 children: [
                                   Text(
@@ -90,6 +93,7 @@ class CustomOrderProductTile extends StatelessWidget {
                                         .bodySmall
                                         ?.copyWith(fontWeight: FontWeight.bold),
                                   ),
+                                  if(onTap != null)
                                   const Icon(
                                     Icons.arrow_forward_sharp,
                                     color: AppColor.primaryColor,

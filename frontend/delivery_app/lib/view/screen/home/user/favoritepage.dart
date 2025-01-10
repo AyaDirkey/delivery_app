@@ -3,6 +3,7 @@ import 'package:frontend/controller/home/user/favorite_controller.dart';
 import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/box_shadow.dart';
+import 'package:frontend/core/shared/refresh_indicator.dart';
 import 'package:frontend/view/widget/home/user/homepage/products/products_list.dart';
 import 'package:get/get.dart';
 
@@ -13,7 +14,7 @@ class FavoritePage extends StatelessWidget {
   Widget build(BuildContext context) {
     
     return GetBuilder<FavoriteControllerImp>(
-        builder: (controller) => RefreshIndicator(
+        builder: (controller) => AppRefreshIndicator(
               onRefresh: () => controller.getFavorites(),
               child: HandlingDataView(
                   statusRequest: controller.statusRequest,

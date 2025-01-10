@@ -50,7 +50,7 @@ class OrderDetailsAppbar extends GetView<OrderDetailsControllerImp>
         ],
         backgroundColor: AppColor.background,
         centerTitle: true,
-        title: Text("Order Details".tr),
+        title: Text("check2".tr),
         titleTextStyle: Theme.of(context).textTheme.titleLarge);
   }
 

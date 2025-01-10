@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/controller/home/user/orders/order_details_controller.dart';
+import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/home/user/orders/custom_order_product_tile.dart';
 import 'package:frontend/view/widget/home/user/orders/order_details_appbar.dart';
@@ -15,14 +16,16 @@ class OrderDetailsPage extends StatelessWidget {
       builder: (controller) => Scaffold(
           backgroundColor: AppColor.background,
           appBar: const OrderDetailsAppbar(),
-          body: Container(
-            padding: const EdgeInsets.all(15),
-            child: ListView.builder(
+          body: HandlingDataView(
+            statusRequest: controller.statusRequest,
+            widget: ListView.builder(
+              padding: const EdgeInsets.all(15),
               itemCount: controller.productsList.length,
               itemBuilder: (context, index) {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 20),
-                  child: CustomOrderProductTile(productModel: controller.productsList[index]),
+                  child: CustomOrderProductTile(
+                      productModel: controller.productsList[index]),
                 );
               },
             ),

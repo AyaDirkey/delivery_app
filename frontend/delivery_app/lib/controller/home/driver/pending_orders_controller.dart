@@ -42,10 +42,12 @@ class PendingOrdersControllerImp extends PendingOrdersController {
   getPendingOrders({String? url}) async {
     statusRequest = StatusRequest.loading;
     update();
-    var response =
-        await orderData.driverIndex("${await appServices.getToken()}", url: url);
-        developer.log("=============================== Controller shops ${await appServices.getToken()} ");
-    developer.log("=============================== Controller shops $response ");
+    var response = await orderData
+        .driverIndex("${await appServices.getToken()}", url: url);
+    developer.log(
+        "=============================== Controller shops ${await appServices.getToken()} ");
+    developer
+        .log("=============================== Controller shops $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {
@@ -60,11 +62,15 @@ class PendingOrdersControllerImp extends PendingOrdersController {
     }
     update();
   }
-  
+
   @override
-  goToOrderDetails(index) {
-    Get.toNamed(AppRoute.pendingOrderDetails, arguments: {
-      "orderModel": ordersList[index]
-    });
+  goToOrderDetails(index) async {
+    var result = await Get.toNamed(AppRoute.pendingOrderDetails,
+        arguments: {"orderModel": ordersList[index]});
+
+    if (result == true) {
+      ordersList.removeAt(index);
+      update();
+    }
   }
 }
