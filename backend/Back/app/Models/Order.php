@@ -49,4 +49,8 @@ class Order extends Model
     {
         return $this->hasMany(BreakTable::class, 'order_id');
     }
+
+    public function products(){
+        return $this->hasManyThrough(Product::class, BreakTable::class,'order_id','id','id','product_id');
+    }
 }

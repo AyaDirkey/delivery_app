@@ -40,7 +40,18 @@ class OrderController extends APIController
     }
     public function driverIndex(DriverIndexOrderRequest $request)
     {
-        $orders = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
+        $orders = Order::with([
+            'user',
+            'driver',
+            'location',
+            'products' => function ($query) {
+                $query->join('shops', 'products.shop_id', '=', 'shops.id')
+                    ->orderBy('shops.name')
+                    ->select('products.*');
+            },
+            'products.images',
+            'products.shop'
+        ])
             ->where('status', '=', 'Pending')
             ->get();
         return $this->ok(
@@ -50,7 +61,18 @@ class OrderController extends APIController
     }
     public function show(ShowOrderRequest $request)
     {
-        $order = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
+        $order = Order::with([
+            'user',
+            'driver',
+            'location',
+            'products' => function ($query) {
+                $query->join('shops', 'products.shop_id', '=', 'shops.id')
+                    ->orderBy('shops.name')
+                    ->select('products.*');
+            },
+            'products.images',
+            'products.shop'
+        ])
             ->firstWhere('id', $request->id);
         return $this->ok(
             __('order details sent'),
@@ -59,8 +81,20 @@ class OrderController extends APIController
             ]
         );
     }
-    public function showAcceptedOrders(ShowAcceptedOrdersRequest $request){
-        $orders = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
+    public function showAcceptedOrders(ShowAcceptedOrdersRequest $request)
+    {
+        $orders = Order::with([
+            'user',
+            'driver',
+            'location',
+            'products' => function ($query) {
+                $query->join('shops', 'products.shop_id', '=', 'shops.id')
+                    ->orderBy('shops.name')
+                    ->select('products.*');
+            },
+            'products.images',
+            'products.shop'
+        ])
             ->where('driver_id', '=', $request->user()->id)
             ->get();
         return $this->ok(
@@ -145,7 +179,18 @@ class OrderController extends APIController
     }
     public function pick(PickOrderRequest $request)
     {
-        $order = Order::with(['user', 'driver', 'location', 'breakTable.product', 'breakTable.product.images'])
+        $order = Order::with([
+            'user',
+            'driver',
+            'location',
+            'products' => function ($query) {
+                $query->join('shops', 'products.shop_id', '=', 'shops.id')
+                    ->orderBy('shops.name')
+                    ->select('products.*');
+            },
+            'products.images',
+            'products.shop'
+        ])
             ->find($request->id);
         if ($order['status'] != 'pending') {
             return $this->error(
