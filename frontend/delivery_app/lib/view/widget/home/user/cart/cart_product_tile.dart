@@ -102,13 +102,15 @@ class CartProductTile extends StatelessWidget {
                                   onTap: onTap,
                                   child: Row(
                                     children: [
-                                      Text(
-                                        "${translateDatabase(productModel.shopModel?.name, productModel.shopModel?.nameAr)}",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                                fontWeight: FontWeight.bold),
+                                      Expanded(
+                                        child: Text(
+                                          "${translateDatabase(productModel.shopModel?.name, productModel.shopModel?.nameAr)}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  fontWeight: FontWeight.bold),
+                                        ),
                                       ),
                                       const Icon(
                                         Icons.arrow_forward_sharp,
