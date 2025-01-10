@@ -8,7 +8,8 @@ import 'package:get/get.dart';
 
 class OrderDriverTile extends StatelessWidget {
   final OrdersModel ordersModel;
-  const OrderDriverTile({super.key, required this.ordersModel});
+  final void Function()? onDetailsPressed;
+  const OrderDriverTile({super.key, required this.ordersModel, this.onDetailsPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +86,7 @@ class OrderDriverTile extends StatelessWidget {
                       margin: const EdgeInsets.only(top: 10),
                       child: CustomOrderDriverButton(
                             text: "drv2".tr,
-                            onPressed: () {},
+                            onPressed: onDetailsPressed,
                             color: AppColor.primaryColor,
                             width: 100,
                           ),

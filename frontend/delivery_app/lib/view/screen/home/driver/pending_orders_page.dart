@@ -29,7 +29,12 @@ class PendingOrdersPage extends StatelessWidget {
                   ),
                   CustomeTitle(title: "${controller.ordersList.length} ${"drv1".tr}"),
                   ...List.generate(controller.ordersList.length, (index) {
-                    return OrderDriverTile(ordersModel: controller.ordersList[index]);
+                    return OrderDriverTile(
+                      ordersModel: controller.ordersList[index],
+                      onDetailsPressed: (){
+                        controller.goToOrderDetails(index);
+                      },
+                    );
                   })
                 ],
               ),

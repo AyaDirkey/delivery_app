@@ -51,4 +51,17 @@ class OrderData {
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
+
+  driverIndex(String token, {String? url}) async{
+     String link = "";
+    if(url != null){
+      link += url;
+    }
+    else{
+      link = AppLink.driverIndex;
+    }
+    var response = await crud.postData(link, {
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
 }
