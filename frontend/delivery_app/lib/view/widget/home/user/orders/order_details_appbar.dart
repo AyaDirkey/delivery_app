@@ -12,7 +12,7 @@ class OrderDetailsAppbar extends GetView<OrderDetailsControllerImp>
   Widget build(BuildContext context) {
     return AppBar(
         actions: [
-          if (controller.orderModel!.status == "pending")
+          if (controller.orderModel!.status == "0")
             PopupMenuButton<String>(
                 color: AppColor.background,
                 onSelected: (value) {

@@ -33,19 +33,19 @@ class CustomOrderTile extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        "${orderModel.status?.tr} ",
+                        "order_status${orderModel.status}".tr,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: orderModel.status == "delivering"
+                            color: orderModel.status == "1"
                                 ? AppColor.blueColor
-                                : orderModel.status == "pending"
+                                : orderModel.status == "0"
                                     ? AppColor.primaryColor
-                                    : orderModel.status == "delivered"
+                                    : orderModel.status == "2"
                                         ? AppColor.greenColor
                                         : null,
                             fontWeight: FontWeight.bold),
                       ),
                       Visibility(
-                        visible: orderModel.status == "delivered",
+                        visible: orderModel.status == "2",
                         child: const Icon(
                           Icons.check_circle_outline,
                           color: AppColor.greenColor,
@@ -53,7 +53,7 @@ class CustomOrderTile extends StatelessWidget {
                         )
                       ),
                       Visibility(
-                        visible: orderModel.status == "delivering",
+                        visible: orderModel.status == "1",
                         child: const Icon(
                           Icons.delivery_dining_sharp,
                           color: AppColor.blueColor,
@@ -65,7 +65,7 @@ class CustomOrderTile extends StatelessWidget {
                 ),
                 CustomOrderTileColumn(
                   icon: Icons.date_range,
-                  title: orderModel.status == "delivered"
+                  title: orderModel.status == "2"
                   ? "orders4".tr
                   : "orders3".tr,
                   subtitile: "Feb 16, 2025",

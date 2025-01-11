@@ -159,9 +159,9 @@ class AppTranslation extends Translations {
           "orders8": "",
           "orders9": "",
           "orders10": "",
-          "pending": "Pending",
-          "delivering": "Delivering",
-          "delivered": "Delivered",
+          "order_status0": "Pending",
+          "order_status1": "Delivering",
+          "order_status2": "Delivered",
 
           //bottom app bar
           "ba1": "Home",
