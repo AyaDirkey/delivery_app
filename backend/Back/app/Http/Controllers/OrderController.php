@@ -123,7 +123,7 @@ class OrderController extends APIController
             );
         }
         $attributes['pay_method'] = $request['pay_method'];
-        $attributes['status'] = 'pending';
+        $attributes['status'] = 0;
         $attributes['location_id'] = $this->location($request['location']);
         $attributes['user_id'] = $request->user()->id;
         $attributes['total_price'] = $check['total_price'];
@@ -157,7 +157,7 @@ class OrderController extends APIController
         $order->status = $request->status;
         /// send notification
         $title = 'Order status updated';
-        $body = "your order status is now" . self::STATUSTONAME[$request->status];
+        $body = "your order status is now " . self::STATUSTONAME[$request->status];
 
         $this->firebase->sendNotification($user->fcm_token, $title, $body);
         $order->save();
