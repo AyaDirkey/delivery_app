@@ -11,6 +11,7 @@ import 'package:frontend/view/widget/home/user/homepage/categories/categories_li
 import 'package:get/get.dart';
 
 class HomePage extends StatelessWidget {
+  
   const HomePage({super.key});
 
   @override
@@ -44,8 +45,11 @@ class HomePage extends StatelessWidget {
                         onChanged: (value) {
                           controller.checkSearch(value);
                         },
-                        onPressedNotification: () {},
+                        onPressedNotification: () {
+                          controller.goToNotificationPage();
+                        },
                         searchcontroller: controller.searchController!,
+                        notificationCount: controller.newNotificationCount ?? 0,
                       ),
                       !controller.isSearching
                           ? Column(

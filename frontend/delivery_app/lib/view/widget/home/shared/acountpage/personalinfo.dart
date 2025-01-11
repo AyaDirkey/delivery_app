@@ -38,7 +38,7 @@ class PersonalInfo extends StatelessWidget {
               },
             ),
           ),
-          AnimatedSize(
+          AnimatedSize( 
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOut,
             child: controller.isLocationExpanded

@@ -48,7 +48,7 @@ class SignUpControllerImp extends SignUpController {
       statusRequest = StatusRequest.loading;
       update();
       var response = await signupData.postdata(firstName.text, lastName.text,
-          email.text, "0${convertNumber(phone.text)}", password.text);
+          email.text, "0${convertNumber(phone.text)}", password.text, "${await FirebaseMessaging.instance.getToken()}");
       developer.log("=============================== Controller $response ");
       statusRequest = handlingData(response);
       if (statusRequest == StatusRequest.success) {

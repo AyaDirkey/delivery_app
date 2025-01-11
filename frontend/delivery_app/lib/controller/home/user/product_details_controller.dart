@@ -95,7 +95,7 @@ class ProductDetailsControllerImp extends ProductDetailsController {
     update();
   }
 
-  @override
+  @override 
   Future<void> addToCart() async {
     String? cart = appServices.sharedPreference.getString("cart");
     if (cart == null) {

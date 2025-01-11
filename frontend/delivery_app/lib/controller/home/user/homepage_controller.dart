@@ -21,6 +21,8 @@ abstract class HomePageController extends GetxController {
   changeSearchType(int type);
   goToShopDetailsPage(int index);
   goToPage(String url);
+  goToNotificationPage();
+  addNewNotification();
 }
 
 class HomePageControllerImp extends HomePageController {
@@ -49,6 +51,15 @@ class HomePageControllerImp extends HomePageController {
   ScrollController categoryScrollController = ScrollController();
   bool isLoadingMoreCategories = false;
 
+  int? newNotificationCount;
+
+  @override
+  addNewNotification(){
+    newNotificationCount ??= 0;
+    newNotificationCount = newNotificationCount! + 1 ;
+    update();
+  }
+
   @override
   checkSearch(value) {
     if (value == "") {
@@ -74,23 +85,24 @@ class HomePageControllerImp extends HomePageController {
     selectedCategory = -1;
     searchController = TextEditingController();
     categoryScrollController.addListener(_scrollListener);
+    newNotificationCount = appServices.sharedPreference.getInt("new_notifications");
+    newNotificationCount ??= 0;
   }
 
   @override
   setSelectedCategory(int index) {
     selectedCategory = index;
-    update(); 
+    update();
   }
 
   @override
   Future<void> getCategories({String? url}) async {
     if (url == null) {
       statusRequest = StatusRequest.loading;
-    }
-    else{
+    } else {
       isLoadingMoreCategories = true;
     }
-    
+
     update();
     var response = await categoriesData.getCategories(url: url);
     //print("=============================== Controller categories $response ");
@@ -102,7 +114,7 @@ class HomePageControllerImp extends HomePageController {
       categoryPageModel = PageModel.fromJson(response["data"]);
       categoriesList.addAll(response["data"]["data"]);
     } else {}
-    
+
     isLoadingMoreCategories = false;
     update();
   }
@@ -122,14 +134,14 @@ class HomePageControllerImp extends HomePageController {
 
   @override
   search({String? url}) async {
-    
-    update(); 
+    update();
     statusRequest = StatusRequest.loading;
     update();
     var response = await userData.search(
         "${searchController?.text}", "${await appServices.getToken()}",
         url: url);
-    developer.log("=============================== Controller search $response ");
+    developer
+        .log("=============================== Controller search $response ");
     statusRequest = handlingData(response);
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {
@@ -188,5 +200,12 @@ class HomePageControllerImp extends HomePageController {
         getCategories(url: categoryPageModel?.nextPageUrl); // Load next page
       }
     }
+  }
+  
+  @override
+  goToNotificationPage() async{
+    Get.toNamed(AppRoute.notificationPage);
+    newNotificationCount = 0;
+    update();
   }
 }

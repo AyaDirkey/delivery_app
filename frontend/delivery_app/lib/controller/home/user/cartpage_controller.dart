@@ -124,7 +124,7 @@ class CartpageControllerImp extends CartPageController {
   
   @override
   editCart() async{
-    List dataList = [];
+    List dataList = []; 
     floatingActionButtonController.setProductsCount(productsList.length);
     dataList.addAll(productsList.map((element) => element.toJson()));
     String cart = jsonEncode({"data" : dataList});

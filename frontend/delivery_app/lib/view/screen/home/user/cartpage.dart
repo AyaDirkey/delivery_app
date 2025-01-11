@@ -43,7 +43,7 @@ class Cartpage extends StatelessWidget {
                             controller.productsList[index];
                         return Container(
                           margin: const EdgeInsets.only(bottom: 30),
-                          child: Dismissible(
+                          child: Dismissible( 
                             key: Key("${productModel.id}"),
                             direction: DismissDirection.endToStart,
                             onDismissed: (direction) {

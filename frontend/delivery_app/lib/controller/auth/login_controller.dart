@@ -70,9 +70,9 @@ class LoginControllerImp extends LoginController {
       var response;
       if (loginMethod == "phone") {
         response = await loginData.postdataPhone(
-            "0${convertNumber(phone.text)}", password.text);
+            "0${convertNumber(phone.text)}", password.text,"${await FirebaseMessaging.instance.getToken()}");
       } else if (loginMethod == "email") {
-        response = await loginData.postdataEmail(email.text, password.text);
+        response = await loginData.postdataEmail(email.text, password.text, "${await FirebaseMessaging.instance.getToken()}");
       }
 
       developer.log("=============================== Controller $response ");
@@ -81,7 +81,7 @@ class LoginControllerImp extends LoginController {
         if (response["status"] == 200) {
           appServices.sharedPreference
               .setInt("user_id", response['data']['user']['id']);
-          int? userid = appServices.sharedPreference
+          appServices.sharedPreference
               .getInt("user_id");
           appServices.sharedPreference
               .setString("first_name", response['data']['user']['first_name']);
@@ -113,9 +113,6 @@ class LoginControllerImp extends LoginController {
             appServices.sharedPreference.setString("step", "2");
             Get.offNamed(AppRoute.homePage);
           }
-
-          FirebaseMessaging.instance.subscribeToTopic("users");
-          FirebaseMessaging.instance.subscribeToTopic("users$userid");
 
         } else {
           warningDialog(
