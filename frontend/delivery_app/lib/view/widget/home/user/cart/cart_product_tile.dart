@@ -112,11 +112,11 @@ class CartProductTile extends StatelessWidget {
                                                   fontWeight: FontWeight.bold),
                                         ),
                                       ),
-                                      const Icon(
-                                        Icons.arrow_forward_sharp,
-                                        color: AppColor.primaryColor,
-                                        size: 15,
-                                      ),
+                                      // const Icon(
+                                      //   Icons.arrow_forward_sharp,
+                                      //   color: AppColor.primaryColor,
+                                      //   size: 15,
+                                      // ),
                                     ],
                                   )),
                             ),

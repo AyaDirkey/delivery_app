@@ -9,8 +9,9 @@ import 'package:get/get.dart';
 class OrderDriverTile extends StatelessWidget {
   final OrdersModel ordersModel;
   final void Function()? onDetailsPressed;
+  final bool showImage;
   const OrderDriverTile(
-      {super.key, required this.ordersModel, this.onDetailsPressed});
+      {super.key, required this.ordersModel, this.onDetailsPressed, required this.showImage});
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +31,7 @@ class OrderDriverTile extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
+                        if(showImage)
                         Row(
                           children: [
                             CustomProfilePicture(

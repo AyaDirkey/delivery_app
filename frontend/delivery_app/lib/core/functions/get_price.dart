@@ -3,22 +3,16 @@ String getPriceString(double price) {
     double newPrice = price / 1000000;
     String formatted = newPrice.toStringAsFixed(3);
     return '${formatted.replaceAll(RegExp(r"([.]*0+)(?!.*\d)"), '')}M';
-    // if (hasDecimal(newPrice)) {
-    //   return "${newPrice.toStringAsFixed(3)}M";
-    // } 
-    // return "${newPrice.toInt()}M";
     
   }
 
-  // if(price >= 1000){
-  //   return "${price/1000}K";
-  // }
-  return "$price".replaceAll(RegExp(r"([.]*0+)(?!.*\d)"), '');
-  // if (hasDecimal(price)) {
-  //   return "$price";
-  // } else {
-  //   return "${price.toInt()}";
-  // }
+  //to add commas after every 3 digits
+  RegExp reg = RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))');
+  mathFunc(Match match) => '${match[1]},';
+
+  return "$price"
+      .replaceAll(RegExp(r"([.]*0+)(?!.*\d)"), '')
+      .replaceAllMapped(reg, mathFunc);
 }
 
 // bool hasDecimal(double number) {

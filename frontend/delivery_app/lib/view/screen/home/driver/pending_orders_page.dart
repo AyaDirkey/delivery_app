@@ -37,6 +37,7 @@ class PendingOrdersPage extends StatelessWidget {
                         onDetailsPressed: (){
                           controller.goToOrderDetails(index);
                         },
+                        showImage: false,
                       );
                     })
                   ],

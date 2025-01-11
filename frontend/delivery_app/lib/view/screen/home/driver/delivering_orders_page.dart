@@ -37,6 +37,7 @@ class DeliveringOrdersPage extends StatelessWidget {
                         onDetailsPressed: (){
                           controller.goToOrderDetails(index);
                         },
+                        showImage: true,
                       );
                     })
                   ],

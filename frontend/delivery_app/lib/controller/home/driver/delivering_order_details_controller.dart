@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 abstract class DeliveringOrderDetailsController extends GetxController {
   showOrder();
   makingPhoneCall();
+  orderArrived();
 }
 
 class DeliveringOrderDetailsControllerImp
@@ -63,5 +64,10 @@ class DeliveringOrderDetailsControllerImp
     } catch (e) {
       developer.log("$e");
     }
+  }
+  
+  @override
+  orderArrived() {
+        
   }
 }
