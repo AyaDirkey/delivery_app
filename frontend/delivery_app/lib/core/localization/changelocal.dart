@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/constant/apptheme.dart';
+import 'package:frontend/core/functions/fcm_config.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:get/get.dart';
 
@@ -46,6 +47,8 @@ class LocaleController extends GetxController {
   
   @override
   void onInit() {
+    fcmConfig();
+    requestPermissionNotification();
     String? sharedpreflang = appServices.sharedPreference.getString("language");
     if(sharedpreflang == "ar"){
       language = const Locale("ar");

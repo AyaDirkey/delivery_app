@@ -39,7 +39,7 @@ class AppServices extends GetxService {
     });
     return this;
   }
-
+ 
   static Future<void> handleBackgroundMessage(RemoteMessage message) async{
   }
 }
