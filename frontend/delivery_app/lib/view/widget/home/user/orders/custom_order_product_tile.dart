@@ -21,20 +21,21 @@ class CustomOrderProductTile extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         color: AppColor.tileColor,
         child: Padding(
-          padding: const EdgeInsets.all(7),
+          padding: const EdgeInsets.all(10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        AppColor.lightGray,
-                        AppColor.white,
-                      ]),
-                  borderRadius: BorderRadius.circular(10)),
-              height: 120,
-              width: 120,
+              color: AppColor.transparentdark,
+                  // gradient: const LinearGradient(
+                  //     begin: Alignment.topLeft,
+                  //     end: Alignment.bottomRight,
+                  //     colors: [
+                  //       AppColor.lightGray,
+                  //       AppColor.white,
+                  //     ]),
+                  borderRadius: BorderRadius.circular(20 - 10)),
+              height: 100,
+              width: 100,
               child:
                   productModel.images != null && productModel.images!.isNotEmpty
                       ? Image.network(
@@ -49,40 +50,59 @@ class CustomOrderProductTile extends StatelessWidget {
             ),
             Expanded(
               child: Container(
+                height: 100,
                 margin: const EdgeInsets.symmetric(horizontal: 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     //Product name
-                    Text(
-                      "${translateDatabase(productModel.name, productModel.nameAr)}",
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
+                    Expanded(
+                      flex: 2,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "${translateDatabase(productModel.name, productModel.nameAr)}",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                    fontWeight: FontWeight.bold, fontSize: 16),
+                          ),
+                          //quantity
+                          Text(
+                            "quantity: ${productModel.demandedQuantity}",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(fontSize: 14),
+                          ),
+                        ],
+                      ),
                     ),
-                    //quantity
-                    Text(
-                      "quantity: ${productModel.demandedQuantity}",
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyMedium
-                          ?.copyWith(fontSize: 14),
+
+                    Expanded(
+                      flex: 1,
+                      child: CustomPrice(
+                          price: (productModel.orderPrice! *
+                              productModel.demandedQuantity!),
+                          isBold: true),
                     ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.only(top: 10),
-                          child: //product price
-                              CustomPrice(
-                                  price: (productModel.orderPrice! *
-                                      productModel.demandedQuantity!),
-                                  isBold: true),
-                        ),
-                        if (onTap != null)
+
+                    if (onTap != null)
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            // margin: const EdgeInsets.only(top: 10),
+                            child: //product price
+                                CustomPrice(
+                                    price: (productModel.orderPrice! *
+                                        productModel.demandedQuantity!),
+                                    isBold: true),
+                          ),
                           SizedBox(
                             width: double.infinity,
                             child: InkWell(
@@ -105,8 +125,8 @@ class CustomOrderProductTile extends StatelessWidget {
                                   ],
                                 )),
                           ),
-                      ],
-                    ),
+                        ],
+                      ),
                   ],
                 ),
               ),

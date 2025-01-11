@@ -9,7 +9,8 @@ import 'package:get/get.dart';
 class OrderDriverTile extends StatelessWidget {
   final OrdersModel ordersModel;
   final void Function()? onDetailsPressed;
-  const OrderDriverTile({super.key, required this.ordersModel, this.onDetailsPressed});
+  const OrderDriverTile(
+      {super.key, required this.ordersModel, this.onDetailsPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -77,19 +78,20 @@ class OrderDriverTile extends StatelessWidget {
                       margin: const EdgeInsets.only(top: 10),
                       child: Text(
                           "${ordersModel.locationModel?.city} ${ordersModel.locationModel?.street}",
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontSize: 14
-                          )),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(fontSize: 14)),
                     ),
                     Container(
                       alignment: Alignment.bottomRight,
                       margin: const EdgeInsets.only(top: 10),
                       child: CustomOrderDriverButton(
-                            text: "drv2".tr,
-                            onPressed: onDetailsPressed,
-                            color: AppColor.primaryColor,
-                            width: 100,
-                          ),
+                          text: "drv2".tr,
+                          onPressed: onDetailsPressed,
+                          color: AppColor.primaryColor,
+                          width: 100,
+                          padding: 15),
                     )
                   ],
                 ))

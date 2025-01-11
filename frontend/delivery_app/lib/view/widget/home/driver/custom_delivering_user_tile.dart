@@ -21,7 +21,7 @@ class CustomDeliveringUserTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: Get.width,
-      padding: const EdgeInsets.all(7),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
           color: AppColor.tileColor,
           borderRadius: BorderRadius.circular(20),
@@ -29,11 +29,15 @@ class CustomDeliveringUserTile extends StatelessWidget {
       child: Column(
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomProfilePicture(
-                  image: orderModel.userModel?.image,
-                  name: "${orderModel.userModel?.firstName}",
-                  radius: 45),
+              Container(
+                alignment: Alignment.topCenter,
+                child: CustomProfilePicture(
+                    image: orderModel.userModel?.image,
+                    name: "${orderModel.userModel?.firstName}",
+                    radius: 40),
+              ),
               Expanded(
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -80,6 +84,7 @@ class CustomDeliveringUserTile extends StatelessWidget {
                     text: "Arrived",
                     onPressed: onPressedArriveButton,
                     isDisabled: false,
+                    padding: 10,
                   ),
                 ),
                 const SizedBox(
@@ -89,7 +94,7 @@ class CustomDeliveringUserTile extends StatelessWidget {
                   width: 70,
                   child: Container(
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(20 - 10),
                         color: AppColor.tileColor,
                         boxShadow: [appBoxShadow()]),
                     child: IconButton(

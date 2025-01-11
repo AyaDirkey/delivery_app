@@ -5,6 +5,8 @@ class AppColor {
   static const Color whitePrimaryColor = Color(0xFFFFD4C6);
 
   static const Color background = Color(0xFFFAF9F6);
+  // static const Color background = Color.fromARGB(255, 255, 246, 243);
+
   static const Color tileColor = Color(0xFFFFFFFF);
   static const Color shadowColor = Color(0xFF000000);
 

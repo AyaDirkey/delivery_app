@@ -6,10 +6,11 @@ class CustomButton extends StatelessWidget {
   final String text;
   final void Function()? onPressed;
   final bool isDisabled;
+  final double? padding;
   const CustomButton(
       {super.key,
       required this.text,
-      required this.onPressed, required this.isDisabled,});
+      required this.onPressed, required this.isDisabled, this.padding,});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class CustomButton extends StatelessWidget {
         boxShadow: [
           appBoxShadow()
         ],
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: padding != null ? BorderRadius.circular(20 - padding!) : BorderRadius.circular(20),
           gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.center,

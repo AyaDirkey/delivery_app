@@ -20,7 +20,9 @@ class UserModel {
     firstName = json['first_name'];
     lastName = json['last_name'];
     number = json['number'];
-    image = json['image']?[0]["path"];
+    if(json['images'] != null && json['images'].isNotEmpty){
+      image = json['images']?[0]["path"];
+    }
   }
 
   Map toJson(){

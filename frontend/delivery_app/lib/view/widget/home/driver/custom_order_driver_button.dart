@@ -7,12 +7,14 @@ class CustomOrderDriverButton extends StatelessWidget {
   final void Function()? onPressed;
   final Color color;
   final double width;
+  final double? padding;
   const CustomOrderDriverButton(
       {super.key,
       required this.text,
       this.onPressed,
       required this.color,
-      required this.width});
+      required this.width,
+      this.padding});
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +22,9 @@ class CustomOrderDriverButton extends StatelessWidget {
       width: width,
       height: 40,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: padding == null ? BorderRadius.circular(20) : BorderRadius.circular(20 - padding!),
           color: color,
-          boxShadow: [appBoxShadow()]
-      ),
+          boxShadow: [appBoxShadow()]),
       child: MaterialButton(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         padding: const EdgeInsets.symmetric(vertical: 10),
