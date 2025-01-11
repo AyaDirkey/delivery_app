@@ -13,9 +13,10 @@ class UpdateOrderStatusRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $order = Order::firstWhere('id', $this->id);
-        if ($order->status == "Delivered")
+        $order = Order::find($this->id);
+        if ($order->status == 3)
             return false;
+        if($order->driver_id != $this->user()->id)return false;
         return $this->user()->tokenCan(Abilities::DRIVER);
     }
 
@@ -28,7 +29,7 @@ class UpdateOrderStatusRequest extends FormRequest
     {
         return [
             'id' => ['required', 'exists:orders,id'],
-            'status' => ['required', 'in:Pending,Delivering,Delivered']
+            'status' => ['required', 'integer', 'in:0,1,2,3']
         ];
     }
 }

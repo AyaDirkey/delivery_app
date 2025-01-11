@@ -20,12 +20,17 @@ use Kreait\Firebase\Messaging\CloudMessage;
 use Notification;
 class OrderController extends APIController
 {
-    protected $messaging;
+    protected $firebase;
+    protected const STATUSTONAME = [
+        0 => 'peding',
+        1 => 'delivering',
+        2 => 'delivered',
+        3 => 'recieved'
+    ];
 
-    public function __construct(){
-        $this->messaging = (new Factory())
-            ->withServiceAccount('/storage/app/firebase/firebase_credentials.json')
-            ->createMessaging();
+    public function __construct(FirebaseService $firebase)
+    {
+        $this->firebase = $firebase;
     }
     public function index(Request $request)
     {
@@ -37,8 +42,9 @@ class OrderController extends APIController
                 $orders
             );
         }
-        $orders = Order::with(['user', 'location'])
-            ->Where('user_id', $request->user()->id)
+        $orders = Order::with(['user', 'location', 'driver'])
+            ->where('user_id', $request->user()->id)
+            ->where('status', '!=', 3)
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -56,7 +62,7 @@ class OrderController extends APIController
             'breakTable.product.images',
             'breakTable.product.shop'
         ])
-            ->where('status', '=', 'Pending')
+            ->where('status', '=', 0)
             ->get();
         return $this->ok(
             'pending orders sent',
@@ -72,7 +78,7 @@ class OrderController extends APIController
             'breakTable.product.images',
             'breakTable.product.shop'
         ])
-            ->firstWhere('id', $request->id);
+            ->find($request->id);
         return $this->ok(
             __('order details sent'),
             [
@@ -90,6 +96,7 @@ class OrderController extends APIController
             'breakTable.product.shop'
         ])
             ->where('driver_id', '=', $request->user()->id)
+            ->where('status', '!=', 3)
             ->get();
         return $this->ok(
             'driver orders sent',
@@ -100,7 +107,7 @@ class OrderController extends APIController
     {
         if (!is_null($request->id)) {
             $order = Order::find($request->id);
-            if ($order->status != 'pending') {
+            if ($order->status != 0) {
                 return $this->error(
                     'order is already on the way',
                     1
@@ -110,7 +117,7 @@ class OrderController extends APIController
         }
         $check = $this->checkQuantity($request->products);
         if (!$check['available']) {
-            return $this->message(
+            return $this->error(
                 __("you're ordering more quantity than available"),
                 0,
             );
@@ -145,18 +152,14 @@ class OrderController extends APIController
     }
     public function updateOrderStatus(UpdateOrderStatusRequest $request)
     {
-        $order = Order::firstWhere('id', $request->id);
-        $user = User::firstWhere('id', $order->user_id);
+        $order = Order::find($request->id);
+        $user = User::find($order->user_id);
         $order->status = $request->status;
         /// send notification
-        //$firebase = new FirebaseService();
         $title = 'Order status updated';
-        $body = "your order status is now" . $request->status;
+        $body = "your order status is now" . self::STATUSTONAME[$request->status];
 
-        $notification = Notification::create($title, $body);
-        $message = CloudMessage::withTarget('token', $user->fcm_token)
-            ->withNotification($notification);
-        $this->messaging->send($message);
+        $this->firebase->sendNotification($user->fcm_token, $title, $body);
         $order->save();
 
         return $this->ok(
@@ -166,7 +169,7 @@ class OrderController extends APIController
     }
     protected function updateCancel($id)
     {
-        $order = Order::with('relations')->firstWhere('id', $id);
+        $order = Order::with('relations')->find($id);
 
         $this->cancelBookedProducts($order->relations);
 
@@ -199,6 +202,27 @@ class OrderController extends APIController
         return $this->ok(
             'order picked',
             $order
+        );
+    }
+
+    public function history(Request $request)
+    {
+        if ($request->user()->type == 'A') {
+            return $this->error('unauthorized', 0);
+        }
+        if ($request->user()->type == 'D') {
+            $orders = Order::where('driver_id', '=', $request->user()->id)
+                ->orderBy('created_at', 'desc')
+                ->paginate(10);
+        } else {
+            $orders = Order::where('user_id', '=', $request->user()->id)
+                ->orderBy('created_at', 'desc')
+                ->paginate(10);
+        }
+
+        return $this->ok(
+            __("User's orders sent successfully"),
+            $orders
         );
     }
 }

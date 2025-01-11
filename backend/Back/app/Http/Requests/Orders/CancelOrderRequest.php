@@ -14,10 +14,9 @@ class CancelOrderRequest extends FormRequest
     {
         if ($this->user()->tokenCan(Abilities::ADMIN))
             return true;
-        $order = Order::firstWhere('id', $this->id);
-        if ($order->status == 'delivering')
-            return false;
-        if ($order->status == 'delivered')
+        $order = Order::find($this->id);
+        if(is_null($order))return true;
+        if ($order->status > 0)
             return false;
         if ($order->user_id != $this->user()->id)
             return false;

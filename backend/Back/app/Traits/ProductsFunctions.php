@@ -11,7 +11,7 @@ trait ProductsFunctions
 {
     protected function checkQuantity($products)
     {
-        $totalPrice = 20;
+        $totalPrice = 20000;
         foreach ($products as $productRequired) {
             $product = Product::firstWhere('id', $productRequired['id']);
             if ($product->quantity < $productRequired['quantity']) {

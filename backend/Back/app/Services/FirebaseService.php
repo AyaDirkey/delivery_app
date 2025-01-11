@@ -2,8 +2,9 @@
 
 namespace App\Services;
 
-use kreait\Firebase\Factory;
-use kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Factory;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
 
 class FirebaseService
 {
@@ -11,18 +12,14 @@ class FirebaseService
 
     public function __construct()
     {
-        $factory = (new Factory)->withServiceAccount(config('services.firebase.credentials'));
-        $this->messaging = $factory->createMessaging();
+        $this->messaging = (new Factory())->withServiceAccount(__DIR__.'/../../storage/app/firebase/firebase_credentials.json')->createMessaging();
     }
 
-    public function sendNotification($deviceToken, $title, $body)
+    public function sendNotification($token, $title, $message)
     {
-        $message = CloudMessage::withTarget('token', $deviceToken)
-            ->withNotification([
-                'title' => $title,
-                'body' => $body,
-            ]);
+        $notification = Notification::create($title, $message);
+        $cloudMessage = CloudMessage::withTarget('token', $token)->withNotification($notification);
 
-        $this->messaging->send($message);
+        return $this->messaging->send($cloudMessage);
     }
 }

@@ -58,4 +58,5 @@ Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController:
     Route::post('/update_order_status', 'updateOrderStatus');
     Route::post('/pick', 'pick');
     Route::post('/showAcceptedOrders', 'showAcceptedOrders');
+    Route::post('/history', 'history');
 });

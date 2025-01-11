@@ -15,7 +15,7 @@ class ShowOrderRequest extends FormRequest
         if ($this->user()->tokenCan(Abilities::ADMIN)) {
             return true;
         }
-        $order = Order::firstWhere('id', '=', $this->id);
+        $order = Order::find($this->id);
         if(is_null($order))return true;
         if ($order->user_id == $this->user()->id) {
             return true;
