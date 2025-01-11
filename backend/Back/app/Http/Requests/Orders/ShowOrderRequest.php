@@ -21,7 +21,7 @@ class ShowOrderRequest extends FormRequest
             return true;
         }
         if($this->user()->tokenCan(Abilities::DRIVER)){
-            if($order->status==0)return true;
+            if($order->status=='0')return true;
             if($order->driver_id == $this->user()->id)return true;
         }
         return false;

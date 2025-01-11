@@ -22,10 +22,10 @@ class OrderController extends APIController
 {
     protected $firebase;
     protected const STATUSTONAME = [
-        0 => 'peding',
-        1 => 'delivering',
-        2 => 'delivered',
-        3 => 'recieved'
+        '0' => 'peding',
+        '1' => 'delivering',
+        '2' => 'delivered',
+        '3' => 'recieved'
     ];
 
     public function __construct(FirebaseService $firebase)
@@ -44,7 +44,7 @@ class OrderController extends APIController
         }
         $orders = Order::with(['user', 'location', 'driver'])
             ->where('user_id', $request->user()->id)
-            ->where('status', '!=', 3)
+            ->where('status', '!=', '3')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -62,7 +62,7 @@ class OrderController extends APIController
             'breakTable.product.images',
             'breakTable.product.shop'
         ])
-            ->where('status', '=', 0)
+            ->where('status', '=', '0')
             ->get();
         return $this->ok(
             'pending orders sent',
@@ -96,7 +96,7 @@ class OrderController extends APIController
             'breakTable.product.shop'
         ])
             ->where('driver_id', '=', $request->user()->id)
-            ->where('status', '!=', 3)
+            ->where('status', '!=', '3')
             ->get();
         return $this->ok(
             'driver orders sent',
@@ -107,7 +107,7 @@ class OrderController extends APIController
     {
         if (!is_null($request->id)) {
             $order = Order::find($request->id);
-            if ($order->status != 0) {
+            if ($order->status != '0') {
                 return $this->error(
                     'order is already on the way',
                     1
@@ -123,7 +123,7 @@ class OrderController extends APIController
             );
         }
         $attributes['pay_method'] = $request['pay_method'];
-        $attributes['status'] = 0;
+        $attributes['status'] = '0';
         $attributes['location_id'] = $this->location($request['location']);
         $attributes['user_id'] = $request->user()->id;
         $attributes['total_price'] = $check['total_price'];
@@ -190,13 +190,13 @@ class OrderController extends APIController
             'breakTable.product.shop'
         ])
             ->find($request->id);
-        if ($order['status'] != 'pending') {
+        if ($order['status'] != '0') {
             return $this->error(
                 'someone picked this order',
                 0
             );
         }
-        $order->status = 'delivering';
+        $order->status = '1';
         $order->driver_id = $request->user()->id;
         $order->save();
         return $this->ok(

@@ -16,11 +16,9 @@ class CancelOrderRequest extends FormRequest
             return true;
         $order = Order::find($this->id);
         if(is_null($order))return true;
-        if ($order->status > 0)
-            return false;
         if ($order->user_id != $this->user()->id)
             return false;
-        return true;
+        return $order->status == '0';
     }
 
     /**
