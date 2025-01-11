@@ -15,9 +15,18 @@ use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\User;
 use App\Models\BreakTable;
-
+use kreait\Firebase\Factory;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Notification;
 class OrderController extends APIController
 {
+    protected $messaging;
+
+    public function __construct(){
+        $this->messaging = (new Factory())
+            ->withServiceAccount('/storage/app/firebase/firebase_credentials.json')
+            ->createMessaging();
+    }
     public function index(Request $request)
     {
         if ($request->user()->tokenCan(Abilities::ADMIN)) {
@@ -140,8 +149,14 @@ class OrderController extends APIController
         $user = User::firstWhere('id', $order->user_id);
         $order->status = $request->status;
         /// send notification
-        $firebase = new FirebaseService();
-        $firebase->sendNotification($user->fcm_token, 'Order status updated', "your order status is now" . $request->status);
+        //$firebase = new FirebaseService();
+        $title = 'Order status updated';
+        $body = "your order status is now" . $request->status;
+
+        $notification = Notification::create($title, $body);
+        $message = CloudMessage::withTarget('token', $user->fcm_token)
+            ->withNotification($notification);
+        $this->messaging->send($message);
         $order->save();
 
         return $this->ok(
