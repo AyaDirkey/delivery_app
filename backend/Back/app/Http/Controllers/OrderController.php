@@ -9,6 +9,7 @@ use App\Http\Requests\Orders\StoreOrderRequest;
 use App\Http\Requests\Orders\UpdateOrderStatusRequest;
 use App\Http\Requests\Driver\ShowAcceptedOrdersRequest;
 use App\Models\Location;
+use App\Notifications\EmailVerificationNotification;
 use App\Permissions\Abilities;
 use App\Services\FirebaseService;
 use Illuminate\Http\Request;
@@ -155,13 +156,15 @@ class OrderController extends APIController
         $order = Order::find($request->id);
         $user = User::find($order->user_id);
         $order->status = $request->status;
-        /// send notification
-        $title = 'Order status updated';
-        $body = "your order status is now " . self::STATUSTONAME[$request->status];
-
-        $this->firebase->sendNotification($user->fcm_token, $title, $body);
         $order->save();
-
+        /// send notification or email
+        $title = 'Order status updated';
+        $body = "your order status is now ";
+        
+        if($user->fcm_token != null)
+            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status]);
+        else
+            $user->notify(new EmailVerificationNotification(self::STATUSTONAME[$request->status],$body,$title));
         return $this->ok(
             __("order status updated successfully"),
             $order

@@ -17,10 +17,10 @@ class EmailVerificationNotification extends Notification
     /**
      * Create a new notification instance.
      */
-    public function __construct($otp)
+    public function __construct($otp, $message = 'Use the code below for verification', $subject = 'OTP verification')
     {
-        $this->message = 'Use the code below for verification';
-        $this->subject = 'OTP verification';
+        $this->message = $message;
+        $this->subject = $subject;
         $this->fromEmail = 'test@gmail.com';
         $this->mailer = 'smtp';
         $this->otp = $otp;
@@ -45,7 +45,7 @@ class EmailVerificationNotification extends Notification
                     ->mailer($this->mailer)
                     ->subject($this->subject)
                     ->line($this->message)
-                    ->line('code: ' . $this->otp);
+                    ->line($this->otp);
     }
 
     /**

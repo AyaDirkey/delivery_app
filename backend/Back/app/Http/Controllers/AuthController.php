@@ -72,6 +72,9 @@ class AuthController extends APIController
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
+        $user=User::find($request->user()->id);
+        $user->fcm_token=null;
+        $user->save();
         Auth::logout();
         return $this->message(__("logout succesfully"));
     }
@@ -102,7 +105,7 @@ class AuthController extends APIController
         $user=User::firstWhere('id',$request->user()->id);
         $user->otp=$otp;
         $user->save();
-        $user->notify(new EmailVerificationNotification($otp));
+        $user->notify(new EmailVerificationNotification('code: ' . $otp));
         return $this->message(__('a new verification code is sent'));
     }
     public function verify(VerifyAccountRequest $request){
@@ -131,7 +134,7 @@ class AuthController extends APIController
         $user=User::firstWhere('email',$request->email);
         $user->password_otp=$otp;
         $user->save();
-        $user->notify(new EmailVerificationNotification($otp));
+        $user->notify(new EmailVerificationNotification('code: ' . $otp));
         return $this->message(__('a verification code is sent'));
     }
     public function resetPassword(ResetPasswordRequest $request){
