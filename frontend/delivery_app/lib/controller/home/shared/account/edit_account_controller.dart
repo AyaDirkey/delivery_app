@@ -80,7 +80,7 @@ class EditAccountControllerImp extends EditAccountController {
       var response = await userData.updateProfile(
           firstNameController!.text,
           lastNameController!.text,
-          locationModel?.toJson(), 
+          locationModel?.toJson(),
           imagefile,
           "${await appServices.getToken()}");
       developer.log("=============================== Controller $response ");
@@ -91,41 +91,42 @@ class EditAccountControllerImp extends EditAccountController {
               .setString("first_name", response["data"]["first_name"]);
           appServices.sharedPreference
               .setString("last_name", response["data"]["last_name"]);
-          if(response["data"]["location"] != null){
+          if (response["data"]["location"] != null) {
+            appServices.sharedPreference.setString(
+                "location", jsonEncode(response["data"]["location"]));
+          }
+          if (response["data"]["images"].isNotEmpty) {
             appServices.sharedPreference
-              .setString("location", jsonEncode(response["data"]["location"]));
+                .setString("image", response["data"]["images"][0]["path"]);
           }
-          if(response["data"]["images"].isNotEmpty){
-             appServices.sharedPreference
-              .setString("image", response["data"]["images"][0]["path"]);
-          }
-            Get.back(result: true);
-          }
-        
-        } else {
-          statusRequest = StatusRequest.failure;
+          Get.back(result: true);
         }
-      
+      } else {
+        statusRequest = StatusRequest.failure;
+      }
     }
   }
 
   @override
   Future<void> pickImage() async {
     // Pick an image from the gallery
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    try {
+      final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
 
-    if (image != null) {
-      imagefile = File(image.path); 
-    }
+      if (image != null) {
+        imagefile = File(image.path);
+      }
+    } catch (_) {}
+
     update();
   }
-  
+
   @override
-void dispose() {
-  firstNameController?.dispose();
-  lastNameController?.dispose();
-  super.dispose();
-}
+  void dispose() {
+    firstNameController?.dispose();
+    lastNameController?.dispose();
+    super.dispose();
+  }
 
   @override
   deleteProfilePicture() {

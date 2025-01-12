@@ -13,69 +13,66 @@ class FavoritePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     
-    return GetBuilder<FavoriteControllerImp>(
-        builder: (controller) => AppRefreshIndicator(
-              onRefresh: () => controller.getFavorites(),
-              child: HandlingDataView(
-                  statusRequest: controller.statusRequest,
-                  widget: controller.productsList.isNotEmpty
-                      ? Container(
+    return SafeArea(
+      child: GetBuilder<FavoriteControllerImp>(
+          builder: (controller) => AppRefreshIndicator(
+                onRefresh: () => controller.getFavorites(),
+                child: HandlingDataView(
+                    statusRequest: controller.statusRequest,
+                    widget: controller.productsList.isNotEmpty
+                        ? ListView(
                           padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: ListView(
-                            children: [
-                              //Title
-                              Container(
-                                margin: const EdgeInsets.only(top: 20),
-                                child: Text(
-                                  "fav1".tr,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleLarge
-                                      ?.copyWith(
-                                          color: AppColor.primaryColor,
-                                          fontSize: 30),
+                          children: [
+                            //Title
+                            Text(
+                              "fav1".tr,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleLarge
+                                  ?.copyWith(
+                                      fontSize: 30),
+                            ),
+                            //Description
+                            Container(
+                              margin:
+                                  const EdgeInsets.symmetric(vertical: 10),
+                              child: Text(
+                                "fav2".tr,
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                            ),
+                            ProductsList(
+                                productsList: controller.productsList),
+                          ],
+                        )
+                        : Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  margin: const EdgeInsets.only(bottom: 20),
+                                  padding: const EdgeInsets.all(20),
+                                  decoration: BoxDecoration(
+                                      color: AppColor.background,
+                                      borderRadius: BorderRadius.circular(50),
+                                      boxShadow: [
+                                        appBoxShadow()
+                                      ] // Border color
+                                      ),
+                                  child: const Icon(
+                                    Icons.favorite_border,
+                                    size: 30,
+                                    color: AppColor.gray,
+                                  ),
                                 ),
-                              ),
-                              //Description
-                              Container(
-                                margin:
-                                    const EdgeInsets.symmetric(vertical: 10),
-                                child: Text(
-                                  "fav2".tr,
-                                  style: Theme.of(context).textTheme.bodyMedium,
+                                Text(
+                                  "fav3".tr,
+                                  style: Theme.of(context).textTheme.bodyLarge,
                                 ),
-                              ),
-                              ProductsList(
-                                  productsList: controller.productsList),
-                            ],
-                          ))
-                      : Center(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.only(bottom: 20),
-                                padding: const EdgeInsets.all(20),
-                                decoration: BoxDecoration(
-                                    color: AppColor.background,
-                                    borderRadius: BorderRadius.circular(50),
-                                    boxShadow: [
-                                      appBoxShadow()
-                                    ] // Border color
-                                    ),
-                                child: const Icon(
-                                  Icons.favorite_border,
-                                  size: 30,
-                                  color: AppColor.gray,
-                                ),
-                              ),
-                              Text(
-                                "fav3".tr,
-                                style: Theme.of(context).textTheme.bodyLarge,
-                              ),
-                            ],
-                          ),
-                        )),
-            ));
+                              ],
+                            ),
+                          )),
+              )),
+    );
   }
 }

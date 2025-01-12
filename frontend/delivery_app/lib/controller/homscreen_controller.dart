@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/bottom_appbar_model.dart';
 import 'package:frontend/view/screen/home/driver/delivering_orders_page.dart';
+import 'package:frontend/view/screen/home/driver/map_driver_page.dart';
 import 'package:frontend/view/screen/home/driver/pending_orders_page.dart';
 import 'package:frontend/view/screen/home/shared/account/accountpage.dart';
 import 'package:frontend/view/screen/home/user/favoritepage.dart';
@@ -63,7 +64,7 @@ class HomeScreenControllerImp extends HomeScreenController {
       title: "ba7",
       icon: Icons.location_on_outlined,
       selectedIcon: Icons.location_on,
-      widget: const FavoritePage(),
+      widget: const MapDriverPage(),
     ),
     BottomAppBarModel(
       title: "ba4",

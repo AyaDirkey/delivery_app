@@ -5,7 +5,7 @@ import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/refresh_indicator.dart';
 import 'package:frontend/view/widget/home/custome_title.dart';
 import 'package:frontend/view/widget/home/driver/custom_driver_appbar.dart';
-import 'package:frontend/view/widget/home/driver/order_driver_tile.dart';
+import 'package:frontend/view/widget/home/shared/orders/order_driver_tile.dart';
 import 'package:get/get.dart';
 
 class DeliveringOrdersPage extends StatelessWidget {
@@ -30,7 +30,7 @@ class DeliveringOrdersPage extends StatelessWidget {
                       profilePicture: controller.profilePicture,
                       onPressedNotification: () {},
                     ),
-                    CustomeTitle(title: "${controller.ordersList.length} ${"drv1".tr}"),
+                    CustomeTitle(title: "${controller.ordersList.length} ${"drv3".tr}"),
                     ...List.generate(controller.ordersList.length, (index) {
                       return OrderDriverTile(
                         ordersModel: controller.ordersList[index],
@@ -38,6 +38,7 @@ class DeliveringOrdersPage extends StatelessWidget {
                           controller.goToOrderDetails(index);
                         },
                         showImage: true,
+                        showStatus: false,
                       );
                     })
                   ],

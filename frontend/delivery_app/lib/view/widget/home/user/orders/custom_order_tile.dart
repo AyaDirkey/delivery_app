@@ -19,7 +19,7 @@ class CustomOrderTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           color: AppColor.background,
           boxShadow: [
-            appBoxShadow()
+            appBoxShadow() 
           ]),
       child: Stack(
         children: [

@@ -7,7 +7,7 @@
       return "${date.hour}:${date.minute < 10 ? '0' : ''}${date.minute}";
     }
     // Check if the date is yesterday
-    else if (isSameDay(now.subtract(Duration(days: 1)), date)) {
+    else if (isSameDay(now.subtract(const Duration(days: 1)), date)) {
       return 'Yesterday';
     }
     // For dates in earlier months/years

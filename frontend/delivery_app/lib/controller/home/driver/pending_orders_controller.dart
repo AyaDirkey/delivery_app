@@ -31,7 +31,7 @@ class PendingOrdersControllerImp extends PendingOrdersController {
   }
 
   @override
-  initialData() {
+  initialData() async{
     name =
         "${appServices.sharedPreference.getString("first_name")} ${appServices.sharedPreference.getString("last_name")}";
     profilePicture = appServices.sharedPreference.getString("image");

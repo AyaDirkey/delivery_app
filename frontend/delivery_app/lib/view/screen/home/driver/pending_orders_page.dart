@@ -5,7 +5,7 @@ import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/refresh_indicator.dart';
 import 'package:frontend/view/widget/home/custome_title.dart';
 import 'package:frontend/view/widget/home/driver/custom_driver_appbar.dart';
-import 'package:frontend/view/widget/home/driver/order_driver_tile.dart';
+import 'package:frontend/view/widget/home/shared/orders/order_driver_tile.dart';
 import 'package:get/get.dart';
 
 class PendingOrdersPage extends StatelessWidget {
@@ -21,10 +21,10 @@ class PendingOrdersPage extends StatelessWidget {
             return HandlingDataView(
               statusRequest: controller.statusRequest,
               widget: AppRefreshIndicator(
-                onRefresh: () => controller.getPendingOrders(),
+                onRefresh: () => controller.initialData(),
                 child: ListView(
                   padding: const EdgeInsets.all(15),
-                  children: [
+                  children: [ 
                     CustomDriverAppbar(
                       name: "${controller.name}",
                       profilePicture: controller.profilePicture,

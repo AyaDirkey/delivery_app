@@ -83,4 +83,12 @@ class OrderData {
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
+
+  updateOrderStatus(int id, String status, String token) async{
+    var response = await crud.postData(AppLink.updateOrderStatus, {
+      'id': id,
+      'status': status
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
 }

@@ -7,6 +7,8 @@ class AppLink {
   static const String phoneLogin = "$server/number_login";
   static const String emailLogin = "$server/email_login";
 
+  static const String logout = "$server/logout";
+
   static const String signup = "$server/register";
   static const String verifyCode = "$server/verify";
 
@@ -36,6 +38,5 @@ class AppLink {
   static const String driverIndex = "$orders/driverIndex";
   static const String showAcceptedOrders = "$orders/showAcceptedOrders";
   static const String pickOrder = "$orders/pick";
-
-
+  static const String updateOrderStatus= "$orders/update_order_status";
 }

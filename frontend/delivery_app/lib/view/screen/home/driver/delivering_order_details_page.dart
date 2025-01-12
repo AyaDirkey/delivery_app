@@ -36,7 +36,7 @@ class DeliveringOrderDetailsPage extends StatelessWidget {
                       controller.makingPhoneCall();
                     },
                     onPressedArriveButton: (){
-                      
+                      controller.orderArrived();
                     },
                   ),
                   const SizedBox(

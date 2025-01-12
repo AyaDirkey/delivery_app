@@ -8,6 +8,7 @@ class OrdersModel {
   double? totalPrice;
   LocationModel? locationModel;
   UserModel? userModel;
+  UserModel? driver;
 
   DateTime? created;
   DateTime? modified;
@@ -20,7 +21,8 @@ class OrdersModel {
     this.locationModel,
     this.created,
     this.modified,
-    this.userModel
+    this.userModel,
+    this.driver
     }
   );
 
@@ -32,8 +34,11 @@ class OrdersModel {
     if(json['location'] != null){
       locationModel = LocationModel.fromJson(json['location']);
     }
-     if(json['user'] != null){
+    if(json['user'] != null){
       userModel = UserModel.fromJson(json['user']);
+    }
+    if(json['driver'] != null){
+      driver = UserModel.fromJson(json['driver']);
     }
   }
 
@@ -45,6 +50,7 @@ class OrdersModel {
     data['total_price'] = totalPrice;
     data["location"] = locationModel?.toJson();
     data["user"] = userModel?.toJson();
+     data["driver"] = driver?.toJson();
     return data;
   }
 

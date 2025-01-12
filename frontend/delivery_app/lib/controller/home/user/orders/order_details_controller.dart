@@ -9,10 +9,13 @@ import 'package:frontend/data/model/product_model.dart';
 import 'package:get/get.dart';
 import 'dart:developer' as developer;
 
+import 'package:url_launcher/url_launcher_string.dart';
+
 abstract class OrderDetailsController extends GetxController {
   showOrder();
   cancelOrder();
   goToEditOrder();
+  makingPhoneCall();
 }
 
 class OrderDetailsControllerImp extends OrderDetailsController {
@@ -87,5 +90,14 @@ class OrderDetailsControllerImp extends OrderDetailsController {
       "productsList": productsList,
       "orderModel": orderModel
     });
+  }
+
+  @override
+  makingPhoneCall() async {
+    try {
+      await launchUrlString("tel://${orderModel?.userModel?.number}");
+    } catch (e) {
+      developer.log("$e");
+    }
   }
 }

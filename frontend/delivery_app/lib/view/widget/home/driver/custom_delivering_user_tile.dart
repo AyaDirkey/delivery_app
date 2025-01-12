@@ -81,9 +81,9 @@ class CustomDeliveringUserTile extends StatelessWidget {
               children: [
                 Expanded(
                   child: CustomButton(
-                    text: "Arrived",
+                    text: orderModel.status == "1" ? "arrived".tr : "order_status3".tr, 
                     onPressed: onPressedArriveButton,
-                    isDisabled: false,
+                    isDisabled:  orderModel.status == "3",
                     padding: 10,
                   ),
                 ),

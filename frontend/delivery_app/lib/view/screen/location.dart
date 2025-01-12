@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 class ShareLocation extends StatelessWidget {
   const ShareLocation({super.key});
 
-  @override
+  @override 
   Widget build(BuildContext context) {
     Get.put(ShareloactionControllerImp());
     return Scaffold(

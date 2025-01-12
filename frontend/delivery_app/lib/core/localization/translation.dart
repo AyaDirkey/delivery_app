@@ -147,6 +147,7 @@ class AppTranslation extends Translations {
           "acc8": "Logout",
           "acc9": "Email",
           "acc10": "Are you sure you want to log out?",
+          "acc11": "Are you sure you want to delete your picture?",
 
           //orders
           "orders1": "You haven't made any orders",
@@ -159,9 +160,12 @@ class AppTranslation extends Translations {
           "orders8": "",
           "orders9": "",
           "orders10": "",
+
           "order_status0": "Pending",
           "order_status1": "Delivering",
           "order_status2": "Delivered",
+          "order_status3": "Received",
+          "arrived": "Arrived",
 
           //bottom app bar
           "ba1": "Home",
@@ -173,9 +177,9 @@ class AppTranslation extends Translations {
           "ba7": "Map",
 
           //driver home
-          "drv1": "Orders are pending",
+          "drv1": "orders are pending",
           "drv2": "See details",
-          "drv3": "",
+          "drv3": "orders are being delivered",
           "drv4": "",
         },
 
@@ -321,6 +325,7 @@ class AppTranslation extends Translations {
           "acc8": "تسجيل الخروج",
           "acc9": "البريد",
           "acc10": "هل أنت متأكد من تسجيل الخروج؟",
+          "acc11": "هل أنت واثق من حذف الصورة الشخصية؟",
 
           //orders
           "orders1": "لم تقم بأي طلبات",
@@ -334,9 +339,11 @@ class AppTranslation extends Translations {
           "orders9": "",
           "orders10": "",
 
-          "pending": "قيد الانتظار",
-          "delivering": "يتم التوصيل",
-          "delivered": "تم التوصيل",
+          "order_status0": "قيد الانتظار",
+          "order_status1": "يتم التوصيل",
+          "order_status2": "تم التوصيل",
+          "order_status3": "تم الاستلام",
+          "arrived": "وصلت الطلبية",
 
           //bottom app bar
           "ba1": "رئيسية",
@@ -350,7 +357,7 @@ class AppTranslation extends Translations {
           //driver home
           "drv1": "طلبيات قيد الانتظار",
           "drv2": "تفاصيل",
-          "drv3": "",
+          "drv3": "طلبيات مستلمة",
           "drv4": "",
         }
       };

@@ -29,10 +29,10 @@ class EditAccountPage extends StatelessWidget {
                     child: CustomProfilePicture(
                       image: controller.profilePicture,
                       name: controller.firstName!,
-                      radius: 60,
+                      radius: 70,
                       onLongPress: () {
                         confirmDialog(
-                            "Are you sure you want to delete your picture?", () {
+                            "acc11".tr, () {
                           controller.deleteProfilePicture();
                           Get.back();
                         });

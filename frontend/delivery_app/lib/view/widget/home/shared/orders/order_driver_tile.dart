@@ -4,14 +4,20 @@ import 'package:frontend/core/shared/custom_price.dart';
 import 'package:frontend/data/model/orders_model.dart';
 import 'package:frontend/view/widget/home/driver/custom_order_driver_button.dart';
 import 'package:frontend/view/widget/home/shared/acountpage/custom_profilepic.dart';
+import 'package:frontend/view/widget/home/shared/orders/custom_order_status_text.dart';
 import 'package:get/get.dart';
 
 class OrderDriverTile extends StatelessWidget {
   final OrdersModel ordersModel;
   final void Function()? onDetailsPressed;
   final bool showImage;
+  final bool? showStatus;
   const OrderDriverTile(
-      {super.key, required this.ordersModel, this.onDetailsPressed, required this.showImage});
+      {super.key,
+      required this.ordersModel,
+      this.onDetailsPressed,
+      required this.showImage,
+      this.showStatus});
 
   @override
   Widget build(BuildContext context) {
@@ -31,24 +37,32 @@ class OrderDriverTile extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        if(showImage)
-                        Row(
-                          children: [
-                            CustomProfilePicture(
-                              image: ordersModel.userModel?.image,
-                              name: "${ordersModel.userModel?.firstName}",
-                              radius: 18,
-                            ),
-                            Container(
-                              margin:
-                                  const EdgeInsets.symmetric(horizontal: 10),
-                              child: Text(
-                                "${ordersModel.userModel?.firstName} ${ordersModel.userModel?.lastName}",
-                                style: Theme.of(context).textTheme.bodyMedium,
+                        //status
+                        if (showStatus != null &&
+                            showStatus! == true &&
+                            showImage == true)
+                          CustomOrderStatus(
+                            status: ordersModel.status!,
+                          ),
+                        if ((showStatus == null || showStatus! == false) &&
+                            showImage)
+                          Row(
+                            children: [
+                              CustomProfilePicture(
+                                image: ordersModel.userModel?.image,
+                                name: "${ordersModel.userModel?.firstName}",
+                                radius: 18,
                               ),
-                            )
-                          ],
-                        ),
+                              Container(
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 10),
+                                child: Text(
+                                  "${ordersModel.userModel?.firstName} ${ordersModel.userModel?.lastName}",
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              )
+                            ],
+                          ),
                         Row(
                           children: [
                             const Icon(Icons.numbers),
@@ -60,6 +74,23 @@ class OrderDriverTile extends StatelessWidget {
                         )
                       ],
                     ),
+                    if (showStatus != null && showStatus! == true && showImage)
+                      Row(
+                        children: [
+                          CustomProfilePicture(
+                            image: ordersModel.userModel?.image,
+                            name: "${ordersModel.userModel?.firstName}",
+                            radius: 18,
+                          ),
+                          Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 10),
+                            child: Text(
+                              "${ordersModel.userModel?.firstName} ${ordersModel.userModel?.lastName}",
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          )
+                        ],
+                      ),
                     Container(
                       width: Get.width,
                       margin: const EdgeInsets.only(top: 15),
@@ -101,3 +132,5 @@ class OrderDriverTile extends StatelessWidget {
         ));
   }
 }
+
+

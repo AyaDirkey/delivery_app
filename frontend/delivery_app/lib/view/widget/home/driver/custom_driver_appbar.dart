@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/view/widget/home/shared/acountpage/custom_profilepic.dart';
 
 class CustomDriverAppbar extends StatelessWidget {
@@ -29,13 +28,13 @@ class CustomDriverAppbar extends StatelessWidget {
             )
           ],
         ),
-        IconButton(
-            onPressed: onPressedNotification,
-            icon: const Icon(
-              Icons.notifications_active_outlined,
-              color: AppColor.primaryColor,
-              size: 30,
-            ))
+        // IconButton(
+        //     onPressed: onPressedNotification,
+        //     icon: const Icon(
+        //       Icons.notifications_active_outlined,
+        //       color: AppColor.primaryColor,
+        //       size: 30,
+        //     ))
       ],
     );
   }

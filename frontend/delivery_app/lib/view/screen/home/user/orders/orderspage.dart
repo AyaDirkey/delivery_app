@@ -4,7 +4,7 @@ import 'package:frontend/core/class/handlingdataview.dart';
 import 'package:frontend/core/constant/color.dart';
 import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/core/shared/refresh_indicator.dart';
-import 'package:frontend/view/widget/home/user/orders/custom_order_tile.dart';
+import 'package:frontend/view/widget/home/shared/orders/order_driver_tile.dart';
 import 'package:get/get.dart';
 
 class OrdersPage extends StatelessWidget {
@@ -19,38 +19,33 @@ class OrdersPage extends StatelessWidget {
             child: HandlingDataView(
                 statusRequest: controller.statusRequest,
                 widget: controller.ordersList.isNotEmpty
-                    ? Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: ListView(
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.symmetric(vertical: 20),
-                              child: Text(
-                                "orders2".tr,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleLarge
-                                    ?.copyWith(
-                                        color: AppColor.primaryColor,
-                                        fontSize: 30),
-                              ),
-                            ),
-                            ...List.generate(controller.ordersList.length,
-                                (index) {
-                              return Container(
-                                margin: const EdgeInsets.only(
-                                    bottom: 30, right: 7, left: 7),
-                                child: CustomOrderTile(
-                                  orderModel: controller.ordersList[index],
-                                  onTap: () {
-                                    controller.goToOrderDetailsPage(index);
-                                  },
-                                ),
-                              );
-                            })
-                          ],
+                    ? ListView(
+                      padding: const EdgeInsets.all(15),
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.symmetric(vertical: 20),
+                          child: Text(
+                            "orders2".tr,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge
+                                ?.copyWith(
+                                    fontSize: 30),
+                          ),
                         ),
-                      )
+                        ...List.generate(controller.ordersList.length,
+                            (index) {
+                          return OrderDriverTile(
+                            ordersModel: controller.ordersList[index],
+                            onDetailsPressed: () {
+                              controller.goToOrderDetailsPage(index);
+                            },
+                            showImage: false,
+                            showStatus: true
+                          );
+                        })
+                      ],
+                    )
                     : ListView(
                       children: [
                         SizedBox(

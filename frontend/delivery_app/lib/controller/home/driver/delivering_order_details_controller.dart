@@ -67,7 +67,28 @@ class DeliveringOrderDetailsControllerImp
   }
   
   @override
-  orderArrived() {
+  orderArrived() async{
+    String? status;
+    if(orderModel?.status == "1"){
+      status = "2";
+    }
+    else{
+      status = "3";
+    }
+    statusRequest = StatusRequest.loading;
+    update();
+    var response = await orderData.updateOrderStatus(
+        orderModel!.id!, status,"${await appServices.getToken()}");
+    developer.log("=============================== Controller $response ");
+    statusRequest = handlingData(response);
+    if (statusRequest == StatusRequest.success) {
+      if (response["status"] == 200) {
+        orderModel?.status = status;
         
+      } else {
+        statusRequest = StatusRequest.failure;
+      }
+    }
+    update();
   }
 }
