@@ -1,23 +1,26 @@
 <?php
 
 namespace App\Services;
-use app\Models\Shop;
-use app\Models\Product;
-use app\Http\Requests\Shops\ShowShopRequest;
+use App\Models\Shop;
+use App\Models\Product;
+use App\Traits\ImagesFunctions;
+use App\Traits\LocationFunctions;
 use Illuminate\Support\Facades\DB;
 class ShopService
 {
+    use LocationFunctions;
+    use ImagesFunctions;
     public function index()
     {
         return Shop::with(['images','location'])->paginate(10);
     }
     
-    public function show(ShowShopRequest $request, $user_id)
+    public function show($id, $user_id)
     {
         $shop = Shop::with(['images','location'])
-            ->find($request->id);
+            ->find($id);
         $products = Product::with(['images', 'category', 'shop'])
-            ->where('shop_id', '=', $request->id)
+            ->where('shop_id', '=', $id)
             ->where('products.quantity', '>', 0)
             ->leftjoin('break_tables', function ($join) use ($user_id) {
                 $join->on('products.id', '=', 'break_tables.product_id')
@@ -28,6 +31,19 @@ class ShopService
         return [
             'shop' => $shop,
             'products' => $products
+        ];
+    }
+
+    public function store($attributes, $rimages, $rlocation)
+    {
+        $attributes['location_id'] = $this->location(json_decode($rlocation, true));
+
+        $shop = Shop::create($attributes);
+        $images = $this->addImages($rimages, 'shop_id', $shop->id, 'shops');
+
+        return [
+            'shop' => $shop,
+            'images' => $images
         ];
     }
 }

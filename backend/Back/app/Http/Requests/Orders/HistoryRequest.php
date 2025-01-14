@@ -1,18 +1,17 @@
 <?php
 
-namespace App\Http\Requests\Driver;
+namespace App\Http\Requests\Orders;
 
-use App\Permissions\Abilities;
 use Illuminate\Foundation\Http\FormRequest;
 
-class DriverIndexOrderRequest extends FormRequest
+class HistoryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return $this->user()->tokenCan(Abilities::DRIVER);
+        return $this->user()->type != 'A';
     }
 
     /**

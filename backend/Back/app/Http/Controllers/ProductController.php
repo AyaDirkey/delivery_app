@@ -1,28 +1,25 @@
 <?php
 namespace App\Http\Controllers;
 use App\Http\Requests\Products\ShowProductRequest;
+use App\Services\ProductService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Requests\Products\StoreProductRequest;
 use App\Http\Requests\Products\UpdateProductRequest;
 use App\Http\Requests\Products\DeleteProductRequest;
-use App\Models\Product;
-use App\Models\Shop;
-use App\Models\Category;
+
 
 class ProductController extends APIController
 {
+    protected $service;
+
+    public function __construct(ProductService $service){
+        $this->service = $service;
+    }
     public function index(Request $request)
     {
         $user_id = $this->checkUserID($request);
-        $products = Product::with(['images', 'category', 'shop'])
-            ->where('products.quantity', '>', 0)
-            ->leftjoin('break_tables', function ($join) use ($user_id) {
-                $join->on('products.id', '=', 'break_tables.product_id')
-                    ->where('break_tables.user_id', '=', $user_id);
-            })
-            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
-            ->paginate(10);
+        $products = $this->service->index($user_id);
         return $this->ok(
             __('products sent'),
             $products
@@ -31,14 +28,7 @@ class ProductController extends APIController
     public function show(ShowProductRequest $request)
     {
         $user_id = $this->checkUserID($request);
-        $product = Product::where('products.id', '=', $request->id)
-            ->with(['images', 'category', 'shop'])
-            ->leftJoin('break_tables', function ($join) use ($user_id) {
-                $join->on('products.id', '=', 'break_tables.product_id')
-                    ->where('break_tables.user_id', '=', $user_id);
-            })
-            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
-            ->first();
+        $product = $this->service->show($request->id, $user_id);
         return $this->ok(
             __('product details sent'),
             $product
@@ -47,45 +37,25 @@ class ProductController extends APIController
     public function store(StoreProductRequest $request)
     {
         $attributes = $request->validate($request->rules());
-        $shop = Shop::where('name', $request->input('shop_name'))->first();
-        $category = Category::where('name', $request->input('category_name'))->first();
-        $attributes['shop_id'] = $shop->id;
-        $attributes['category_id'] = $category->id;
-        $product = Product::create($attributes);
-        $images = $this->addImages($request->images, 'product_id', $product->id, 'products');
+        $data = $this->service->store($attributes, $request->shop_name, $request->category_name, $request->images);
         return $this->ok(
             __('product added'),
-            [
-                'product' => $product,
-                'images' => $images,
-                'shop' => $shop,
-                'category' => $category
-            ]
+            $data
         );
 
     }
     public function update(UpdateProductRequest $request)
     {
         $attributes = $request->validate($request->rules());
-        $shop = Shop::where('name', $request->input('shop_name'))->first();
-        $category = Category::where('name', $request->input('category_name'))->first();
-        $attributes['shop_id'] = $shop->id;
-        $attributes['category_id'] = $category->id;
-        $attributes = collect($attributes)->forget(['shop_name', 'category_name'])->toArray();
-        $this->removeImages('product_id', $request->id);
-        $this->addImages($request->images, 'product_id', $request->id, 'products');
-        Product::where('id', $request->id)->update($attributes);
-        $product = Product::find($request->id);
+        $data = $this->service->update($attributes, $request->shop_name, $request->category_name, $request->id, $request->images);
         return $this->ok(
             __('product updated successfully'),
-            $product
+            $data
         );
     }
     public function destroy(DeleteProductRequest $request)
     {
-        $product = Product::firstWhere('id', $request->id);
-        $product->quantity = -99999;
-        $product->save();
+        $this->service->destroy($request->id);
         return $this->message(__('product deleted'));
     }
 }

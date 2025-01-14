@@ -9,6 +9,7 @@ use App\Http\Requests\User\RemoveFavouriteRequest;
 use App\Models\User;
 use App\Models\Product;
 use App\Models\Shop;
+use App\Services\UserService;
 use Illuminate\Support\Facades\DB;
 use App\Models\BreakTable;
 use Illuminate\Http\Request;
@@ -24,30 +25,28 @@ class UserController extends APIController
         'quantity' => null,
         'product_price' => null
     ];
+    protected $service;
+
+    public function __construct(UserService $service)
+    {
+        $this->service = $service;
+    }
     public function update(UserUpdateRequest $request)
     {
-        $user = User::firstWhere('id', $request->user()->id);
-
         $attributes = $request->validate($request->rules());
-        $attributes['location_id'] = $this->location(json_decode($request->location, true));
-        if(!is_null($request->image)){
-            $this->removeImages('user_id', $request->user()->id);
-            $this->addImages($request->image, 'user_id', $request->user()->id, 'users');
-        }
-        User::where('id', $request->user()->id)->update($attributes);
-        $user = User::with(['location','images'])
-            ->find($request->user()->id);
+
+        $data = $this->service->update($attributes,$request->id,$request->location,$request->image);
         return $this->ok(
             __('profile updated successfully'),
-            $user
+            $data
         );
     }
     public function favourites(Request $request)
     {
-        $products = $request->user()->favourites;
+        $data = $this->service->favourites($request->user()->id);
         return $this->ok(
             __('favourite products sent'),
-            $products
+            $data
         );
     }
     public function addFavourite(AddFavouriteRequest $request)
@@ -55,32 +54,16 @@ class UserController extends APIController
         $user_id = $request->user()->id;
         $product_id = $request->id;
 
-        $check = BreakTable::where('user_id', $user_id)
-            ->where('product_id', $product_id)
-            ->first();
-        if (!is_null($check)) {
-            return $this->message(__('producte already in favourites'));
-        }
-        $attributes = self::DEFAULTS;
-        $attributes['user_id'] = $user_id;
-        $attributes['product_id'] = $product_id;
-        BreakTable::create($attributes);
-        return $this->message(__('product added to favourites'));
+        $message = $this->service->addFavourite($user_id, $product_id);
+        return $this->message($message);
     }
     public function removeFavourite(RemoveFavouriteRequest $request)
     {
         $user_id = $request->user()->id;
         $product_id = $request->id;
 
-        $check = BreakTable::where('user_id', $user_id)
-            ->where('product_id', $product_id)
-            ->first();
-
-        if (is_null($check)) {
-            return $this->message(__('producte is not in favourites'));
-        }
-        $check->delete();
-        return $this->message(__('product removed from favourites'));
+        $message = $this->service->removeFavourite($user_id, $product_id);
+        return $this->message($message);
     }
 
     public function search(SearchRequest $request)
@@ -88,42 +71,19 @@ class UserController extends APIController
         $keyword = '%' . $request->word . '%';
         $user_id = $this->checkUserID($request);
 
-        $products = $products = Product::with(['images', 'category', 'shop'])
-            ->where('products.quantity', '>', 0)
-            ->where(function ($query) use ($keyword) {
-                $query->where('name', 'like', $keyword)
-                    ->orWhere('arabic_name', 'like', $keyword);
-            })
-            ->leftjoin('break_tables', function ($join) use ($user_id) {
-                $join->on('products.id', '=', 'break_tables.product_id')
-                    ->where('break_tables.user_id', '=', $user_id);
-            })
-            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
-            ->paginate(10);
-        $shops = Shop::with('images')
-            ->where('name', 'like', $keyword)
-            ->orWhere('arabic_name', 'like', $keyword)
-            ->paginate(10);
-
+        $data = $this->service->search($user_id, $keyword);
         return $this->ok(
             'Products and shops sent',
-            [
-                'products' => $products,
-                'shops' => $shops
-            ]
+            $data
         );
     }
 
     public function addDriver(AddDriverRequest $request){
         $attributes = $request->validate($request->rules());
-        $attributes['type'] = 'D';
-        $attributes['password'] = Hash::make($attributes['password']);
-        $user = User::create($attributes);
-        $user->email_verified_at = now();
-        $user->save();
+        $data = $this->service->addDriver($attributes);
         return $this->ok(
             'driver added successfully',
-            $user
+            $$data
         );
     }
 }

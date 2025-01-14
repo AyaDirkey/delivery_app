@@ -51,7 +51,6 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
 //orders
 Route::middleware('auth:sanctum')->prefix('orders')->controller(OrderController::class)->group(function () {
     Route::post('/index', 'index');
-    Route::post('/driverIndex','driverIndex');
     Route::post('/store', 'store');
     Route::post('/cancel', 'cancel');
     Route::post('/show', 'show');

@@ -14,8 +14,7 @@ class UpdateOrderStatusRequest extends FormRequest
     public function authorize(): bool
     {
         $order = Order::find($this->id);
-        if ($order->status == '3')
-            return false;
+        if ($order->status == '3')return false;
         if($order->driver_id != $this->user()->id)return false;
         return $this->user()->tokenCan(Abilities::DRIVER);
     }
