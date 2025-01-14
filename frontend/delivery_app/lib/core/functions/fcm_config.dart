@@ -75,6 +75,7 @@ fcmConfig() {
       "title": message.notification!.title!,
       "body": message.notification!.body!,
       "is_new": true,
+      "messagedata": message.data,
       "created_at": DateTime.now().toIso8601String(),
     });
     List notifJson = jsonDecode(notifString);

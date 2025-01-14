@@ -125,6 +125,11 @@ class LoginPage extends StatelessWidget {
                             },
                             padding: 15),
                       ),
+                      if(controller.warningMessage != null)
+                      Text(
+                        controller.warningMessage!,
+              
+                      )
                     ],
                   ),
                 ),

@@ -42,8 +42,13 @@ class NotificationPage extends StatelessWidget {
                      onDismissed: (direction) {
                       controller.dismissNotification(index);
                      },
-                    child: CustomNotificationTile(
-                      notificationModel: controller.notifications[index],
+                    child: InkWell(
+                      onTap: (){
+                        controller.goToOrderDetailsPage(index);
+                      },
+                      child: CustomNotificationTile(
+                        notificationModel: controller.notifications[index],
+                      ),
                     ),
                   );
                 });

@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/data/model/notification_model.dart';
+import 'package:frontend/data/model/orders_model.dart';
 import 'package:get/get.dart';
 
 abstract class NotificationController extends GetxController {
@@ -9,6 +11,7 @@ abstract class NotificationController extends GetxController {
   dismissNotification(int index);
   getNotifications();
   saveChanges();
+  goToOrderDetailsPage(index);
 }
 
 class NotificationControllerImp extends NotificationController {
@@ -62,4 +65,12 @@ class NotificationControllerImp extends NotificationController {
     appServices.sharedPreference.setInt("new_notifications", 0);
     return true;
   }
+
+  @override
+  goToOrderDetailsPage(index){
+    OrdersModel orderModel = OrdersModel();
+        orderModel.id = int.parse(notifications[index].messagedata?["order_id"]);
+        Get.toNamed(AppRoute.orderDetails,
+            arguments: {"orderModel": orderModel});
+      }
 }

@@ -15,6 +15,7 @@ class AppTranslation extends Translations {
           "login8": "Email",
           "login9": "ُEnter your email address",
           "login10": "Phone",  
+          "login11": "Inorrect email/phone or password",
 
           //homepage
           "sb1": "Home",
@@ -40,6 +41,7 @@ class AppTranslation extends Translations {
           "login8": "البريد إلكتروني",
           "login9": "أدخل عنوان بريدك الإلكتروني",
           "login10": "رقم الهاتف",
+          "login11": "خطأ في ادخال رقم/ايميل أو كلمة سر",
 
           //homepage
           "sb1": "رئيسية",
