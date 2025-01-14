@@ -3,12 +3,19 @@
 namespace App\Http\Controllers;
 use App\Http\Requests\Shops\StoreShopRequest;
 use App\Http\Requests\Shops\ShowShopRequest;
+use App\Services\ShopService;
 use Illuminate\Support\Facades\DB;
 use App\Permissions\Abilities;
 use App\Models\Shop;
 use App\Models\Product;
 class ShopController extends APIController
 {
+
+    protected $service;
+    public function __construct(ShopService $shopService)
+    {
+        $this->service = $shopService;
+    }
     public function index()
     {
         $shops = Shop::with(['images','location'])->paginate(10);
