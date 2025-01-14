@@ -208,7 +208,6 @@ class OrderController extends APIController
         $body = "your order status is now ";
         if(is_null($token)){
             $user->notify(new EmailVerificationNotification(self::STATUSTONAME['1'],$body,$title));
-            return $this->message($token);
         }
         else{
             $this->firebase->sendNotification($token, $title, $body . self::STATUSTONAME['1'],

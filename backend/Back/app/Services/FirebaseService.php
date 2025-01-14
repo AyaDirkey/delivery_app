@@ -19,8 +19,8 @@ class FirebaseService
     {
         $notification = Notification::create($title, $message);
         $cloudMessage = CloudMessage::withTarget('token', $token)
-            ->withNotification($notification);
-            //->withData($data);
+            ->withNotification($notification)
+            ->withData($data);
 
         return $this->messaging->send($cloudMessage);
     }
