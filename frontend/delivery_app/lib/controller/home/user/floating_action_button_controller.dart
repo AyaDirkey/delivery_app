@@ -43,8 +43,10 @@ class FloatingActionButtonControllerImp extends FloatingActionButtonController{
   initialData() async{
     String? cart = appServices.sharedPreference.getString("cart");
     if (cart == null) {
+      cart = jsonEncode({"data": []});
       await appServices.sharedPreference
-          .setString('cart', jsonEncode({"data": []}));
+          .setString('cart', jsonEncode(cart));
+      
     }
     else{
       Map cartJson = jsonDecode(cart);
