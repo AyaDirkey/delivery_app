@@ -21,7 +21,7 @@ class FavoritePage extends StatelessWidget {
                     statusRequest: controller.statusRequest,
                     widget: controller.productsList.isNotEmpty
                         ? ListView(
-                          padding: const EdgeInsets.symmetric(horizontal: 15),
+                          padding: const EdgeInsets.all(15),
                           children: [
                             //Title
                             Text(

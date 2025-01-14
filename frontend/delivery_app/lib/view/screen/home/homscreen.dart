@@ -12,7 +12,7 @@ class Homscreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    HomeScreenControllerImp controller = Get.put(HomeScreenControllerImp());
+    HomeScreenControllerImp controller = Get.put(HomeScreenControllerImp()); 
     if (!controller.isDriver!) {
       Get.put(FavoriteControllerImp());
     }

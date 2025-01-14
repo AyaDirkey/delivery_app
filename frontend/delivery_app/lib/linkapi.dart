@@ -39,4 +39,6 @@ class AppLink {
   static const String showAcceptedOrders = "$orders/showAcceptedOrders";
   static const String pickOrder = "$orders/pick";
   static const String updateOrderStatus= "$orders/update_order_status";
+  static const String orderHistory= "$orders/history";
+
 }

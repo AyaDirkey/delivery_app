@@ -42,7 +42,6 @@ class ShopDetailsPage extends StatelessWidget {
                       ),
                       const CustomeTitle(title: "hp8"),
                       ProductsList(productsList: controller.productsList),
-                      if(controller.pageModel != null)
                       if(controller.pageModel != null && controller.pageModel!.lastPage! > 1)
                       Center(
                         child: CustomPageNavigator(

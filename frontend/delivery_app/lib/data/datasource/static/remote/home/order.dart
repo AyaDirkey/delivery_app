@@ -64,6 +64,20 @@ class OrderData {
     }, token: token);
     return response.fold((fnL) => fnL, (fnR) => fnR);
   }
+
+  orderHistory(String token, {String? url}) async{
+    String link = "";
+    if(url != null){
+      link = url;
+    }
+    else{
+      link = AppLink.orderHistory;
+    }
+    var response = await crud.postData(link, {
+    }, token: token);
+    return response.fold((fnL) => fnL, (fnR) => fnR);
+  }
+
   showAcceptedOrders(String token, {String? url}) async{
     String link = "";
     if(url != null){

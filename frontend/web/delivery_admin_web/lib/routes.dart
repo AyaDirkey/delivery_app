@@ -1,9 +1,12 @@
+import 'package:delivery_admin_web/core/constant/routes.dart';
 import 'package:delivery_admin_web/core/middleware/appmiddleware.dart';
-import 'package:delivery_admin_web/view/screen/homepage.dart';
+import 'package:delivery_admin_web/view/screen/homescreen.dart';
+import 'package:delivery_admin_web/view/screen/login_page.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 
 List<GetPage<dynamic>>? routes = [
-  GetPage(name: "/", page: () => const HomePage(), 
+  GetPage(name: "/", page: () => const LoginPage(), 
     middlewares: [AppMiddleware()]
   ),
+  GetPage(name: AppRoute.homePage, page: () => const HomeScreen()),
 ];

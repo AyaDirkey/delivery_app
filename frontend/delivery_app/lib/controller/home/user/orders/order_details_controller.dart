@@ -38,7 +38,7 @@ class OrderDetailsControllerImp extends OrderDetailsController {
     if (statusRequest == StatusRequest.success) {
       if (response["status"] == 200) {
         productsList.clear();
-        List responseData = response["data"]["order"]["break_table"];
+        List responseData = response["data"]["order"]["break_table"]; 
         productsList.addAll(
             responseData.map((element) {
               ProductModel productModel = ProductModel.fromJson(element["product"]);
@@ -47,6 +47,7 @@ class OrderDetailsControllerImp extends OrderDetailsController {
               productModel.totalPrice = productModel.demandedQuantity! * productModel.finalPrice!;
               return productModel;
             }));
+      orderModel = OrdersModel.fromJson(response["data"]["order"]);
       } else {
         statusRequest = StatusRequest.failure;
       }

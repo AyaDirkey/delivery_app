@@ -22,7 +22,7 @@ class OrderDetailsPage extends StatelessWidget {
             widget: ListView(
               padding: const EdgeInsets.all(15),
               children: [
-                if(controller.orderModel?.status == "1" || controller.orderModel?.status == "2")
+                if(controller.orderModel?.status != "0")
                 CustomDriverDetailsContainer(
                   orderModel: controller.orderModel!,
                   onPressedCallButton: (){

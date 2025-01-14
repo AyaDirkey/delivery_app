@@ -40,7 +40,7 @@ class OrderDriverTile extends StatelessWidget {
                         //status
                         if (showStatus != null &&
                             showStatus! == true &&
-                            showImage == true)
+                            showImage == false)
                           CustomOrderStatus(
                             status: ordersModel.status!,
                           ),
@@ -106,6 +106,7 @@ class OrderDriverTile extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if(ordersModel.locationModel != null)
                     Container(
                       width: Get.width,
                       margin: const EdgeInsets.only(top: 10),

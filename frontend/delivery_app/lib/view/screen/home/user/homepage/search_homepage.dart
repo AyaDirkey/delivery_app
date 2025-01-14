@@ -52,14 +52,14 @@ class SearchHomepage extends StatelessWidget {
                       Icons.error_outline,
                       size: 50,),
                     Text(
-                      "No shops or products match your search!",
+                      "hp11".tr,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.bold
                       ),
                       textAlign: TextAlign.center,
                     ),
                     Text(
-                      "Try searching with different keywords or check for any spelling errors.",
+                      "hp12".tr,
                       style: Theme.of(context).textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),

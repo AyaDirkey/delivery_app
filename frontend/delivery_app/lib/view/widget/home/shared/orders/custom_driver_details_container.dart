@@ -105,7 +105,7 @@ class CustomDriverDetailsContainer extends StatelessWidget {
                                   CustomDriverDetailsButtons(
                                       text: "Call",
                                       icon: Icons.call_rounded,
-                                      onPressed: onPressedCallButton),
+                                      onPressed: orderModel.status == "3"? null : onPressedCallButton),
                                   CustomDriverDetailsButtons(
                                       text: "Message",
                                       icon: Icons.message,
