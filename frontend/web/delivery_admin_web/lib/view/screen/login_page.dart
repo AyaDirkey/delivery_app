@@ -6,8 +6,6 @@ import 'package:delivery_admin_web/core/shared/custom_button.dart';
 import 'package:delivery_admin_web/view/widget/auth/custom_text_form_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/get_instance.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -24,7 +22,9 @@ class LoginPage extends StatelessWidget {
                   width: 400,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                      color: AppColor.tileColor, boxShadow: [appBoxShadow()]),
+                      borderRadius: BorderRadius.circular(20),
+                      color: AppColor.tileColor,
+                      boxShadow: [appBoxShadow()]),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -121,7 +121,8 @@ class LoginPage extends StatelessWidget {
                             isDisabled: false,
                             onPressed: () {
                               controller.login();
-                            }),
+                            },
+                            padding: 20),
                       ),
                     ],
                   ),
