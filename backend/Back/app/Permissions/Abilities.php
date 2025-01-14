@@ -7,10 +7,10 @@ final class Abilities{
     public const ADMIN='admin';
     public const USER='user';
     public const DRIVER='driver';
-    public static function getAbilities(User $user)
+    public static function getAbilities($type)
     {
-        if($user->type == 'A')return [self::ADMIN];
-        else if($user->type == 'D')return [self::DRIVER];
+        if($type == 'A')return [self::ADMIN];
+        else if($type == 'D')return [self::DRIVER];
         else return [self::USER];
     }
    

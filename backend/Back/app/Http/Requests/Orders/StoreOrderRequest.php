@@ -32,7 +32,7 @@ class StoreOrderRequest extends FormRequest
             'location.latitude' => ['required', 'numeric'],
             'location.city' => ['required', 'string'],
             'location.street' => ['required', 'string'],
-            'id' => ['sometimes', 'exists:order,id']
+            'id' => ['sometimes', 'exists:orders,id']
         ];
     }
 }

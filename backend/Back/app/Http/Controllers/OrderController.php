@@ -26,7 +26,7 @@ class OrderController extends APIController
         '0' => 'peding',
         '1' => 'delivering',
         '2' => 'delivered',
-        '3' => 'recieved'
+        '3' => 'received'
     ];
 
     public function __construct(FirebaseService $firebase)
@@ -91,7 +91,7 @@ class OrderController extends APIController
     {
         $orders = Order::with([
             'user.images',
-            'driver',
+            'driver.images',
             'location',
             'breakTable.product.images',
             'breakTable.product.shop'
@@ -162,7 +162,7 @@ class OrderController extends APIController
         $body = "your order status is now ";
         
         if($user->fcm_token != null)
-            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status]);
+            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status], [$order->id]);
         else
             $user->notify(new EmailVerificationNotification(self::STATUSTONAME[$request->status],$body,$title));
         return $this->ok(
@@ -202,6 +202,13 @@ class OrderController extends APIController
         $order->status = '1';
         $order->driver_id = $request->user()->id;
         $order->save();
+        $user=User::find($order->user_id);
+        $title = 'Order status updated';
+        $body = "your order status is now ";
+        if($user->fcm_token != null)
+            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status], [$order->id]);
+        else
+            $user->notify(new EmailVerificationNotification(self::STATUSTONAME[$request->status],$body,$title));
         return $this->ok(
             'order picked',
             $order

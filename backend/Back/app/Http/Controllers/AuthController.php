@@ -30,7 +30,7 @@ class AuthController extends APIController
             ->firstWhere('number', $attributes['number']);
         $user->fcm_token=$request->fcm_token;
         $user->save();
-        $abilities = Abilities::getAbilities($user);
+        $abilities = Abilities::getAbilities($user->type);
         return $this->ok(
             __("login succesfully"),
             [
@@ -55,7 +55,7 @@ class AuthController extends APIController
         ->firstWhere('number', $attributes['number']);
         $user->fcm_token=$request->fcm_token;
         $user->save();
-        $abilities = Abilities::getAbilities($user);
+        $abilities = Abilities::getAbilities($user->type);
         return $this->ok(
             __("login succesfully"),
             [
@@ -75,7 +75,7 @@ class AuthController extends APIController
         $user=User::find($request->user()->id);
         $user->fcm_token=null;
         $user->save();
-        Auth::logout();
+        //Auth::logout();
         return $this->message(__("logout succesfully"));
     }
     public function register(RegisterUserRequest $request)
