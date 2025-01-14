@@ -2,18 +2,21 @@ class NotificationModel {
   String? title;
   String? body;
   bool? isNew;
+  Map? data;
   DateTime? createdAt;
 
   NotificationModel(
     {this.title,
     this.body,
     this.isNew = true,
-    this.createdAt,});
+    this.createdAt,
+    this.data});
 
   NotificationModel.fromJson(Map json) {
     title = json['title'];
     body = json['body'];
     isNew = json["is_new"];
+    
     createdAt =  DateTime.parse(json["created_at"]);
   }
 
