@@ -25,7 +25,7 @@ class UserService
     {
         $user = User::find($id);
 
-        $attributes['location_id'] = $this->location(json_decode($location, true));
+        if(!is_null($location)) $attributes['location_id'] = $this->location(json_decode($location, true));
         if(!is_null($image)){
             $this->removeImages('user_id', $id);
             $this->addImages($image, 'user_id', $id, 'users');

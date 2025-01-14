@@ -84,7 +84,7 @@ class OrderController extends APIController
         $data = $this->service->pick($request->id, $request->user()->id);
         return $this->ok(
             $data['message'],
-            $data['order'],
+            $data['data'],
             $data['status']
         );
     }

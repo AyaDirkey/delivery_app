@@ -35,7 +35,7 @@ class UserController extends APIController
     {
         $attributes = $request->validate($request->rules());
 
-        $data = $this->service->update($attributes,$request->id,$request->location,$request->image);
+        $data = $this->service->update($attributes,$request->user()->id,$request->location,$request->image);
         return $this->ok(
             __('profile updated successfully'),
             $data
