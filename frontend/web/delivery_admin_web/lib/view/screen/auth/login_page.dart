@@ -17,7 +17,8 @@ class LoginPage extends StatelessWidget {
       backgroundColor: AppColor.background,
       body: GetBuilder<LoginControllerImp>(
           builder: (controller) => Form(
-                  child: Center(
+              key: controller.formsate,
+              child: Center(
                 child: Container(
                   width: 400,
                   padding: const EdgeInsets.all(20),
@@ -122,7 +123,7 @@ class LoginPage extends StatelessWidget {
                             onPressed: () {
                               controller.login();
                             },
-                            padding: 20),
+                            padding: 15),
                       ),
                     ],
                   ),

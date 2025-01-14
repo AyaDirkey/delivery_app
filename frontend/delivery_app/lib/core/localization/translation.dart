@@ -158,7 +158,7 @@ class AppTranslation extends Translations {
           "orders6": "Total Price",
           "orders7": "Address",
           "orders8": "Show recieved orders",
-          "orders9": "",
+          "orders9": "Order's status",
           "orders10": "",
 
           "order_status0": "Pending",
@@ -336,7 +336,7 @@ class AppTranslation extends Translations {
           "orders6": "إجمالي السعر",
           "orders7": "العنوان",
           "orders8": "أظهر الطلبات المستلمة",
-          "orders9": "",
+          "orders9": "حالة الطلبية",
           "orders10": "",
 
           "order_status0": "قيد الانتظار",

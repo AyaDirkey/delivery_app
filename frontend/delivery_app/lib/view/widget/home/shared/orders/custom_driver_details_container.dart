@@ -33,10 +33,19 @@ class CustomDriverDetailsContainer extends StatelessWidget {
         children: [
           Row(
             children: [
+              const Icon(Icons.numbers),
+              Text(
+                "${orderModel.id}",
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+          Row(
+            children: [
               Row(
                 children: [
                   Text(
-                    "Your order is ",
+                    "${"orders9".tr} ",
                     style: Theme.of(context)
                         .textTheme
                         .bodyMedium
@@ -51,7 +60,7 @@ class CustomDriverDetailsContainer extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Total price: ",
+                "${"orders6".tr}: ",
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               CustomPrice(
@@ -60,6 +69,17 @@ class CustomDriverDetailsContainer extends StatelessWidget {
               ),
             ],
           ),
+          if (orderModel.locationModel != null)
+            Container(
+              width: Get.width,
+              margin: const EdgeInsets.only(top: 10),
+              child: Text(
+                  "${orderModel.locationModel?.city} ${orderModel.locationModel?.street}",
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(fontSize: 14)),
+            ),
           Container(
             margin: const EdgeInsets.only(top: 15),
             width: Get.width,
@@ -105,7 +125,9 @@ class CustomDriverDetailsContainer extends StatelessWidget {
                                   CustomDriverDetailsButtons(
                                       text: "Call",
                                       icon: Icons.call_rounded,
-                                      onPressed: orderModel.status == "3"? null : onPressedCallButton),
+                                      onPressed: orderModel.status == "3"
+                                          ? null
+                                          : onPressedCallButton),
                                   CustomDriverDetailsButtons(
                                       text: "Message",
                                       icon: Icons.message,

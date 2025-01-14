@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
 import 'package:frontend/controller/home/user/homepage_controller.dart';
 import 'package:frontend/core/constant/color.dart';
+import 'package:frontend/core/constant/routes.dart';
 import 'package:frontend/core/services/services.dart';
 import 'package:frontend/core/shared/box_shadow.dart';
 import 'package:frontend/data/model/notification_model.dart';
+import 'package:frontend/data/model/orders_model.dart';
 import 'package:get/get.dart';
 import 'dart:developer' as developer;
 
@@ -31,6 +33,7 @@ fcmConfig() {
     developer.log("${message.notification?.title}");
     developer.log("${message.notification?.body}");
     developer.log("${message..data}");
+    developer.log("************MESSAGE DATA********${message.data}");
     FlutterRingtonePlayer().playNotification();
     Get.snackbar(message.notification!.title!, message.notification!.body!,
         duration: const Duration(seconds: 5),
@@ -52,8 +55,14 @@ fcmConfig() {
           message.notification!.body!,
           style: Theme.of(Get.context!).textTheme.bodySmall,
         ),
-        boxShadows: [appBoxShadow()],
-        onTap: (value) {});
+        boxShadows: [appBoxShadow()], onTap: (value) {
+      if (message.data["order_id"] != null) {
+        OrdersModel orderModel = OrdersModel();
+        orderModel.id = int.parse(message.data["order_id"]);
+        Get.toNamed(AppRoute.orderDetails,
+            arguments: {"orderModel": orderModel});
+      }
+    });
 
     String? notifString =
         appServices.sharedPreference.getString("notifications");
@@ -61,6 +70,7 @@ fcmConfig() {
       notifString = jsonEncode([]);
       appServices.sharedPreference.setString('notifications', notifString);
     }
+
     NotificationModel notificationModel = NotificationModel.fromJson({
       "title": message.notification!.title!,
       "body": message.notification!.body!,
@@ -69,17 +79,19 @@ fcmConfig() {
     });
     List notifJson = jsonDecode(notifString);
     notifJson.add(notificationModel.toJson());
-    appServices.sharedPreference.setString("notifications", jsonEncode(notifJson));
+    appServices.sharedPreference
+        .setString("notifications", jsonEncode(notifJson));
 
-    int? newNotificationCount = appServices.sharedPreference.getInt("new_notifications");
+    int? newNotificationCount =
+        appServices.sharedPreference.getInt("new_notifications");
     newNotificationCount ??= 0;
     newNotificationCount = newNotificationCount + 1;
-    appServices.sharedPreference.setInt("new_notifications", newNotificationCount);
+    appServices.sharedPreference
+        .setInt("new_notifications", newNotificationCount);
 
-    try{
+    try {
       HomePageControllerImp controller = Get.find();
       controller.addNewNotification();
-    }
-    catch(_){}
+    } catch (_) {}
   });
 }

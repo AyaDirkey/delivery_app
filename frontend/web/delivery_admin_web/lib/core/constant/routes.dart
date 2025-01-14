@@ -1,3 +1,3 @@
 class AppRoute { 
-  static const String homePage = "/homepage" ;
+  static const String homescreen = "/homepage" ;
 }

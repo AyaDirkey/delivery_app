@@ -24,7 +24,7 @@ validInput(val, min, max, type){
     if(!GetUtils.isPhoneNumber(val)){
       return "not valid phone";
     }
-    if(convertNumber(val) == null){
+    if(convertNumber(val) == null && val != "0000000000"){
       return "not a syrian number";
     }
   }

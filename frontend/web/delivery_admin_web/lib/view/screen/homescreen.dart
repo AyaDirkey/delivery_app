@@ -11,7 +11,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     
-    HomeScreenControllerImp controller = Get.put(HomeScreenControllerImp()); 
+    Get.put(HomeScreenControllerImp()); 
     return Scaffold(
         backgroundColor: AppColor.background,
         appBar: const CustomSidebar(),

@@ -63,7 +63,7 @@ class OrderDriverTile extends StatelessWidget {
                               )
                             ],
                           ),
-                        Row(
+                        Row( 
                           children: [
                             const Icon(Icons.numbers),
                             Text(
