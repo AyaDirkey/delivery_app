@@ -18,7 +18,7 @@ class ShopController extends APIController
     }
     public function index()
     {
-        $shops = Shop::with(['images','location'])->paginate(10);
+        $shops = $this->service->index();
         return $this->ok(
             __('shops sent'),
             $shops
@@ -26,24 +26,11 @@ class ShopController extends APIController
     }
     public function show(ShowShopRequest $request)
     {
-        $shop = Shop::with(['images','location'])
-            ->find($request->id);
         $user_id = $this->checkUserID($request);
-        $products = Product::with(['images', 'category', 'shop'])
-            ->where('shop_id', '=', $request->id)
-            ->where('products.quantity', '>', 0)
-            ->leftjoin('break_tables', function ($join) use ($user_id) {
-                $join->on('products.id', '=', 'break_tables.product_id')
-                    ->where('break_tables.user_id', '=', $user_id);
-            })
-            ->select('products.*', DB::raw('IF(break_tables.id IS NOT NULL, 1, 0) as is_favourite'))
-            ->paginate(10);
+        $data = $this->service->show($request, $user_id);
         return $this->ok(
             __('shop details sent'),
-            [
-                'shop' => $shop,
-                'products' => $products,
-            ]
+            $data
         );
     }
     public function store(StoreShopRequest $request)

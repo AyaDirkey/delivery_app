@@ -160,11 +160,16 @@ class OrderController extends APIController
         /// send notification or email
         $title = 'Order status updated';
         $body = "your order status is now ";
-        
-        if($user->fcm_token != null)
-            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status], [$order->id]);
+
+        if ($user->fcm_token != null)
+            $this->firebase->sendNotification(
+                $user->fcm_token,
+                $title,
+                $body . self::STATUSTONAME[$request->status],
+                ['order_id' => $order->id]
+            );
         else
-            $user->notify(new EmailVerificationNotification(self::STATUSTONAME[$request->status],$body,$title));
+            $user->notify(new EmailVerificationNotification(self::STATUSTONAME[$request->status], $body, $title));
         return $this->ok(
             __("order status updated successfully"),
             $order
@@ -199,19 +204,22 @@ class OrderController extends APIController
                 0
             );
         }
-        $user=User::find($order->user_id);
+        $user = User::find($order->user_id);
         $token = $user->fcm_token;
         $order->status = '1';
         $order->driver_id = $request->user()->id;
         $order->save();
         $title = 'Order status updated';
         $body = "your order status is now ";
-        if(is_null($token)){
-            $user->notify(new EmailVerificationNotification(self::STATUSTONAME['1'],$body,$title));
-        }
-        else{
-            $this->firebase->sendNotification($token, $title, $body . self::STATUSTONAME['1'],
-         [ 'order_id' => $order->id]);
+        if (is_null($token)) {
+            $user->notify(new EmailVerificationNotification(self::STATUSTONAME['1'], $body, $title));
+        } else {
+            $this->firebase->sendNotification(
+                $token,
+                $title,
+                $body . self::STATUSTONAME['1'],
+                ['order_id' => $order->id]
+            );
         }
         return $this->ok(
             'order picked',
