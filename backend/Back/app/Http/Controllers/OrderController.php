@@ -74,7 +74,7 @@ class OrderController extends APIController
     {
         $order = Order::with([
             'user',
-            'driver',
+            'driver.images',
             'location',
             'breakTable.product.images',
             'breakTable.product.shop'
@@ -162,7 +162,8 @@ class OrderController extends APIController
         $body = "your order status is now ";
         
         if($user->fcm_token != null)
-            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status], [$order->id]);
+            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status], 
+        [ 'order_id' => $order->id]);
         else
             $user->notify(new EmailVerificationNotification(self::STATUSTONAME[$request->status],$body,$title));
         return $this->ok(
@@ -206,7 +207,8 @@ class OrderController extends APIController
         $title = 'Order status updated';
         $body = "your order status is now ";
         if($user->fcm_token != null)
-            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status], $order->id);
+            $this->firebase->sendNotification($user->fcm_token, $title, $body . self::STATUSTONAME[$request->status],
+         [ 'order_id' => $order->id]);
         else
             $user->notify(new EmailVerificationNotification(self::STATUSTONAME[$request->status],$body,$title));
         return $this->ok(
