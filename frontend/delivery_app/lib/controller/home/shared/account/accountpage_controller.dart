@@ -76,32 +76,32 @@ class AccountpageControllerImp extends AccountPageController {
 
   @override
   logout() async {
-    // statusRequest = StatusRequest.loading;
-    // update();
-    // var response = await logoutData.postdata("${await appServices.getToken()}");
+    statusRequest = StatusRequest.loading;
+    update();
+    var response = await logoutData.postdata("${await appServices.getToken()}");
 
-    // developer.log("=============================== Controller $response ");
-    // developer.log("=============================== Controller ${await appServices.getToken()} ");
-    // statusRequest = handlingData(response);
-    // if (statusRequest == StatusRequest.success) {
-    //   if(response["status"] == 200){
-    //     String? sharedpreflang =
-    //         appServices.sharedPreference.getString("language");
-    //     appServices.sharedPreference.clear();
-    //     appServices.sharedPreference.setString("language", sharedpreflang!);
-    //     appServices.sharedPreference.setString("step", "1");
-    //     Get.offAllNamed(AppRoute.login);
-    //   }
-    //   else{
-    //     statusRequest = StatusRequest.failure;
-    //   }
-    // }
-    String? sharedpreflang =
+    developer.log("=============================== Controller $response ");
+    developer.log("=============================== Controller ${await appServices.getToken()} ");
+    statusRequest = handlingData(response);
+    if (statusRequest == StatusRequest.success) {
+      if(response["status"] == 200){
+        String? sharedpreflang =
             appServices.sharedPreference.getString("language");
         appServices.sharedPreference.clear();
         appServices.sharedPreference.setString("language", sharedpreflang!);
         appServices.sharedPreference.setString("step", "1");
         Get.offAllNamed(AppRoute.login);
+      }
+      else{
+        statusRequest = StatusRequest.failure;
+      }
+    }
+    // String? sharedpreflang =
+    //         appServices.sharedPreference.getString("language");
+    //     appServices.sharedPreference.clear();
+    //     appServices.sharedPreference.setString("language", sharedpreflang!);
+    //     appServices.sharedPreference.setString("step", "1");
+    //     Get.offAllNamed(AppRoute.login);
   }
 
   @override
