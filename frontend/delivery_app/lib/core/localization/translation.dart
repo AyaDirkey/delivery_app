@@ -12,6 +12,8 @@ class AppTranslation extends Translations {
           "syp": "SYP",
           "cash": "Cash",
           "credit": "Credit Card",
+          "accept": "Accept",
+          "decline": "Decline",
 
           //onboaridng
           "onboaridng1": "All your favourite",
@@ -148,6 +150,8 @@ class AppTranslation extends Translations {
           "acc9": "Email",
           "acc10": "Are you sure you want to log out?",
           "acc11": "Are you sure you want to delete your picture?",
+          "acc12": "Edit Profile",
+          "acc13": "Save Changes",
 
           //orders
           "orders1": "You haven't made any orders",
@@ -159,7 +163,8 @@ class AppTranslation extends Translations {
           "orders7": "Address",
           "orders8": "Show recieved orders",
           "orders9": "Order's status",
-          "orders10": "",
+          "orders10": "quantity",
+          "orders11": "See driver's details",
 
           "order_status0": "Pending",
           "order_status1": "Delivering",
@@ -181,6 +186,8 @@ class AppTranslation extends Translations {
           "drv2": "See details",
           "drv3": "orders are being delivered",
           "drv4": "",
+
+          "noti1": "Notifications",
         },
 
         "ar": {
@@ -192,6 +199,8 @@ class AppTranslation extends Translations {
           "syp": "ل.س",
           "cash": "نقداً",
           "credit": "بطاقة ائتمان",
+          "accept": "قبول",
+          "decline": "رفض",
           
           //onboaridng
           "onboaridng1": "كل ماهو مفضل لديك",
@@ -326,6 +335,8 @@ class AppTranslation extends Translations {
           "acc9": "البريد",
           "acc10": "هل أنت متأكد من تسجيل الخروج؟",
           "acc11": "هل أنت واثق من حذف الصورة الشخصية؟",
+          "acc12": "تعديل الملف ",
+          "acc13": "حفظ التغيرات",
 
           //orders
           "orders1": "لم تقم بأي طلبات",
@@ -337,7 +348,8 @@ class AppTranslation extends Translations {
           "orders7": "العنوان",
           "orders8": "أظهر الطلبات المستلمة",
           "orders9": "حالة الطلبية",
-          "orders10": "",
+          "orders10": "الكمية",
+          "orders11": "رؤية تفاصيل السائق",
 
           "order_status0": "قيد الانتظار",
           "order_status1": "يتم التوصيل",
@@ -359,6 +371,8 @@ class AppTranslation extends Translations {
           "drv2": "تفاصيل",
           "drv3": "طلبيات مستلمة",
           "drv4": "",
+
+          "noti1": "الاشعارات",
         }
       };
 }

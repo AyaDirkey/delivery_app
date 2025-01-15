@@ -72,7 +72,7 @@ class CustomOrderProductTile extends StatelessWidget {
                           ),
                           //quantity
                           Text(
-                            "quantity: ${productModel.demandedQuantity}",
+                            "${"orders10".tr}: ${productModel.demandedQuantity}",
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium

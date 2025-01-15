@@ -63,7 +63,7 @@ class AccountPage extends StatelessWidget {
                           margin: const EdgeInsets.only(top: 10),
                           width: 150,
                           child: CustomButton(
-                              text: "Edit Profile",
+                              text: "acc12".tr,
                               onPressed: () {
                                 controller.goToEditAccountPage();
                               },

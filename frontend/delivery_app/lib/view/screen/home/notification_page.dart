@@ -29,7 +29,7 @@ class NotificationPage extends StatelessWidget {
               backgroundColor: AppColor.background,
               foregroundColor: AppColor.gray,
               // centerTitle: true,
-              title: Text("Notifications".tr),
+              title: Text("noti1".tr),
               titleTextStyle: Theme.of(context).textTheme.titleLarge),
           body: GetBuilder<NotificationControllerImp>(builder: (controller) {
             return ListView.builder(

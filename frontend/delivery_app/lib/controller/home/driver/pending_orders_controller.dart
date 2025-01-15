@@ -43,7 +43,7 @@ class PendingOrdersControllerImp extends PendingOrdersController {
     statusRequest = StatusRequest.loading;
     update();
     var response = await orderData
-        .driverIndex("${await appServices.getToken()}", url: url);
+        .getOrders("${await appServices.getToken()}", url: url);
     developer.log(
         "=============================== Controller shops ${await appServices.getToken()} ");
     developer

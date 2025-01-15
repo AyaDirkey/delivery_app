@@ -35,8 +35,9 @@ class NotificationControllerImp extends NotificationController {
     String? notifString =
         appServices.sharedPreference.getString("notifications");
     if (notifString == null) {
+      notifString = jsonEncode([]);
       await appServices.sharedPreference
-          .setString('notifications', jsonEncode({[]}));
+          .setString('notifications', notifString);
     } else {
       List dataList = jsonDecode(notifString);
       notifications.addAll(

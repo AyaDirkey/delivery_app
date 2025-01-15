@@ -101,7 +101,7 @@ class EditAccountPage extends StatelessWidget {
                           SizedBox(
                             width: Get.width,
                             child: CustomButton(
-                                text: 'Save Changes',
+                                text: 'acc13'.tr,
                                 onPressed: () {
                                   controller.updateProfile();
                                 },

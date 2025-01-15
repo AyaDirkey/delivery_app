@@ -33,11 +33,14 @@ class ShopTile extends StatelessWidget {
                       topRight: Radius.circular(20)),
                   child:
                       shopModel.images != null && shopModel.images!.isNotEmpty
-                          ? Image.network(
-                              "${AppLink.images}/${shopModel.images?[0]["path"]}",
-                              fit: BoxFit.cover,
-                              height: 200,
-                            )
+                          ? SizedBox(
+                            height: 200,
+                            width: Get.width,
+                            child: Image.network(
+                                "${AppLink.images}/${shopModel.images?[0]["path"]}",
+                                fit: BoxFit.cover,
+                              ),
+                          )
                           : Text("hp7".tr),
                 ),
                 Container(
@@ -54,6 +57,7 @@ class ShopTile extends StatelessWidget {
                         ),
                       ),
                       Container(
+                        width: Get.width,
                         margin: const EdgeInsets.only(bottom: 10),
                         child: Text(
                           "${translateDatabase(shopModel.description, shopModel.descriptionAr)}",

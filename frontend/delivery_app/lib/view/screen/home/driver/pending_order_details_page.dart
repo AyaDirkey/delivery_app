@@ -32,7 +32,7 @@ class PendingOrderDetailsPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       CustomOrderDriverButton(
-                        text: "Decline",
+                        text: "decline".tr,
                         color: AppColor.redColor,
                         width: 150,
                         onPressed: () {
@@ -40,7 +40,7 @@ class PendingOrderDetailsPage extends StatelessWidget {
                         },
                       ),
                       CustomOrderDriverButton(
-                        text: "Accept",
+                        text: "accept".tr,
                         color: AppColor.greenColor,
                         width: 150,
                         onPressed: () {

@@ -84,7 +84,7 @@ class CustomDriverDetailsContainer extends StatelessWidget {
             margin: const EdgeInsets.only(top: 15),
             width: Get.width,
             child: CustomOrderDriverButton(
-              text: "see driver details",
+              text: "orders11".tr,
               color: AppColor.primaryColor,
               width: 100,
               padding: 10,

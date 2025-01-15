@@ -31,18 +31,20 @@ class DeliveringOrderDetailsPage extends StatelessWidget {
                 children: [
                   CustomDeliveringUserTile(
                     orderModel: controller.orderModel!,
-                    onPressedCallButton: (){
+                    onPressedCallButton: () {
                       // launchUrlString("tel://${controller.orderModel?.userModel?.number}");
                       controller.makingPhoneCall();
                     },
-                    onPressedArriveButton: (){
+                    onPressedArriveButton: () {
                       controller.orderArrived();
                     },
                   ),
                   const SizedBox(
                     height: 30,
                   ),
-                  CustomOrderProductList(productsList: controller.productsList,)
+                  CustomOrderProductList(
+                    productsList: controller.productsList,
+                  )
                 ],
               )),
         ),
